@@ -55,7 +55,7 @@ public class SysActivity extends BaseActivity {
     @OnClick({R.id.sn, R.id.model, R.id.firmware, R.id.app0, R.id.app1,
             R.id.gpsoff, R.id.gpson, R.id.updatefm, R.id.reboot, R.id.launcher1,
             R.id.log, R.id.recovery, R.id.isfore, R.id.isnotfore, R.id.install,
-            R.id.uninstall, R.id.launcher2, R.id.sim
+            R.id.uninstall, R.id.launcher2, R.id.sim, R.id.appstore, R.id.settings
     })
     public void onClick(View view) {
         switch (view.getId()) {
@@ -113,7 +113,12 @@ public class SysActivity extends BaseActivity {
             case R.id.sim:
                 switcdSim();
                 break;
-
+            case R.id.appstore:
+                startActivity("com.horizonpay.mdm","com.horizonpay.mdm.activity.main.MainActivity");
+                break;
+            case R.id.settings:
+                startActivity("com.android.settings","com.android.settings.Settings");
+                break;
         }
     }
 
@@ -233,7 +238,6 @@ public class SysActivity extends BaseActivity {
         intent.setComponent(comp);
 
         if (getPackageManager().resolveActivity(intent, 0) == null) {
-            // 系统不存在此Activity
             return false;
         }
 
