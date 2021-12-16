@@ -133,7 +133,7 @@ public class MainActivity extends AppCompatActivity {
         catalogs.add(new Catalog(getString(R.string.menu_print), PrintActivity.class));
         catalogs.add(new Catalog(getString(R.string.device_info), DeviceInfoActivity.class));
         catalogs.add(new Catalog(getString(R.string.menu_apdu), CpuCardActivity.class));
-        catalogs.add(new Catalog(getString(R.string.menu_m1), M1CardActivity.class));
+        catalogs.add(new Catalog(getString(R.string.menu_mifare), MifareCardActivity.class));
         catalogs.add(new Catalog(getString(R.string.menu_scanner), ScannerActivity.class));
         catalogs.add(new Catalog(getString(R.string.menu_sign), SignActivity.class));
         catalogs.add(new Catalog(getString(R.string.menu_beep), BeepActivity.class));

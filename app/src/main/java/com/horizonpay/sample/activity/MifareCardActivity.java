@@ -3,11 +3,10 @@ package com.horizonpay.sample.activity;
 import android.os.Bundle;
 import android.os.RemoteException;
 import android.util.Log;
-import android.widget.Button;
+import android.view.View;
 import android.widget.TextView;
 
 import com.horizonpay.sample.DeviceHelper;
-import com.horizonpay.sample.MyApplication;
 import com.horizonpay.sample.R;
 import com.horizonpay.sample.utils.AppLog;
 import com.horizonpay.sample.utils.HexUtil;
@@ -15,6 +14,8 @@ import com.horizonpay.sample.utils.SweetDialogUtil;
 import com.horizonpay.smartpossdk.SdkResult;
 import com.horizonpay.smartpossdk.aidl.cardreader.IAidlCardReader;
 import com.horizonpay.smartpossdk.aidl.emv.AidlCheckCardListener;
+import com.horizonpay.smartpossdk.aidl.m0ccard.IAidlM0CCard;
+import com.horizonpay.smartpossdk.aidl.m0ev1card.IAidlM0Ev1Card;
 import com.horizonpay.smartpossdk.aidl.m1card.IAidlM1Card;
 import com.horizonpay.smartpossdk.aidl.magcard.TrackData;
 
@@ -24,49 +25,66 @@ import butterknife.BindView;
 import butterknife.ButterKnife;
 import butterknife.OnClick;
 
+import com.horizonpay.smartpossdk.data.CardReaderConst;
+import com.horizonpay.smartpossdk.data.CardTypeConst;
 import com.horizonpay.smartpossdk.data.MifareConst;
+import com.horizonpay.utils.ConvertUtils;
 
 
-public class M1CardActivity extends BaseActivity {
-    private static final String TAG = "M1CardActivity";
+public class MifareCardActivity extends BaseActivity {
+    private static final String TAG = "MifareCardActivity";
     IAidlCardReader cardreader;
     IAidlM1Card m1card;
+    IAidlM0Ev1Card m0Ev1Card;
+    IAidlM0CCard m0CCard;
     private boolean isSupport;
     @BindView(R.id.textView)
     TextView textView;
 
-    @BindView(R.id.button)
-    Button button;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_with_button);
+        setContentView(R.layout.activity_mifare);
         ButterKnife.bind(this);
 
         setButtonName();
         try {
             cardreader = DeviceHelper.getCardReader();
             m1card = DeviceHelper.getM1CardHandler();
+            m0CCard = DeviceHelper.getM0CCardHandler();
+            m0Ev1Card = DeviceHelper.getM0Ev1CardHandler();
             isSupport = m1card.isSupport();
         } catch (RemoteException e) {
             e.printStackTrace();
         }
     }
 
-    @OnClick({R.id.button})
-    public void onClick() {
+    @OnClick({R.id.m1, R.id.m0c, R.id.m0ev1})
+    public void onClick(View view) {
         if (!isSupport) {
             showResult(textView, getString(R.string.err_not_support_api));
-        } else {
-            showResult(textView, getString(R.string.msg_rfcard));
-            searchCard();
+            return;
         }
+
+        showResult(textView, getString(R.string.msg_rfcard));
+        switch (view.getId()) {
+            case R.id.m1:
+                searchCard(new String[]{CardReaderConst.ReaderTYPE.ICC_READERTYPE_M1CARD});
+                break;
+            case R.id.m0c:
+                searchCard(new String[]{CardReaderConst.ReaderTYPE.ICC_READERTYPE_M0CCARD});
+                break;
+            case R.id.m0ev1:
+                searchCard(new String[]{CardReaderConst.ReaderTYPE.ICC_READERTYPE_M0Ev1CARD});
+                break;
+        }
+
     }
 
-    private void searchCard() {
+    private void searchCard(final String[] cardType) {
         try {
-            cardreader.searchCard(false, false, true, 30 * 1000, checkCardListener);
+            cardreader.readICCard(false, true, 30 * 1000, cardType, checkCardListener);
         } catch (RemoteException e) {
             e.printStackTrace();
         }
@@ -93,7 +111,7 @@ public class M1CardActivity extends BaseActivity {
         public void onFindRFCard(int ctlsCardType) throws RemoteException {
             AppLog.d(TAG, "onFindRFCard: " + ctlsCardType);
             showResult(textView, "Find Contactless IC Card");
-            m1CardProcess();
+            mifareCardProcess(ctlsCardType);
         }
 
         @Override
@@ -113,6 +131,101 @@ public class M1CardActivity extends BaseActivity {
     };
 
 
+    private void mifareCardProcess(int cardType) {
+        switch (cardType) {
+            case CardTypeConst.MIFARE_TYPE.MIFARE_CLASSIC_CARD:
+                m1CardProcess();
+                break;
+            case CardTypeConst.MIFARE_TYPE.MIFARE_ULTRALIGHT_EV1:
+                m0Ev1CardProcess();
+                break;
+            case CardTypeConst.MIFARE_TYPE.MIFARE_ULTRALIGHT_C:
+                m0CCardProcess();
+                break;
+        }
+    }
+
+    private void m0Ev1CardProcess() {
+        final String CMD_READ = "04000000";
+        StringBuilder builder = new StringBuilder();
+        if (m0Ev1Card == null) {
+            SweetDialogUtil.showError(MifareCardActivity.this, getString(R.string.msg_readfail_retry));
+            return;
+        }
+
+
+        try {
+            builder.append("Mifare Utralight EV1 Card Test\n");
+
+            byte[] ver = new byte[16];
+            m0Ev1Card.getVersion(ConvertUtils.hexString2Bytes("01000000"),ver);
+            builder.append("Version:" + ConvertUtils.bytes2HexString(ver) + "\n");
+
+            byte[] sign = new byte[40];
+            m0Ev1Card.readSign(ConvertUtils.hexString2Bytes("0B000000"), sign);
+            builder.append("ReadSign:" + ConvertUtils.bytes2HexString(sign) + "\n");
+
+            byte[] bytes = new byte[4];
+            byte[] readRslt = new byte[24];
+            for (int i = 0; i < 40; i++) {
+                HexUtil.int2bytes(i, bytes, 0);
+                m0Ev1Card.read(
+                        ConvertUtils.hexString2Bytes("04000000" + ConvertUtils.bytes2HexString(bytes))
+                        , readRslt);
+                String outPut =
+                        "page " + i
+                                + " " + " page byte " + ConvertUtils.bytes2HexString(bytes) + " "
+                                + ConvertUtils.bytes2HexString(readRslt);
+                builder.append(outPut);
+                Log.i("M0ev1-read", outPut);
+            }
+            showResult(textView, builder.toString());
+        } catch (RemoteException e) {
+            e.printStackTrace();
+        }
+
+
+    }
+
+
+    private void m0CCardProcess() {
+        final String CMD_READ = "04000000";
+        StringBuilder builder = new StringBuilder();
+        if (m0CCard == null) {
+            SweetDialogUtil.showError(MifareCardActivity.this, getString(R.string.msg_readfail_retry));
+            return;
+        }
+
+        byte[] rslt = new byte[24];
+        try {
+            builder.append("Mifare Utralight C Card Test\n");
+            m0CCard.read(ConvertUtils.hexString2Bytes(CMD_READ + "01000000"), rslt);
+            builder.append("read:" + ConvertUtils.bytes2HexString(rslt) + "\n");
+
+            for (int i = 0; i < 50; i++) {
+                byte[] pageIdx = new byte[4];
+                byte[] rst2 = new byte[24];
+                HexUtil.int2bytes(i, pageIdx, 0);
+                m0CCard.read(ConvertUtils.hexString2Bytes(CMD_READ + ConvertUtils.bytes2HexString(pageIdx)), rst2);
+
+                String outPut =
+                        "page " + i
+                                + " " + " page byte " + ConvertUtils.bytes2HexString(pageIdx) + " "
+                                + ConvertUtils.bytes2HexString(rst2);
+
+                builder.append(outPut);
+                Log.i("M0c-read", outPut);
+            }
+
+            showResult(textView, builder.toString());
+        } catch (RemoteException e) {
+            e.printStackTrace();
+        }
+
+
+    }
+
+
     private void m1CardProcess() {
         try {
             byte[] key = new byte[]{(byte) 0xff, (byte) 0xff, (byte) 0xff, (byte) 0xff, (byte) 0xff, (byte) 0xff};
@@ -120,7 +233,7 @@ public class M1CardActivity extends BaseActivity {
 
             StringBuilder builder = new StringBuilder();
             if (m1card == null) {
-                SweetDialogUtil.showError(M1CardActivity.this, getString(R.string.msg_readfail_retry));
+                SweetDialogUtil.showError(MifareCardActivity.this, getString(R.string.msg_readfail_retry));
                 return;
             }
 
@@ -178,9 +291,13 @@ public class M1CardActivity extends BaseActivity {
         }
     }
 
+
+    private void mifareUltralightEv1Process() {
+
+    }
+
     @Override
     protected void setButtonName() {
-        button.setText(getString(R.string.menu_m1card));
     }
 
 

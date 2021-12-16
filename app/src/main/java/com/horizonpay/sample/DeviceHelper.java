@@ -12,6 +12,8 @@ import com.horizonpay.smartpossdk.aidl.cpucard.IAidlCpuCard;
 import com.horizonpay.smartpossdk.aidl.emv.IAidlEmvL2;
 import com.horizonpay.smartpossdk.aidl.felica.IAidlFelicaCard;
 import com.horizonpay.smartpossdk.aidl.led.IAidlLed;
+import com.horizonpay.smartpossdk.aidl.m0ccard.IAidlM0CCard;
+import com.horizonpay.smartpossdk.aidl.m0ev1card.IAidlM0Ev1Card;
 import com.horizonpay.smartpossdk.aidl.m1card.IAidlM1Card;
 import com.horizonpay.smartpossdk.aidl.pinpad.IAidlPinpad;
 import com.horizonpay.smartpossdk.aidl.printer.IAidlPrinter;
@@ -34,7 +36,8 @@ public class DeviceHelper {
     private static IAidlCamera camera;
     private static IAidlM1Card m1Card;
     private static IAidlCpuCard cpuCard;
-
+    private static IAidlM0Ev1Card m0Ev1Card;
+    private static IAidlM0CCard m0CCard;
 
     private static MyApplication application;
 
@@ -58,6 +61,8 @@ public class DeviceHelper {
                 camera = device.getCamera();
                 felicaCard = device.getFelicaCard();
                 cpuCard = device.getCpuCard();
+                m0CCard = device.getM0CCard();
+                m0Ev1Card = device.getM0Ev1Card();
             } catch (RemoteException e) {
                 e.printStackTrace();
                 throw e;
@@ -142,6 +147,7 @@ public class DeviceHelper {
             return m1Card;
         }
     }
+
     @SuppressLint("NewApi")
     public static IAidlSys getSysHandle() throws RemoteException {
         if (sysHandle == null) {
@@ -184,7 +190,6 @@ public class DeviceHelper {
         }
     }
 
-
     @SuppressLint("NewApi")
     public static IAidlBeeper getBeeper() throws RemoteException {
         if (beeper == null) {
@@ -213,7 +218,6 @@ public class DeviceHelper {
         }
     }
 
-
     @SuppressLint("NewApi")
     public static IAidlCamera getCamera() throws RemoteException {
         if (camera == null) {
@@ -228,6 +232,33 @@ public class DeviceHelper {
         }
     }
 
+    @SuppressLint("NewApi")
+    public static IAidlM0CCard getM0CCardHandler() throws RemoteException {
+        if (m0CCard == null) {
+            checkState();
+            try {
+                return application.getDevice().getM0CCard();
+            } catch (RemoteException e) {
+                throw new RemoteException("PinPad service acquisition failed, please try again later.");
+            }
+        } else {
+            return m0CCard;
+        }
+    }
+
+    @SuppressLint("NewApi")
+    public static IAidlM0Ev1Card getM0Ev1CardHandler() throws RemoteException {
+        if (m0Ev1Card == null) {
+            checkState();
+            try {
+                return application.getDevice().getM0Ev1Card();
+            } catch (RemoteException e) {
+                throw new RemoteException("PinPad service acquisition failed, please try again later.");
+            }
+        } else {
+            return m0Ev1Card;
+        }
+    }
 
     public static void reset() {
         pinpad = null;
@@ -241,6 +272,8 @@ public class DeviceHelper {
         camera = null;
         felicaCard = null;
         cpuCard = null;
+        m0Ev1Card = null;
+        m0CCard = null;
     }
 
 

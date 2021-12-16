@@ -38,7 +38,10 @@
     <string name="menu_payment">EMV Payment</string>
     <string name="menu_eleccash"> E-cash balance</string>
     <string name="menu_apdu">CPUCard(APDU)</string>
+    <string name="menu_mifare">Mifare Card</string>
     <string name="menu_m1">Mifare One Card</string>
+    <string name="menu_mifare_Ult_C">Mifare Ultralight C Card</string>
+    <string name="menu_mifare_Ult_EV1">Mifare Ultralight EV1 Card</string>
     <string name="menu_carddetail"> Card transaction record</string>
     <string name="menu_loadkek">Load KEK</string>
     <string name="menu_loadmasterkey">Load master key</string>

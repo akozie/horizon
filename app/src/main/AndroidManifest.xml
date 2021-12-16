@@ -51,7 +51,7 @@
             android:name="com.horizonpay.sample.activity.CpuCardActivity"
             android:screenOrientation="unspecified" />
         <activity
-            android:name="com.horizonpay.sample.activity.M1CardActivity"
+            android:name="com.horizonpay.sample.activity.MifareCardActivity"
             android:screenOrientation="unspecified" />
         <activity
             android:name="com.horizonpay.sample.activity.SysActivity"

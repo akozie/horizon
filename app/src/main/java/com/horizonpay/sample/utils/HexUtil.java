@@ -107,6 +107,13 @@ public class HexUtil {
         return b;
     }
 
+    public static int int2bytes(int d, byte[] outdata, int offset) {
+        outdata[offset + 3] = (byte) ((d >> 24) & 0xff);
+        outdata[offset + 2] = (byte) ((d >> 16) & 0xff);
+        outdata[offset + 1] = (byte) ((d >> 8) & 0xff);
+        outdata[offset + 0] = (byte) ((d >> 0) & 0xff);
+        return offset + 4;
+    }
     public static int bytes2int(byte[] b) {
 
         int mask = 0xff;
