@@ -360,4 +360,47 @@ public class HexUtil {
         }
         return r;
     }
+    /**
+     * Move first 2 bytes to the last
+     * e.g.
+     * before:1122334455667788
+     * after:2233445566778811
+     *
+     * @param rbuf
+     * @return
+     */
+    public static byte[] insertFirst2Last(byte[] rbuf) {
+        byte temp;
+        byte tmp[] = new byte[8];
+
+        for (int i = 0; i < 8; i++) {
+            temp = rbuf[0];
+            for (int j = 0; j < 7; j++) {
+                tmp[j] = rbuf[j + 1];
+            }
+            tmp[7] = temp;
+        }
+        return tmp;
+
+    }
+
+    /**
+     * Move last 2 bytes to the first.
+     * e.g.
+     * before:1122334455667788
+     * after:8811223344556677
+     *
+     * @param rbuf
+     * @return
+     */
+    public static byte[] insertLast2First(byte[] rbuf) {
+        char temp;
+        byte tmp[] = new byte[8];
+        tmp[0] = rbuf[7];
+        for (int j = 1; j < 8; j++) {
+            tmp[j] = rbuf[j - 1];
+        }
+        return tmp;
+    }
+
 }

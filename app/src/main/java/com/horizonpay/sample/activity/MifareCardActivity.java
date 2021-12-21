@@ -28,6 +28,7 @@ import butterknife.OnClick;
 import com.horizonpay.smartpossdk.data.CardReaderConst;
 import com.horizonpay.smartpossdk.data.CardTypeConst;
 import com.horizonpay.smartpossdk.data.MifareConst;
+import com.horizonpay.utils.AlgorithmUtils;
 import com.horizonpay.utils.ConvertUtils;
 
 
@@ -71,6 +72,9 @@ public class MifareCardActivity extends BaseActivity {
         switch (view.getId()) {
             case R.id.m1:
                 searchCard(new String[]{CardReaderConst.ReaderTYPE.ICC_READERTYPE_M1CARD});
+//                searchCard(new String[]{CardReaderConst.ReaderTYPE.ICC_READERTYPE_M1CARD,
+//                        CardReaderConst.ReaderTYPE.ICC_READERTYPE_M0CCARD,
+//                        CardReaderConst.ReaderTYPE.ICC_READERTYPE_M0Ev1CARD});
                 break;
             case R.id.m0c:
                 searchCard(new String[]{CardReaderConst.ReaderTYPE.ICC_READERTYPE_M0CCARD});
@@ -132,6 +136,7 @@ public class MifareCardActivity extends BaseActivity {
 
 
     private void mifareCardProcess(int cardType) {
+        AppLog.d(TAG, "cardType is " + cardType);
         switch (cardType) {
             case CardTypeConst.MIFARE_TYPE.MIFARE_CLASSIC_CARD:
                 m1CardProcess();
@@ -158,7 +163,7 @@ public class MifareCardActivity extends BaseActivity {
             builder.append("Mifare Utralight EV1 Card Test\n");
 
             byte[] ver = new byte[16];
-            m0Ev1Card.getVersion(ConvertUtils.hexString2Bytes("01000000"),ver);
+            m0Ev1Card.getVersion(ConvertUtils.hexString2Bytes("01000000"), ver);
             builder.append("Version:" + ConvertUtils.bytes2HexString(ver) + "\n");
 
             byte[] sign = new byte[40];
@@ -173,10 +178,10 @@ public class MifareCardActivity extends BaseActivity {
                         ConvertUtils.hexString2Bytes("04000000" + ConvertUtils.bytes2HexString(bytes))
                         , readRslt);
                 String outPut =
-                        "page " + i
+                        "---------\npage " + i
                                 + " " + " page byte " + ConvertUtils.bytes2HexString(bytes) + " "
                                 + ConvertUtils.bytes2HexString(readRslt);
-                builder.append(outPut);
+                builder.append(outPut + "\n");
                 Log.i("M0ev1-read", outPut);
             }
             showResult(textView, builder.toString());
@@ -202,20 +207,88 @@ public class MifareCardActivity extends BaseActivity {
             m0CCard.read(ConvertUtils.hexString2Bytes(CMD_READ + "01000000"), rslt);
             builder.append("read:" + ConvertUtils.bytes2HexString(rslt) + "\n");
 
-            for (int i = 0; i < 50; i++) {
+            for (int i = 0; i < 21; i++) {
                 byte[] pageIdx = new byte[4];
                 byte[] rst2 = new byte[24];
                 HexUtil.int2bytes(i, pageIdx, 0);
                 m0CCard.read(ConvertUtils.hexString2Bytes(CMD_READ + ConvertUtils.bytes2HexString(pageIdx)), rst2);
 
                 String outPut =
-                        "page " + i
+                        "---------\npage " + i
                                 + " " + " page byte " + ConvertUtils.bytes2HexString(pageIdx) + " "
-                                + ConvertUtils.bytes2HexString(rst2);
+                                + ConvertUtils.bytes2HexString(rst2) + "\n";
 
                 builder.append(outPut);
                 Log.i("M0c-read", outPut);
             }
+
+
+            //auth1auth2
+            byte[] KEY_DOUBLE = ConvertUtils.hexString2Bytes("49454D4B41455242214E4143554F5946");
+            byte randomA[] = ConvertUtils.hexString2Bytes("A8AF3B256C75ED40");
+            String AUTH1_CMD = "08000000";
+            String AUTH2_CMD = "09000000";
+            byte[] auth1Out = new byte[16];
+            byte[] auth1cmd = ConvertUtils.hexString2Bytes(AUTH1_CMD);
+
+            m0CCard.auth1(ConvertUtils.hexString2Bytes(AUTH1_CMD), auth1Out);
+            Log.i(TAG, "auth1out-" + ConvertUtils.bytes2HexString(auth1Out));
+            builder.append("auth1 out: " + ConvertUtils.bytes2HexString(auth1Out) + "\n");
+            byte[] randomBEncrypt = new byte[8];
+            System.arraycopy(auth1Out, 8, randomBEncrypt, 0, 8);
+            byte[] IV = new byte[8];
+            System.arraycopy(randomBEncrypt, 0, IV, 0, 8);
+            Log.i(TAG, ConvertUtils.bytes2HexString(randomBEncrypt));   //Get Random bytes after encryption
+            builder.append("randomBEncrypt: " + ConvertUtils.bytes2HexString(randomBEncrypt) + "\n");
+
+            byte[] randomB = AlgorithmUtils.decrypt3DESCBC(randomBEncrypt, KEY_DOUBLE, new byte[8]);
+            byte[] randomBFirstB2Last = HexUtil.insertFirst2Last(randomB);//第一个字节放到最后一个
+
+            String randomArandomBFirst2Last =
+                    ConvertUtils.bytes2HexString(randomA) + ConvertUtils.bytes2HexString(randomBFirstB2Last);
+
+            Log.i(TAG, "rbEncrypt-" + ConvertUtils.bytes2HexString(randomBEncrypt));
+            Log.i(TAG, "rb-" + ConvertUtils.bytes2HexString(randomB));
+            Log.i(TAG, "rbf2l-" + ConvertUtils.bytes2HexString(randomBFirstB2Last));
+            Log.i(TAG, "ra+rbf2l-" + randomArandomBFirst2Last);
+            Log.i(TAG, "IV-" + ConvertUtils.bytes2HexString(IV));
+
+            builder.append("rbEncrypt-" + ConvertUtils.bytes2HexString(randomBEncrypt) + "\n");
+            builder.append("rb-" + ConvertUtils.bytes2HexString(randomB) + "\n");
+            builder.append("rbf2l-" + ConvertUtils.bytes2HexString(randomBFirstB2Last) + "\n");
+            builder.append("ra+rbf2l-" + randomArandomBFirst2Last + "\n");
+            builder.append("IV-" + ConvertUtils.bytes2HexString(IV) + "\n");
+
+            byte[] asAuth2Input = AlgorithmUtils.encrypt3DESCBC(ConvertUtils.hexString2Bytes(randomArandomBFirst2Last), KEY_DOUBLE, IV);
+
+            String asAuth2InputStr = ConvertUtils.bytes2HexString(asAuth2Input);
+            byte[] IVCard = new byte[8];
+            System.arraycopy(asAuth2Input, 8, IVCard, 0, 8);
+
+            builder.append("asAuth2InputStr-" + asAuth2InputStr + "\n");
+            byte[] auth2 = ConvertUtils.hexString2Bytes(AUTH2_CMD + asAuth2InputStr);
+            byte[] auth2Out = new byte[16];
+            m0CCard.auth2(auth2, auth2Out);
+
+            byte[] auth2Out8 = new byte[8];
+            System.arraycopy(auth2Out, 8, auth2Out8, 0, 8);
+
+            byte[] randomAF2L = AlgorithmUtils.decrypt3DESCBC(auth2Out8, KEY_DOUBLE, IVCard);
+
+            byte[] randomAoriginal = HexUtil.insertLast2First(randomAF2L);
+
+            builder.append("auth2-" + ConvertUtils.bytes2HexString(auth2) + "\n");
+            builder.append("auth2Out-" + ConvertUtils.bytes2HexString(auth2Out) + "\n");
+            builder.append("auth2Out8-" + ConvertUtils.bytes2HexString(auth2Out8) + "\n");
+            builder.append("IVCard-" + ConvertUtils.bytes2HexString(IVCard) + "\n");
+            builder.append("randomAF2L-" + ConvertUtils.bytes2HexString(randomAF2L) + "\n");
+            builder.append("randomAoriginal-" + ConvertUtils.bytes2HexString(randomAoriginal) + "\n");
+            if (ConvertUtils.bytes2HexString(randomA).equals(ConvertUtils.bytes2HexString(randomAoriginal))) {
+                builder.append("auth1-auth2-success" + "\n");
+            } else {
+                builder.append("auth1-auth2-failed" + "\n");
+            }
+
 
             showResult(textView, builder.toString());
         } catch (RemoteException e) {
