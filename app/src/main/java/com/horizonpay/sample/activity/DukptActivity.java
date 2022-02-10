@@ -219,7 +219,6 @@ public class DukptActivity extends BaseActivity {
 
         Bundle bundle = new Bundle();
         bundle.putString(PinpadConst.PinpadShow.TITLE_HEAD_CONTENT, "Please input the online pin");
-        bundle.putInt(DukptEncryptObj.Param.DUKPT_KEY_INDEX,PinpadConst.DukptKeyIndex.DUKPT_KEY_INDEX_0);
         try {
             pinpad.inputOnlinePin(bundle, new int[]{4, 6}, 300, "6225751180527297", 0, PinpadConst.PinAlgorithmMode.ISO9564FMT1, new AidlPinPadInputListener.Stub() {
                 @Override
