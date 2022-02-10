@@ -79,7 +79,8 @@ dependencies {
 
 //    implementation files('libs/horizonpay_smartpossdk_V1.6.210315.jar')
 //    implementation files('libs/horizonpay_smartpossdk_V1.8.210721.jar')
-    implementation files('libs/horizonpay_smartpossdk_V1.9.211103.jar')
+//    implementation files('libs/horizonpay_smartpossdk_V1.9.211103.jar')
+    implementation files('libs/horizonpay_smartpossdk_V1.9.211112.jar')
     implementation files('libs/horizon_utils_V1.9.jar')
 
     // net
