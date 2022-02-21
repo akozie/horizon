@@ -141,8 +141,8 @@ public class DukptActivity extends BaseActivity {
 
             DukptEncryptObj dukptEncryptObj = new DukptEncryptObj(type, oper, alg, HexUtil.bytesToHexString(xor));
             Bundle bundle = pinpad.dukptCalcDes(dukptEncryptObj);
-            showResult(textView, "dukpt mac:" + bundle.getString(dukptEncryptObj.DUKPT_DATA));
-            showResult(textView, "ksn:" + bundle.getString(dukptEncryptObj.DUKPT_KSN));
+            showResult(textView, "dukpt mac:" + bundle.getString(DukptEncryptObj.DUKPT_DATA));
+            showResult(textView, "ksn:" + bundle.getString(DukptEncryptObj.DUKPT_KSN));
         } catch (RemoteException e) {
 
         }
@@ -160,8 +160,8 @@ public class DukptActivity extends BaseActivity {
             Bundle bundle = pinpad.dukptCalcDes(dukptEncryptObj);
 
 
-            showResult(textView, "dukpt decrypt:" + bundle.getString(dukptEncryptObj.DUKPT_DATA));
-            showResult(textView, "ksn:" + bundle.getString(dukptEncryptObj.DUKPT_KSN));
+            showResult(textView, "dukpt decrypt:" + bundle.getString(DukptEncryptObj.DUKPT_DATA));
+            showResult(textView, "ksn:" + bundle.getString(DukptEncryptObj.DUKPT_KSN));
 
         } catch (RemoteException e) {
 
@@ -179,9 +179,9 @@ public class DukptActivity extends BaseActivity {
 
             DukptEncryptObj dukptEncryptObj = new DukptEncryptObj(index, type, oper, alg, data);
             Bundle bundle = pinpad.dukptCalcDes(dukptEncryptObj);
-            encrypt = bundle.getString(dukptEncryptObj.DUKPT_DATA);
+            encrypt = bundle.getString(DukptEncryptObj.DUKPT_DATA);
             showResult(textView, "dukpt encrypt:" + encrypt);
-            showResult(textView, "ksn:" + bundle.getString(dukptEncryptObj.DUKPT_KSN));
+            showResult(textView, "ksn:" + bundle.getString(DukptEncryptObj.DUKPT_KSN));
 
         } catch (RemoteException e) {
 
