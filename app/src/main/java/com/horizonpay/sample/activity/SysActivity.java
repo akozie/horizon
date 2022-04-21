@@ -17,6 +17,7 @@ import com.horizonpay.sample.MyApplication;
 import com.horizonpay.sample.R;
 import com.horizonpay.sample.utils.AppLog;
 import com.horizonpay.smartpossdk.SdkResult;
+import com.horizonpay.smartpossdk.aidl.sys.AidlLocationListener;
 import com.horizonpay.smartpossdk.aidl.sys.IAidlSys;
 import com.horizonpay.smartpossdk.data.SysConst;
 
@@ -321,6 +322,26 @@ public class SysActivity extends BaseActivity {
         startActivity(intent);
     }
 
+    private void getLocation() {
+        try {
+            system.getLocation(new AidlLocationListener.Stub() {
+                @Override
+                public void onError(int i) throws RemoteException {
+                    showResult(textView, "Location  Error");
+                }
+
+                @Override
+                public void onSuccess(String s, String s1) throws RemoteException {
+                    showResult(textView, "Location  Longitude:" + s + "  Latitude:" + s1);
+
+                }
+            });
+
+        } catch (RemoteException e) {
+            e.printStackTrace();
+            showResult(textView, e.getMessage());
+        }
+    }
 
     @Override
     protected void setButtonName() {
