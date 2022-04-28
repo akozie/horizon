@@ -166,7 +166,7 @@ public class SerialPortActivity extends BaseActivity {
                         recvBytes = Arrays.copyOfRange(recvBytes, 0, read);
 
                         if (read > 0) {
-                            showResult(textView, HexUtil.bytesToHexString(recvBytes) + "\r\n");
+                            showResult(textView, ConvertUtils.bytes2HexString(recvBytes) + "\r\n");
                         }
 
                         SystemClock.sleep(20);
