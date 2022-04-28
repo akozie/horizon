@@ -5,7 +5,6 @@
     android:orientation="vertical">
 
 
-
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="50dp"
@@ -16,7 +15,7 @@
             style="@style/doneBtn"
             android:layout_width="match_parent"
             android:layout_weight="0.8"
-            android:text="Get SN" />
+            android:text="Get Location" />
 
         <Button
             android:id="@+id/model"
@@ -24,6 +23,7 @@
             android:layout_width="match_parent"
             android:layout_weight="1"
             android:text="Get Model" />
+
         <Button
             android:id="@+id/firmware"
             style="@style/doneBtn"
@@ -74,6 +74,7 @@
             android:text="Disable GPS" />
 
     </LinearLayout>
+
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="50dp"
@@ -94,6 +95,7 @@
             android:text="Disable App" />
 
     </LinearLayout>
+
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="50dp"
@@ -114,6 +116,7 @@
             android:text="Set Default Launcher2" />
 
     </LinearLayout>
+
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="50dp"
@@ -139,12 +142,14 @@
         android:layout_width="match_parent"
         android:layout_height="50dp"
         android:orientation="horizontal">
+
         <Button
             android:id="@+id/reboot"
             style="@style/doneBtn"
             android:layout_width="match_parent"
             android:layout_weight="0.8"
             android:text="Reboot" />
+
         <Button
             android:id="@+id/log"
             style="@style/doneBtn"
@@ -173,6 +178,7 @@
             android:text="Update Firmware" />
 
     </LinearLayout>
+
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="50dp"
@@ -186,6 +192,7 @@
             android:text="Switch SIM" />
 
     </LinearLayout>
+
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="50dp"
@@ -206,6 +213,7 @@
             android:text="Settings" />
 
     </LinearLayout>
+
     <ScrollView
         android:layout_width="match_parent"
         android:layout_height="match_parent">

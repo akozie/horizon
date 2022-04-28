@@ -213,10 +213,6 @@ public class IccCardReaderActivity extends BaseActivity {
 
         }
 
-        @Override
-        public void onRequestAccountSelect(List<String> list) throws RemoteException {
-
-        }
 
         @Override
         public void onFinalSelectAid(EmvFinalSelectData emvFinalSelectData) throws RemoteException {

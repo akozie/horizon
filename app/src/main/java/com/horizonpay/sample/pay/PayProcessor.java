@@ -196,6 +196,7 @@ public class PayProcessor {
             selApp(aids);
         }
 
+
         @Override
         public void onFinalSelectAid(EmvFinalSelectData emvFinalSelectData) throws RemoteException {
             AppLog.d(LOG_TAG, "onFinalSelectAid: " + emvFinalSelectData.getAid());

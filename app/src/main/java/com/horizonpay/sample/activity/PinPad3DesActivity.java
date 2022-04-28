@@ -2,6 +2,7 @@ package com.horizonpay.sample.activity;
 
 import android.os.Bundle;
 import android.os.RemoteException;
+import android.util.Log;
 import android.view.View;
 import android.widget.TextView;
 
@@ -14,6 +15,7 @@ import com.horizonpay.smartpossdk.data.PinpadConst;
 import com.horizonpay.sample.R;
 import com.horizonpay.sample.utils.HexUtil;
 
+import com.horizonpay.utils.ConvertUtils;
 import com.horizonpay.utils.FormatUtils;
 
 import butterknife.BindView;
@@ -100,7 +102,7 @@ public class PinPad3DesActivity extends BaseActivity {
             }
 
         } catch (RemoteException e) {
-            AppLog.d(TAG,  e.getMessage());
+            AppLog.d(TAG, e.getMessage());
         }
     }
 
@@ -116,11 +118,56 @@ public class PinPad3DesActivity extends BaseActivity {
             } else {
                 showResult(textView, "injectSecureTMK [31313131313131313131313131313131] failed");
             }
-
+            getRandomNumber(2);
         } catch (RemoteException e) {
-            AppLog.d(TAG,  e.getMessage());
+            AppLog.d(TAG, e.getMessage());
         }
+
     }
+
+    public String getRandomNumber(int len) {
+        if (len > 16) {
+            return null;
+        }
+        byte[] aa = new byte[0];
+        byte[] bb = new byte[0];
+        byte[] cc = new byte[0];
+        byte[] dd = new byte[0];
+        try {
+            aa = innerpinpad.getRandom();
+            bb = innerpinpad.getRandom();
+            cc = innerpinpad.getRandom();
+            dd = innerpinpad.getRandom();
+        } catch (RemoteException e) {
+            e.printStackTrace();
+            return null;
+        }
+
+        String s = ConvertUtils.bytes2HexString(aa) + ConvertUtils.bytes2HexString(bb) + ConvertUtils.bytes2HexString(cc) + ConvertUtils.bytes2HexString(dd);
+        Log.d(TAG, "getRandomNumber: " + s);
+
+        StringBuffer stringBuffer = new StringBuffer();
+
+        s = s.toLowerCase();
+        for (int i = 0; i < s.length(); i++) {
+            if (!Character.isLowerCase(s.charAt(i))) {
+                stringBuffer.append(s.charAt(i));
+            }
+        }
+
+        Log.d(TAG, "getRandomNumber: " + stringBuffer.toString());
+
+        if (stringBuffer.toString().length() < 16) {
+            for (int i = stringBuffer.toString().length(); i < 16; i++) {
+                stringBuffer.append("0");
+            }
+        }
+
+        Log.d(TAG, "getRandomNumber: " + stringBuffer.toString());
+
+        return stringBuffer.toString().substring(0,len);
+    }
+
 
     private void loadWorkKey() {
         //Pin key: 35353535353535353535353535353535
@@ -136,7 +183,7 @@ public class PinPad3DesActivity extends BaseActivity {
                 showResult(textView, "load pin key failed");
             }
         } catch (RemoteException e) {
-            AppLog.d(TAG,  e.getMessage());
+            AppLog.d(TAG, e.getMessage());
         }
         //Mac key: 33333333333333333333333333333333
         try {
@@ -150,7 +197,7 @@ public class PinPad3DesActivity extends BaseActivity {
                 showResult(textView, "load mac key failed");
             }
         } catch (RemoteException e) {
-            AppLog.d(TAG,  e.getMessage());
+            AppLog.d(TAG, e.getMessage());
         }
         //Data key: 37373737373737373737373737373737
         try {
@@ -165,7 +212,7 @@ public class PinPad3DesActivity extends BaseActivity {
                 showResult(textView, "load td key failed");
             }
         } catch (RemoteException e) {
-            AppLog.d(TAG,  e.getMessage());
+            AppLog.d(TAG, e.getMessage());
         }
 
     }

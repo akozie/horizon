@@ -160,6 +160,7 @@
     <string name="rupay_prmacq_key_menu">PRMacq key</string>
     <string name="pressure_test">Pressure Test</string>
     <string name="fingerprint_test">FingerPrint Test</string>
+    <string name="serialport_test">Serial Port Test</string>
     <string name="pressure_test_print">Pressure Print Test</string>
     <string name="current_count">Current Count</string>
     <string name="fail_count">Fail Count</string>

@@ -206,7 +206,10 @@ public class TlvData {
         if (lLen == 1) {
             return l[offset];
         }
-
+        Log.d(TAG, "calcValueLength: "+l.length);
+        Log.d(TAG, "calcValueLength: "+offset);
+        Log.d(TAG, "calcValueLength: "+lLen);
+        Log.d(TAG, "calcValueLength: "+ConvertUtils.bytes2HexString(l));
         int vLen = 0;
         for (int i = 1; i < lLen; i++) {
             vLen <<= 8;

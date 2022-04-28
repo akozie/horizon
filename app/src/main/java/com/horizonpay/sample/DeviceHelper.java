@@ -17,6 +17,7 @@ import com.horizonpay.smartpossdk.aidl.m0ev1card.IAidlM0Ev1Card;
 import com.horizonpay.smartpossdk.aidl.m1card.IAidlM1Card;
 import com.horizonpay.smartpossdk.aidl.pinpad.IAidlPinpad;
 import com.horizonpay.smartpossdk.aidl.printer.IAidlPrinter;
+import com.horizonpay.smartpossdk.aidl.serialport.IAidlSerialPort;
 import com.horizonpay.smartpossdk.aidl.sys.IAidlSys;
 
 
@@ -38,6 +39,7 @@ public class DeviceHelper {
     private static IAidlCpuCard cpuCard;
     private static IAidlM0Ev1Card m0Ev1Card;
     private static IAidlM0CCard m0CCard;
+    private static IAidlSerialPort serialPort;
 
     private static MyApplication application;
 
@@ -63,6 +65,7 @@ public class DeviceHelper {
                 cpuCard = device.getCpuCard();
                 m0CCard = device.getM0CCard();
                 m0Ev1Card = device.getM0Ev1Card();
+                serialPort = device.getSerialPort();
             } catch (RemoteException e) {
                 e.printStackTrace();
                 throw e;
@@ -257,6 +260,20 @@ public class DeviceHelper {
             }
         } else {
             return m0Ev1Card;
+        }
+    }
+
+    @SuppressLint("NewApi")
+    public static IAidlSerialPort getSerialPort() throws RemoteException {
+        if (m0Ev1Card == null) {
+            checkState();
+            try {
+                return application.getDevice().getSerialPort();
+            } catch (RemoteException e) {
+                throw new RemoteException("PinPad service acquisition failed, please try again later.");
+            }
+        } else {
+            return serialPort;
         }
     }
 
