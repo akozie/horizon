@@ -27,6 +27,7 @@ import com.horizonpay.smartpossdk.aidl.serialport.IAidlSerialPort;
 import com.horizonpay.smartpossdk.aidl.serialport.SerialPortConfig;
 import com.horizonpay.smartpossdk.data.PrinterConst;
 import com.horizonpay.smartpossdk.data.SerialPortConst;
+import com.horizonpay.utils.ConvertUtils;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -56,7 +57,7 @@ public class SerialPortActivity extends BaseActivity {
     EditText etTransData;
 
     private IAidlSerialPort serialPort;
-    private boolean isOpen;
+    private boolean isOpen = false;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -117,6 +118,7 @@ public class SerialPortActivity extends BaseActivity {
             showResult(textView, "Serial port connect success");
         } else {
             showResult(textView, "connect fail:" + ret);
+            isOpen = false;
         }
 
     }
@@ -140,6 +142,7 @@ public class SerialPortActivity extends BaseActivity {
             }
 
             byte[] data = sendMessage.getBytes();
+            AppLog.d(TAG, "send: " + ConvertUtils.bytes2HexString(data));
             int send = serialPort.send(data);
             showResult(textView, "send ret:" + send);
 
