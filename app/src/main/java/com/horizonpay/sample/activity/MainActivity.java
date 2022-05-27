@@ -139,7 +139,7 @@ public class MainActivity extends AppCompatActivity {
         catalogs.add(new Catalog(getString(R.string.menu_beep), BeepActivity.class));
         catalogs.add(new Catalog(getString(R.string.pressure_test_print), PressurePrintActivity.class));
         catalogs.add(new Catalog(getString(R.string.serialport_test), SerialPortActivity.class));
-//        catalogs.add(new Catalog(getString(R.string.api_test), SysActivity.class));
+        catalogs.add(new Catalog(getString(R.string.api_test), SysActivity.class));
 
     }
 

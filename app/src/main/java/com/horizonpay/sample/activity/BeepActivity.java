@@ -87,7 +87,7 @@ public class BeepActivity extends BaseActivity {
                 beepType = ERROR;
             }
 
-            beeper.beep(beepType, 2);
+            beeper.beep(beepType, 1);
 
         } catch (RemoteException e) {
             e.printStackTrace();

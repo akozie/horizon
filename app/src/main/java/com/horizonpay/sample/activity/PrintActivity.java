@@ -107,7 +107,7 @@ public class PrintActivity extends BaseActivity {
 
                 @Override
                 public void onPrintSuccess() throws RemoteException {
-                    AppLog.d(TAG,"onPrintSuccess: ");
+                    AppLog.d(TAG, "onPrintSuccess: ");
                     showResult(textView, getString(R.string.msg_print_succ));
                 }
             });

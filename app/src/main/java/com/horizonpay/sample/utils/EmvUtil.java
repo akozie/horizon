@@ -221,7 +221,7 @@ public class EmvUtil {
                     + FormatUtils.formatAmount(DeviceHelper.getEmvHandler().getTagValue(EmvTags.EMV_TAG_TM_AUTHAMNTN), 3, ",", 2) + "\n");
             builder.append("Card No: " + readPan() + "\n");
             builder.append("Card Org: " + CardUtil.getCardTypFromAid(tlvDataList.getTLV(EmvTags.EMV_TAG_IC_AID).getValue()) + "\n");
-        } catch (RemoteException e) {
+        } catch (Exception e) {
             e.printStackTrace();
         }
 
