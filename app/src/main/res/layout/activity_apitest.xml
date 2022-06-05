@@ -15,7 +15,7 @@
             style="@style/doneBtn"
             android:layout_width="match_parent"
             android:layout_weight="0.8"
-            android:text="Get Location" />
+            android:text="Get SN" />
 
         <Button
             android:id="@+id/model"

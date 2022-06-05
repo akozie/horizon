@@ -132,6 +132,7 @@ public class SysActivity extends BaseActivity {
             e.printStackTrace();
             showResult(textView, e.getMessage());
         }
+
     }
 
     private String getmodel() {
