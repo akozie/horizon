@@ -132,7 +132,7 @@ public class SysActivity extends BaseActivity {
             e.printStackTrace();
             showResult(textView, e.getMessage());
         }
-
+//        setDateTime();
     }
 
     private String getmodel() {
@@ -341,6 +341,14 @@ public class SysActivity extends BaseActivity {
         } catch (RemoteException e) {
             e.printStackTrace();
             showResult(textView, e.getMessage());
+        }
+    }
+
+    private void setDateTime(){
+        try {
+            system.setDateTime("20210618121212");  //Format: YYYYMMDDhhmmss
+        } catch (RemoteException e) {
+            e.printStackTrace();
         }
     }
 
