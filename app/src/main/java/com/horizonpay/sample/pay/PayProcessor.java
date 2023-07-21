@@ -7,11 +7,13 @@ import android.content.DialogInterface;
 import android.os.Bundle;
 import android.os.RemoteException;
 import android.text.TextUtils;
+import android.util.Log;
 
 
 import com.google.zxing.common.StringUtils;
 import com.horizonpay.sample.BuildConfig;
 import com.horizonpay.sample.DeviceHelper;
+import com.horizonpay.sample.activity.EmvActivity;
 import com.horizonpay.sample.utils.AppLog;
 import com.horizonpay.sample.utils.EmvUtil;
 import com.horizonpay.sample.utils.HexUtil;
@@ -53,6 +55,8 @@ import static com.horizonpay.sample.pay.TransactionResultCode.ERROR_UNKNOWN;
  * Modify          : create file
  **************************************************************************************************/
 public class PayProcessor {
+    private final String TAG = EmvActivity.class.getName();
+
     public interface PayProcessorListener {
         void onRetry(int retryFlag);
 
@@ -103,6 +107,7 @@ public class PayProcessor {
         init();
         mListener = listener;
         mAount = amount;
+        Log.d(TAG, "pay: " + "read carding");
         try {
             mListener.onRetry(0);
             startTick = System.currentTimeMillis();
@@ -180,6 +185,7 @@ public class PayProcessor {
         }
     };
 
+    private String cardNum = "";
     private AidlEmvStartListener.Stub emvStartListener = new AidlEmvStartListener.Stub() {
         @Override
         public void onRequestAmount() throws RemoteException {
@@ -200,13 +206,14 @@ public class PayProcessor {
         @Override
         public void onFinalSelectAid(EmvFinalSelectData emvFinalSelectData) throws RemoteException {
             AppLog.d(LOG_TAG, "onFinalSelectAid: " + emvFinalSelectData.getAid());
-            mEmvL2.requestFinalSelectAidResp("");
+            mEmvL2.requestFinalSelectAidResp(emvFinalSelectData.getAid());
         }
 
         @Override
         public void onConfirmCardNo(final String cardNo) throws RemoteException {
             AppLog.d(LOG_TAG, "onConfirmCardNo: " + cardNo);
             AppLog.i(LOG_TAG, "time = " + (System.currentTimeMillis() - startTick) + "ms");
+            cardNum = cardNo;
             mEmvL2.confirmCardNoResp(true);
         }
 
@@ -220,6 +227,11 @@ public class PayProcessor {
                 PAN = PAN.replace("F", "");
             }
             AppLog.d(LOG_TAG, "onRequestPin: PAN " + PAN);
+            // FIXME: 2023/7/20 add to check the 5A is null
+            if (TextUtils.isEmpty(PAN)){
+                AppLog.d(LOG_TAG, "onRequestPin: PAN " + PAN + " " + cardNum);
+                PAN = cardNum;
+            }
             if (isOnlinePIN) {
                 inputOnlinePIN(PAN);
             } else {
@@ -242,7 +254,7 @@ public class PayProcessor {
         @Override
         public void onRequestOnline(EmvTransOutputData emvTransOutputData) throws RemoteException {
             getEmvCardInfo();
-            String respCode = "05";
+            String respCode = "00";
             String iccData = "";
             AppLog.d(LOG_TAG, "onRequestOnline PIN : " + creditCard.getPIN());
             AppLog.d(LOG_TAG, "onRequestOnline: true");
@@ -525,8 +537,10 @@ public class PayProcessor {
         bundle.putBoolean(PinpadConst.PinpadShow.COMMON_NEW_LAYOUT, true);
         bundle.putString(PinpadConst.PinpadShow.COMMON_OK_TEXT, "Enter");
         bundle.putBoolean(PinpadConst.PinpadShow.COMMON_SUPPORT_BYPASS, false);
-        bundle.putBoolean(PinpadConst.PinpadShow.COMMON_SUPPORT_KEYVOICE, false);
+        bundle.putBoolean(PinpadConst.PinpadShow.COMMON_SUPPORT_KEYVOICE, true);
         bundle.putBoolean(PinpadConst.PinpadShow.COMMON_IS_RANDOM, true);
+        bundle.putBoolean(PinpadConst.PinpadShow.IS_SHOW_PASSWORD_BOX, true);
+
         if (isOnline) {
             bundle.putString(PinpadConst.PinpadShow.TITLE_HEAD_CONTENT, "Please Enter PIN");
         } else {

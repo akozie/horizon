@@ -1,9 +1,12 @@
 package com.horizonpay.sample.activity;
 
 
+import android.content.Context;
 import android.os.Bundle;
 import android.os.RemoteException;
 import android.util.Log;
+import android.view.View;
+import android.view.inputmethod.InputMethodManager;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.TextView;
@@ -123,6 +126,11 @@ public class EmvActivity extends BaseActivity {
         } else {
             amount = Long.parseLong(etAmount.getText().toString());
         }
+        // FIXME: 2023/7/21 hide key board
+        InputMethodManager imm = (InputMethodManager) getSystemService(Context.INPUT_METHOD_SERVICE);
+        imm.hideSoftInputFromWindow(EmvActivity.this.getCurrentFocus().getWindowToken(), 0);
+
+
         button.setEnabled(false);
         payProcessor.pay(amount, processorListener);
     }
@@ -135,6 +143,7 @@ public class EmvActivity extends BaseActivity {
     private PayProcessor.PayProcessorListener processorListener = new PayProcessor.PayProcessorListener() {
         @Override
         public void onRetry(int retryFlag) {
+            Log.d(TAG, "onRetry: " + " reading card");
             if (retryFlag == 0) {
                 showResult(textView, "Please Insert/Tap Card ");
             } else {
@@ -249,7 +258,9 @@ public class EmvActivity extends BaseActivity {
                     break;
             }
             showResult(textView, ">>>onCompleted :" + resultText);
-            showResult(textView, "" + EmvUtil.showEmvTransResult().toString());
+            if ((result == APPROVED_BY_OFFLINE) || (result ==APPROVED_BY_ONLINE)){
+                showResult(textView, "" + EmvUtil.showEmvTransResult().toString());
+            }
             stopEmvProcess();
         }
     };
