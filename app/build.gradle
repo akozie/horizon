@@ -21,7 +21,7 @@ def getVersionCode() {
 
 static def getVersionName() {
     def date = new Date()
-    def versionName = "1.06." + date.format('yyyyMMddHH')
+    def versionName = "1.07." + date.format('yyyyMMddHH')
     return versionName
 }
 
@@ -34,7 +34,7 @@ android {
 
     defaultConfig {
         applicationId "com.horizonpay.sample"
-        minSdkVersion 21
+        minSdkVersion 22
         targetSdkVersion 26
         versionCode currentVersionCode
         versionName currentVersionName
@@ -74,15 +74,13 @@ dependencies {
     implementation 'androidx.appcompat:appcompat:1.2.0'
     implementation 'androidx.annotation:annotation:1.1.0'
     implementation 'com.jakewharton:butterknife:10.2.0'
+    implementation files('libs/horizonpay_smartpossdk_V1.12.230801.jar')
+
     annotationProcessor 'com.jakewharton:butterknife-compiler:10.2.0'
     implementation 'com.github.f0ris.sweetalert:library:1.5.1'
 
-//    implementation files('libs/horizonpay_smartpossdk_V1.6.210315.jar')
-//    implementation files('libs/horizonpay_smartpossdk_V1.8.210721.jar')
-//    implementation files('libs/horizonpay_smartpossdk_V1.9.211103.jar')
-//    implementation files('libs/horizonpay_smartpossdk_V1.9.211112.jar')
-//    implementation files('libs/horizonpay_smartpossdk_V1.10.220313.jar')
-    implementation files('libs/horizonpay_smartpossdk_V1.11.220410.jar')
+
+//    implementation files('libs/horizonpay_smartpossdk_V1.11.220410.jar')
     implementation files('libs/horizon_utils_V1.9.jar')
 
     // net

@@ -129,7 +129,8 @@ public class AidManagerActivity extends BaseActivity {
                 builder.append("\n TAC_Default: " + emvAidPara.getTacDefault());
                 builder.append("\n TAC_Online: " + emvAidPara.getTacOnline());
                 builder.append("\n TAC_Denial: " + emvAidPara.getTacDenial());
-                builder.append("\n RFOfflineLimit: " + emvAidPara.getRdVisaTransLimit());
+                builder.append("\n RdVisaTransLimit: " + emvAidPara.getRdVisaTransLimit());
+                builder.append("\n RFOfflineLimit: " + emvAidPara.getRdCtlsFloorLimit());
                 builder.append("\n RFTransLimit: " + emvAidPara.getRdCtlsTransLimit());
                 builder.append("\n RFCVMLimit: " + emvAidPara.getRdCtlsCvmLimit());
                 builder.append("\n DDOL: " + emvAidPara.getDDOL());

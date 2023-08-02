@@ -110,6 +110,15 @@ public class PinPad3DesActivity extends BaseActivity {
         try {
             // KEK: FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
             // MK:  31313131313131313131313131313131
+            // FIXME: 2023/8/1 add the load tek ----bruce
+            byte[] TKey = HexUtil.hexStringToByte("FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF");
+            boolean ret = innerpinpad.injectTek(KEK_KEY_INDEX,TKey,null);
+            if (ret) {
+                showResult(textView, "injectSecureTEK [FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF] success");
+            } else {
+                showResult(textView, "injectSecureTEK [FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF] failed");
+            }
+
             byte[] masterKey = HexUtil.hexStringToByte("E168332B6C49D3C7E168332B6C49D3C7");
             byte[] kcv = HexUtil.hexStringToByte("40826A58");
             boolean result = innerpinpad.injectSecureTMK(KEK_KEY_INDEX, MASTER_KEY_INDEX, masterKey, kcv);
@@ -219,8 +228,10 @@ public class PinPad3DesActivity extends BaseActivity {
 
 
     private void inputPin() {
+        // FIXME: 2023/8/1 bruce
+        Bundle bundle = setPinpadUI(true);
         try {
-            innerpinpad.inputOnlinePin(new Bundle(), new int[]{4, 4}, 10, "1234567890123456", 0, PinpadConst.PinAlgorithmMode.ISO9564FMT1, new AidlPinPadInputListener.Stub() {
+            innerpinpad.inputOnlinePin(bundle, new int[]{4, 4}, 10, "1234567890123456", 0, PinpadConst.PinAlgorithmMode.ISO9564FMT1, new AidlPinPadInputListener.Stub() {
                 @Override
                 public void onConfirm(byte[] data, boolean noPin, String s) throws RemoteException {
 
@@ -251,8 +262,10 @@ public class PinPad3DesActivity extends BaseActivity {
     }
 
     private void inputOfflinePin() {
+        // FIXME: 2023/8/1 add bruce
+        Bundle bundle = setPinpadUI(true);
         try {
-            innerpinpad.inputOfflinePin(new Bundle(), new int[]{4, 6}, 15, new AidlPinPadInputListener.Stub() {
+            innerpinpad.inputOfflinePin(bundle, new int[]{4, 6}, 15, new AidlPinPadInputListener.Stub() {
                 @Override
                 public void onConfirm(byte[] data, boolean noPin, String s) throws RemoteException {
                     byte[] formatedData = FormatUtils.appendArray(data, (data.length + 7) / 8 * 8, true, (byte) 0x00);
@@ -302,6 +315,32 @@ public class PinPad3DesActivity extends BaseActivity {
     @Override
     protected void setButtonName() {
 
+    }
+
+    // FIXME: 2023/8/1
+
+    /**
+     * add for pin ui
+     * bruce
+     * @param isOnline
+     * @return
+     */
+    private Bundle setPinpadUI(boolean isOnline) {
+        Bundle bundle = new Bundle();
+        bundle.putBoolean(PinpadConst.PinpadShow.COMMON_NEW_LAYOUT, true);
+        bundle.putString(PinpadConst.PinpadShow.COMMON_OK_TEXT, "Enter");
+        bundle.putBoolean(PinpadConst.PinpadShow.COMMON_SUPPORT_BYPASS, false);
+        bundle.putBoolean(PinpadConst.PinpadShow.COMMON_SUPPORT_KEYVOICE, true);
+        bundle.putBoolean(PinpadConst.PinpadShow.COMMON_IS_RANDOM, true);
+        bundle.putBoolean(PinpadConst.PinpadShow.IS_SHOW_PASSWORD_BOX, true);
+
+        if (isOnline) {
+            bundle.putString(PinpadConst.PinpadShow.TITLE_HEAD_CONTENT, "Please Enter PIN");
+        } else {
+            bundle.putString(PinpadConst.PinpadShow.TITLE_HEAD_CONTENT, "Please Enter Offline PIN");
+        }
+
+        return bundle;
     }
 
 

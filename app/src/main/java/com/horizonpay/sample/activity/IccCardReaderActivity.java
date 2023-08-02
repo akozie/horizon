@@ -192,6 +192,16 @@ public class IccCardReaderActivity extends BaseActivity {
         emvTransData.setOtherAmount(0);
         emvTransData.setForceOnline(true);
         emvTransData.setEmvFlowType(EmvConstant.EmvTransFlow.FULL);
+
+        Bundle config = new Bundle();
+        // FIXME: 2023/8/1 use for centerm
+        config.putByte(EmvConstant.EmvTransDataConstants.TRANS_TYPE, (byte) 0x05);
+        try {
+            mEmvL2.setTransDataConfigExt(config);
+        } catch (RemoteException e) {
+            e.printStackTrace();
+        }
+
         try {
             mEmvL2.startEmvProcess(emvTransData, emvStartListener);
         } catch (RemoteException e) {
@@ -217,14 +227,20 @@ public class IccCardReaderActivity extends BaseActivity {
         @Override
         public void onFinalSelectAid(EmvFinalSelectData emvFinalSelectData) throws RemoteException {
             AppLog.d(LOG_TAG, "onFinalSelectAid: " + emvFinalSelectData.getAid());
-            mEmvL2.requestFinalSelectAidResp("");
+            mEmvL2.requestFinalSelectAidResp(emvFinalSelectData.getAid());
         }
 
         @Override
         public void onConfirmCardNo(final String cardNo) throws RemoteException {
             AppLog.d(LOG_TAG, "onConfirmCardNo: " + cardNo);
             AppLog.i(LOG_TAG, "time = " + (System.currentTimeMillis() - startTick) + "ms");
-            mEmvL2.confirmCardNoResp(true);
+//            mEmvL2.confirmCardNoResp(true);
+
+            // FIXME: 2023/8/1 update for centerm
+            showResult(textView, "test result: " + EmvUtil.showEmvTransResult().toString());
+
+            mEmvL2.stopEmvProcess();
+
         }
 
 
