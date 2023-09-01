@@ -74,13 +74,12 @@ dependencies {
     implementation 'androidx.appcompat:appcompat:1.2.0'
     implementation 'androidx.annotation:annotation:1.1.0'
     implementation 'com.jakewharton:butterknife:10.2.0'
-    implementation files('libs/horizonpay_smartpossdk_V1.12.230801.jar')
+    implementation files('libs/horizonpay_smartpossdk_V1.14.230809.jar')
 
     annotationProcessor 'com.jakewharton:butterknife-compiler:10.2.0'
     implementation 'com.github.f0ris.sweetalert:library:1.5.1'
 
 
-//    implementation files('libs/horizonpay_smartpossdk_V1.11.220410.jar')
     implementation files('libs/horizon_utils_V1.9.jar')
 
     // net

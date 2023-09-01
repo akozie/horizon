@@ -5,6 +5,7 @@ import android.os.Build;
 import android.os.Bundle;
 import android.os.RemoteException;
 
+import android.text.TextUtils;
 import android.util.Log;
 import android.widget.Button;
 import android.widget.TextView;
@@ -72,6 +73,7 @@ public class DeviceInfoActivity extends BaseActivity {
             String sdk_version = devInfo.getString(DeviceInfo.DEVICE_SDK_VER);
             String firmware = devInfo.getString(DeviceInfo.DEVICE_FIRMWARE_VER);
             String hl = devInfo.getString(DeviceInfo.DEVICE_HL_VERSION);
+
 
             StringBuilder builder = new StringBuilder();
             builder.append(getString(R.string.vendorInfo) + vendor + "\n");

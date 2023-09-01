@@ -58,7 +58,9 @@ public class BeepActivity extends BaseActivity {
 
         setButtonName();
         try {
-            beeper = DeviceHelper.getBeeper();
+//            beeper = DeviceHelper.getBeeper();
+            beeper = DeviceHelper.getDevice().getBeeper();
+
             isSupport = beeper.isSupport();
         } catch (RemoteException e) {
             e.printStackTrace();

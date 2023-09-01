@@ -1,6 +1,7 @@
 package com.horizonpay.sample;
 
 import android.annotation.SuppressLint;
+import android.content.IntentFilter;
 import android.os.RemoteException;
 import android.util.Log;
 
@@ -45,6 +46,10 @@ public class DeviceHelper {
 
     @SuppressLint("NewApi")
     public static void initDevices(MyApplication app) throws RemoteException {
+//        IntentFilter filter = new IntentFilter();
+//        filter.addAction("android.intent.action.PACKAGE_ADDED");
+//        filter.addDataScheme("package");
+
         application = app;
         if (application == null) {
             return;
@@ -52,10 +57,12 @@ public class DeviceHelper {
         device = application.getDevice();
         if (device != null) {
             try {
+//                emvHandler = device.getNewEmvL2("com.horizonpay.sample");
                 pinpad = device.getPinpad(false);
                 sysHandle = device.getSysHandler();
                 printer = device.getPrinter();
                 emvHandler = device.getEmvL2();
+
                 cardReader = device.getCardReader();
                 led = device.getLED();
                 beeper = device.getBeeper();
@@ -213,6 +220,7 @@ public class DeviceHelper {
             checkState();
             try {
                 return application.getDevice().getEmvL2();
+//                return application.getDevice().getNewEmvL2("com.horizonpay.sample");
             } catch (RemoteException e) {
                 throw new RemoteException("PinPad service acquisition failed, please try again later.");
             }

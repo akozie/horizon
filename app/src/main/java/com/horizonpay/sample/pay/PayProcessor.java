@@ -213,6 +213,7 @@ public class PayProcessor {
         public void onConfirmCardNo(final String cardNo) throws RemoteException {
             AppLog.d(LOG_TAG, "onConfirmCardNo: " + cardNo);
             AppLog.i(LOG_TAG, "time = " + (System.currentTimeMillis() - startTick) + "ms");
+            AppLog.d(LOG_TAG,"countryCode:" + mEmvL2.getTagValue("9F1A"));
             cardNum = cardNo;
             mEmvL2.confirmCardNoResp(true);
         }
@@ -272,7 +273,7 @@ public class PayProcessor {
             }
             AppLog.d(LOG_TAG, "resp Code: " + respCode);
             AppLog.d(LOG_TAG, "iccData: " + iccData);
-            mEmvL2.requestOnlineResp(respCode, iccData);
+            mEmvL2.requestOnlineResp(respCode, null);
         }
 
         @Override
@@ -630,8 +631,9 @@ public class PayProcessor {
         bundle.putBoolean(PinpadConst.PinpadShow.COMMON_NEW_LAYOUT, true);
         bundle.putString(PinpadConst.PinpadShow.COMMON_OK_TEXT, "OK");
         bundle.putBoolean(PinpadConst.PinpadShow.COMMON_SUPPORT_BYPASS, false);
-        bundle.putBoolean(PinpadConst.PinpadShow.COMMON_SUPPORT_KEYVOICE, false);
+        bundle.putBoolean(PinpadConst.PinpadShow.COMMON_SUPPORT_KEYVOICE, true);
         bundle.putBoolean(PinpadConst.PinpadShow.COMMON_IS_RANDOM, true);
+        bundle.putBoolean(PinpadConst.PinpadShow.IS_SHOW_PASSWORD_BOX, true);
         if (lefttimes == 3) {
             bundle.putString(PinpadConst.PinpadShow.TITLE_HEAD_CONTENT, "Please Enter PIN:");
         } else if (lefttimes == 2) {
@@ -703,7 +705,7 @@ public class PayProcessor {
     private void setEmvTransDataExt() {
         Bundle config = new Bundle();
         config.putInt(EmvConstant.EmvTransDataConstants.KERNEL_MODE, 0x01);
-        config.putByte(EmvConstant.EmvTransDataConstants.TRANS_TYPE, (byte) 0x30);
+        config.putByte(EmvConstant.EmvTransDataConstants.TRANS_TYPE, (byte) 0x00);
 
         config.putStringArrayList(EmvConstant.EmvTerminalConstraints.CONFIG, createArrayList("DF81180170", "DF81190118", "DF811B0130"));
         try {
@@ -722,6 +724,7 @@ public class PayProcessor {
         emvTransData.setForceOnline(true);
         emvTransData.setEmvFlowType(EmvConstant.EmvTransFlow.FULL);
         setEmvTransDataExt();   // Set ext trans data.
+
         try {
             mEmvL2.startEmvProcess(emvTransData, emvStartListener);
         } catch (RemoteException e) {

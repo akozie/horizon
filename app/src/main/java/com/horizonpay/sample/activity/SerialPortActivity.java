@@ -8,6 +8,7 @@ import android.os.Bundle;
 import android.os.RemoteException;
 import android.os.SystemClock;
 import android.text.TextUtils;
+import android.util.Log;
 import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
@@ -109,6 +110,32 @@ public class SerialPortActivity extends BaseActivity {
         int ret = 0;
         try {
             ret = serialPort.open();
+            // FIXME: 2023/8/28 need to connect again
+            if (ret != 0){
+                serialPort.close();
+                ret = serialPort.open();
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+
+        if (ret == SdkResult.Success) {
+            isOpen = true;
+            showResult(textView, "Serial port connect success");
+            recv();
+        } else {
+            showResult(textView, "connect fail:" + ret);
+            isOpen = false;
+        }
+
+    }
+
+    private void connectAgain() {
+        setConfig();
+        int ret = 0;
+        try {
+            serialPort.close();
+            ret = serialPort.open();
         } catch (Exception e) {
             e.printStackTrace();
         }
@@ -120,6 +147,8 @@ public class SerialPortActivity extends BaseActivity {
             showResult(textView, "connect fail:" + ret);
             isOpen = false;
         }
+
+
 
     }
 
@@ -145,8 +174,13 @@ public class SerialPortActivity extends BaseActivity {
             AppLog.d(TAG, "send: " + ConvertUtils.bytes2HexString(data));
             int send = serialPort.send(data);
             showResult(textView, "send ret:" + send);
+            if (send != 0){
+                showResult(textView, "please open serial again");
+                connectAgain();
+            }
 
-            recv();
+
+//            recv();
         } catch (RemoteException e) {
             showResult(textView, e.getMessage());
         }
@@ -163,9 +197,11 @@ public class SerialPortActivity extends BaseActivity {
                         byte[] recvBytes = new byte[1024];
 
                         int read = serialPort.read(recvBytes, recvBytes.length, 1_000);
-                        recvBytes = Arrays.copyOfRange(recvBytes, 0, read);
+                        Log.d(TAG, "run:  " + read);
 
                         if (read > 0) {
+                            recvBytes = Arrays.copyOfRange(recvBytes, 0, read);
+
                             showResult(textView, ConvertUtils.bytes2HexString(recvBytes) + "\r\n");
                         }
 

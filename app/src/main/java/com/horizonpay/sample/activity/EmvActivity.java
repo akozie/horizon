@@ -102,6 +102,7 @@ public class EmvActivity extends BaseActivity {
         setButtonName();
         try {
             mEmvL2 = DeviceHelper.getEmvHandler();
+            Log.d(TAG, "onCreate: " + mEmvL2);
             mPinPad = DeviceHelper.getPinpad();
             isSupport = mEmvL2.isSupport();
         } catch (RemoteException e) {
@@ -262,6 +263,13 @@ public class EmvActivity extends BaseActivity {
                 showResult(textView, "" + EmvUtil.showEmvTransResult().toString());
             }
             stopEmvProcess();
+
+            try {
+                Log.d(TAG, "onCompleted: finish: " + mEmvL2.getTagValue("5A"));
+            } catch (RemoteException e) {
+                throw new RuntimeException(e);
+            }
+
         }
     };
 

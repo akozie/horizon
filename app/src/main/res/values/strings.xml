@@ -168,4 +168,5 @@
     <string name="fail_list">Fail List</string>
     <string name="api_test">API TEST</string>
     <string name="demo_ver">Demo Version:</string>
+    <string name="sp">"Sp: "</string>
 </resources>

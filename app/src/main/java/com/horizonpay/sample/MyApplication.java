@@ -75,6 +75,8 @@ public class MyApplication extends Application {
         @Override
         public void binderDied() {
 
+            AppLog.d(TAG,"binderDied deviceing");
+
             if (MyApplication.this.device == null) {
                 AppLog.d(TAG,"binderDied device is null");
                 return;

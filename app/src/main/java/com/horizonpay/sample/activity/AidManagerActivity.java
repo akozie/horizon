@@ -3,6 +3,7 @@ package com.horizonpay.sample.activity;
 import android.os.Bundle;
 import android.os.RemoteException;
 import android.os.SystemClock;
+import android.util.Log;
 import android.view.View;
 import android.widget.TextView;
 
@@ -48,6 +49,7 @@ public class AidManagerActivity extends BaseActivity {
 
         try {
             mEmvL2 = DeviceHelper.getEmvHandler();
+            Log.d(LOG_TAG, "onCreate: " + mEmvL2);
             isSupport = mEmvL2.isSupport();
         } catch (RemoteException e) {
             e.printStackTrace();
