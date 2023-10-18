@@ -204,7 +204,7 @@ public class SysActivity extends BaseActivity {
             public void run() {
                 super.run();
                 try {
-                    final String ret = system.unInstallApp("com.horizon.staff");
+                    final String ret = system.unInstallApp("cn.horizonpay.mpos.hpmps");
                     System.out.println("unInstallApp->" + ret);
                     runOnUiThread(new Runnable() {
                         @Override

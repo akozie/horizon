@@ -91,6 +91,7 @@ public class PayProcessor {
             mCardReader = DeviceHelper.getCardReader();
             mEmvL2 = DeviceHelper.getEmvHandler();
             mPinPad = DeviceHelper.getPinpad();
+            mEmvL2.isSupport();
         } catch (RemoteException e) {
             e.printStackTrace();
         }
@@ -213,7 +214,7 @@ public class PayProcessor {
         public void onConfirmCardNo(final String cardNo) throws RemoteException {
             AppLog.d(LOG_TAG, "onConfirmCardNo: " + cardNo);
             AppLog.i(LOG_TAG, "time = " + (System.currentTimeMillis() - startTick) + "ms");
-            AppLog.d(LOG_TAG,"countryCode:" + mEmvL2.getTagValue("9F1A"));
+            AppLog.d(LOG_TAG,"countryCode:" + mEmvL2.getTagValue("9F1A") + " " + mEmvL2.getTagValue("5F20"));
             cardNum = cardNo;
             mEmvL2.confirmCardNoResp(true);
         }
@@ -280,6 +281,7 @@ public class PayProcessor {
         public void onFinish(final int emvResult, EmvTransOutputData emvTransOutputData) throws RemoteException {
             AppLog.d(LOG_TAG, "CallBack onFinish: ");
             AppLog.d(LOG_TAG, "time = " + (System.currentTimeMillis() - startTick) + "ms");
+            AppLog.d(LOG_TAG,"get tk1:" + mEmvL2.getTagValue("56") + " " + mEmvL2.getTagValue("5F20"));
 
             emvFinish(emvResult, emvTransOutputData);
         }

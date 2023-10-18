@@ -1,33 +1,21 @@
 package com.horizonpay.sample.activity;
 
 
-import android.os.Build;
 import android.os.Bundle;
 import android.os.RemoteException;
-
-import android.text.TextUtils;
-import android.util.Log;
 import android.widget.Button;
 import android.widget.TextView;
 
 import com.horizonpay.sample.BuildConfig;
 import com.horizonpay.sample.DeviceHelper;
-import com.horizonpay.sample.MyApplication;
 import com.horizonpay.sample.R;
+import com.horizonpay.sample.utils.SystemPropertiesUtils;
+import com.horizonpay.smartpossdk.data.SysConst.DeviceInfo;
+import com.horizonpay.utils.ToastUtils;
 
 import butterknife.BindView;
 import butterknife.ButterKnife;
 import butterknife.OnClick;
-
-import com.horizonpay.sample.utils.AppLog;
-import com.horizonpay.sample.utils.EmvUtil;
-import com.horizonpay.smartpossdk.data.SysConst.DeviceInfo;
-import com.horizonpay.utils.BitUtils;
-import com.horizonpay.utils.ConvertUtils;
-import com.horizonpay.utils.FormatUtils;
-import com.horizonpay.utils.ToastUtils;
-
-import java.math.BigDecimal;
 
 
 /***************************************************************************************************
@@ -73,6 +61,8 @@ public class DeviceInfoActivity extends BaseActivity {
             String sdk_version = devInfo.getString(DeviceInfo.DEVICE_SDK_VER);
             String firmware = devInfo.getString(DeviceInfo.DEVICE_FIRMWARE_VER);
             String hl = devInfo.getString(DeviceInfo.DEVICE_HL_VERSION);
+            //
+            String debug = SystemPropertiesUtils.isDebug(DeviceInfoActivity.this);
 
 
             StringBuilder builder = new StringBuilder();
@@ -84,6 +74,7 @@ public class DeviceInfoActivity extends BaseActivity {
             builder.append(getString(R.string.firmware) + firmware + "\n");
             builder.append(getString(R.string.hl) + hl + "\n");
             builder.append(getString(R.string.demo_ver) + BuildConfig.VERSION_NAME + "\n");
+//            builder.append("DebugMode: " + debug);
 
             showResult(textView, builder.toString());
         } catch (RemoteException e) {

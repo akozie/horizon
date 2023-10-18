@@ -36,6 +36,7 @@ public class AidsUtil {
         capkEntityList.addAll(generateJcbTestCapks());
         capkEntityList.addAll(generateJcbLiveCapks());
         capkEntityList.addAll(generateCupTestCapks());
+        capkEntityList.addAll(generateVerveCapks());
         return capkEntityList;
     }
 
@@ -203,9 +204,255 @@ public class AidsUtil {
                 .build();
         aidEntityList.add(appCupQuasiCredit);
 
+        //verve
+        AidEntity verveCredit = new AidEntity.Builder()
+                .AID("A0000003710001")
+                .selFlag(0)
+                .appVersion("0100")
+                .DDOL("9F3704")
+                .tacDefault("D84000A800")
+                .tacOnline("D84004F800")
+                .tacDenial("0010000000")
+                .rdCtlsFloorLimit(0)
+                .rdCtlsCvmLimit(100000)
+                .rdCtlsTransLimit(999999999)
+                .rdVisaTransLimit(10000)
+                .floorLimit(0)
+                .onlinePinCap(true)
+                .maxTargetPer(99)
+                .build();
+        aidEntityList.add(verveCredit);
+
         return aidEntityList;
 
 
+    }
+
+    private static List<AidEntity> defaultAids(){
+        List<AidEntity> aidEntityList =new ArrayList<>();
+
+        AidEntity appAmex= AidEntity.builder()
+                .AID("A0000000031010")
+                .targetPer(80)
+                .maxTargetPer(80)
+                .floorLimit(0)
+                .threshold(0)
+                .tacDefault("D84000A800")
+                .tacDenial("0010000000")
+                .tacOnline("D84004F800")
+                .DDOL("9F3704")
+                .DDOL("9F02065F2A029A039C0195059F3704")
+                .appVersion("0020")
+                .selFlag(0)
+                .rdCtlsFloorLimit(0)
+                .rdCtlsCvmLimit(0)
+                .rdCtlsTransLimit(10000)
+                .rdVisaTransLimit(10000)
+                .onlinePinCap(true)
+                .build();
+        aidEntityList.add(appAmex);
+
+        AidEntity appMaster2= AidEntity.builder()
+                .AID("A0000000032010")
+                .targetPer(80)
+                .maxTargetPer(80)
+                .floorLimit(0)
+                .threshold(0)
+                .tacDenial("0010000000")
+                .tacOnline("D84004F800")
+                .tacDefault("D84000A800")
+                .DDOL("9F3704")
+                .DDOL("9F02065F2A029A039C0195059F3704")
+                .appVersion("0020")
+                .selFlag(0)
+                .rdCtlsFloorLimit(0)
+                .rdCtlsCvmLimit(0)
+                .rdCtlsTransLimit(10000)
+                .rdVisaTransLimit(10000)
+                .onlinePinCap(true)
+                .build();
+        aidEntityList.add(appMaster2);
+
+        AidEntity appVisa= AidEntity.builder()
+                .AID("A0000000033010")
+                .targetPer(80)
+                .maxTargetPer(80)
+                .floorLimit(0)
+                .threshold(0)
+                .tacDenial("0010000000")
+                .tacOnline("D84004F800")
+                .tacDefault("D84000A800")
+                .DDOL("9F3704")
+                .DDOL("9F02065F2A029A039C0195059F3704")
+                .appVersion("0020")
+                .selFlag(0)
+                .rdCtlsFloorLimit(0)
+                .rdCtlsCvmLimit(0)
+                .rdCtlsTransLimit(10000)
+                .rdVisaTransLimit(10000)
+                .onlinePinCap(true)
+                .build();
+        aidEntityList.add(appVisa);
+
+        AidEntity appVisa1= AidEntity.builder()
+                .AID("A0000000038010")
+                .targetPer(80)
+                .maxTargetPer(80)
+                .floorLimit(0)
+                .threshold(0)
+                .tacDenial("0010000000")
+                .tacOnline("D84004F800")
+                .tacDefault("D84000A800")
+                .DDOL("9F3704")
+                .DDOL("9F02065F2A029A039C0195059F3704")
+                .appVersion("0020")
+                .selFlag(0)
+                .rdCtlsFloorLimit(0)
+                .rdCtlsCvmLimit(0)
+                .rdCtlsTransLimit(10000)
+                .rdVisaTransLimit(10000)
+                .onlinePinCap(true)
+                .build();
+        aidEntityList.add(appVisa1);
+
+
+
+        AidEntity appJcb= AidEntity.builder()
+                .AID("A0000000041010")
+                .targetPer(80)
+                .maxTargetPer(80)
+                .floorLimit(0)
+                .threshold(0)
+                .tacDenial("0010000000")
+                .tacOnline("FCF8E4F880")
+                .tacDefault("D84000A800")
+                .DDOL("9F3704")
+                .DDOL("9F02065F2A029A039C0195059F3704")
+                .appVersion("0002")
+                .selFlag(0)
+                .rdCtlsFloorLimit(0)
+                .rdCtlsCvmLimit(0)
+                .rdCtlsTransLimit(10000)
+                .rdVisaTransLimit(10000)
+                .onlinePinCap(true)
+                .build();
+        aidEntityList.add(appJcb);
+
+
+
+        AidEntity appCupDebit = new AidEntity.Builder()
+                .AID("A0000000042010")
+                .targetPer(80)
+                .maxTargetPer(80)
+                .floorLimit(0)
+                .threshold(0)
+                .tacDenial("0010000000")
+                .tacOnline("D84004F800")
+                .tacDefault("FCF0E40800")
+                .DDOL("9F3704")
+                .DDOL("9F02065F2A029A039C0195059F3704")
+                .appVersion("0020")
+                .selFlag(0)
+                .rdCtlsFloorLimit(0)
+                .rdCtlsCvmLimit(0)
+                .rdCtlsTransLimit(10000)
+                .rdVisaTransLimit(10000)
+                .onlinePinCap(true)
+                .build();
+
+
+        aidEntityList.add(appCupDebit);
+        AidEntity appCupDebit1 = new AidEntity.Builder()
+                .AID("A000000891010101")
+                .targetPer(80)
+                .maxTargetPer(80)
+                .floorLimit(0)
+                .threshold(0)
+                .tacDenial("0010000000")
+                .tacOnline("FCF8E4F880")
+                .tacDefault("D84000A800")
+                .DDOL("9F3704")
+                .DDOL("9F02065F2A029A039C0195059F3704")
+                .appVersion("0002")
+                .selFlag(0)
+                .rdCtlsFloorLimit(0)
+                .rdCtlsCvmLimit(0)
+                .rdCtlsTransLimit(10000)
+                .rdVisaTransLimit(10000)
+                .onlinePinCap(true)
+                .build();
+
+
+        aidEntityList.add(appCupDebit1);
+        AidEntity appCupDebit2 = new AidEntity.Builder()
+                .AID("A000000891010102")
+                .targetPer(80)
+                .maxTargetPer(80)
+                .floorLimit(0)
+                .threshold(0)
+                .tacDenial("0010000000")
+                .tacOnline("FCF8E4F880")
+                .tacDefault("D84000A800")
+                .DDOL("9F3704")
+                .DDOL("9F02065F2A029A039C0195059F3704")
+                .appVersion("0002")
+                .selFlag(0)
+                .rdCtlsFloorLimit(0)
+                .rdCtlsCvmLimit(0)
+                .rdCtlsTransLimit(10000)
+                .rdVisaTransLimit(10000)
+                .onlinePinCap(true)
+                .build();
+
+
+        aidEntityList.add(appCupDebit2);
+        AidEntity appCupDebit3 = new AidEntity.Builder()
+                .AID("A000000891010103")
+                .targetPer(80)
+                .maxTargetPer(80)
+                .floorLimit(0)
+                .threshold(0)
+                .tacDenial("0010000000")
+                .tacOnline("FCF8E4F880")
+                .tacDefault("D84000A800")
+                .DDOL("9F3704")
+                .DDOL("9F02065F2A029A039C0195059F3704")
+                .appVersion("0002")
+                .selFlag(0)
+                .rdCtlsFloorLimit(0)
+                .rdCtlsCvmLimit(0)
+                .rdCtlsTransLimit(10000)
+                .rdVisaTransLimit(10000)
+                .onlinePinCap(true)
+                .build();
+
+
+        aidEntityList.add(appCupDebit3);
+        AidEntity appCupDebit4 = new AidEntity.Builder()
+                .AID("A000000891010104")
+                .targetPer(80)
+                .maxTargetPer(80)
+                .floorLimit(0)
+                .threshold(0)
+                .tacDenial("0010000000")
+                .tacOnline("FCF8E4F880")
+                .tacDefault("D84000A800")
+                .DDOL("9F3704")
+                .DDOL("9F02065F2A029A039C0195059F3704")
+                .appVersion("0002")
+                .selFlag(0)
+                .rdCtlsFloorLimit(0)
+                .rdCtlsCvmLimit(0)
+                .rdCtlsTransLimit(10000)
+                .rdVisaTransLimit(10000)
+                .onlinePinCap(true)
+                .build();
+
+
+        aidEntityList.add(appCupDebit4);
+
+
+        return aidEntityList;
     }
 
     private static List<CapkEntity> generateAmexTestCapks(){
@@ -674,6 +921,51 @@ public class AidsUtil {
 
         return capkEntityList;
     }
+
+    private static List<CapkEntity> generateVerveCapks() {
+        List<CapkEntity> capkEntityList = new ArrayList<>();
+
+        CapkEntity capkCup0x0A = CapkEntity.builder()
+                .RID("A000000371")
+                .capkIndex(0x05)
+                .arithInd(0x01)
+                .hashInd(0x01)
+                .expDate("251231")
+                .modul("B036A8CAE0593A480976BFE84F8A67759E52B3D9F4A68CCC37FE720E594E5694CD1AE20E1B120D7A18FA5C70E044D3B12E932C9BBD9FDEA4BE11071EF8CA3AF48FF2B5DDB307FC752C5C73F5F274D4238A92B4FCE66FC93DA18E6C1CC1AA3CFAFCB071B67DAACE96D9314DB494982F5C967F698A05E1A8A69DA931B8E566270F04EAB575F5967104118E4F12ABFF9DEC92379CD955A10675282FE1B60CAD13F9BB80C272A40B6A344EA699FB9EFA6867")
+                .exponent("03")
+                .checkSum("676822D335AB0D2C3848418CB546DF7B6A6C32C0")
+                .build();
+        capkEntityList.add(capkCup0x0A);
+
+
+        capkCup0x0A = CapkEntity.builder()
+                .RID("A000000371")
+                .capkIndex(0x04)
+                .arithInd(0x01)
+                .hashInd(0x01)
+                .expDate("211231")
+                .modul("D13CD5E1B921E4E0F0D40E2DE14CCE73E3A34ED2DCFA826531D8195641091E37C8474D19B686E8243F089A69F7B18D2D34CB4824F228F7750F96D1EFBDFF881F259A8C04DE64915A3A3D7CB846135F4083C93CDE755BC808886F600542DFF085558D5EA7F45CB15EC835064AA856D602A0A44CD021F54CF8EC0CC680B54B3665ABE74A7C43D02897FF84BB4CB98BC91D")
+                .exponent("03")
+                .checkSum("8B36A3E3D814CE6C6EBEAAF27674BB7BC67275B1")
+                .build();
+        capkEntityList.add(capkCup0x0A);
+
+        capkCup0x0A = CapkEntity.builder()
+                .RID("A000000371")
+                .capkIndex(0x03)
+                .arithInd(0x01)
+                .hashInd(0x01)
+                .expDate("211231")
+                .modul("d06238b856cf2c8890a7f668ca17c19247498d193a7c11e7105dedeee6a873e8189e50493e9b17547c42ea4fa88bbef30bb6bc2409246ccc95f36622a7f4d92d46444f20b1b24bf63c5b28395d8ef18c23205c2119dfe5fba2fbfc311b2fe8a6a75b35a7dab72d421792a500cdfd8133b8a97d84a49c0bd22d52d06ea5e0ef3e471d47d8370c37aa48b564689d0035d9")
+                .exponent("03")
+                .checkSum("319F3C608B67F1118C729B0E1516EAB07CB290C8")
+                .build();
+        capkEntityList.add(capkCup0x0A);
+
+        return capkEntityList;
+
+    }
+
 
 
 }

@@ -3,6 +3,7 @@ package com.horizonpay.sample.activity;
 import android.os.Bundle;
 import android.os.RemoteException;
 
+import android.util.Log;
 import android.widget.Button;
 import android.widget.TextView;
 
@@ -19,7 +20,10 @@ import com.horizonpay.smartpossdk.aidl.cpucard.PApduEntity;
 import com.horizonpay.smartpossdk.aidl.emv.AidlCheckCardListener;
 import com.horizonpay.smartpossdk.aidl.magcard.TrackData;
 
+import com.horizonpay.utils.ConvertUtils;
 import com.horizonpay.utils.ToastUtils;
+
+import java.util.Arrays;
 
 import butterknife.BindView;
 import butterknife.ButterKnife;
@@ -144,7 +148,7 @@ public class CpuCardActivity extends BaseActivity {
 
 
             byte[] cmdBytes = HexUtil.hexStringToByte(cmd);
-            byte[] dataArray = HexUtil.hexStringToByte(data);
+            byte[] dataArray = ConvertUtils.hexString2Bytes(data);
             byte[] tmp = new byte[256];
 
             System.arraycopy(dataArray, 0, tmp, 0, dataArray.length);
@@ -156,14 +160,17 @@ public class CpuCardActivity extends BaseActivity {
             apduEntity.setP1(cmdBytes[2]);
             apduEntity.setP2(cmdBytes[3]);
             apduEntity.setLc(dataArray.length);
-            apduEntity.setLe(le);
+            apduEntity.setLe(0x06);
             apduEntity.setDataIn(tmp);
+
+            Log.d(LOG_TAG, "exchangeApdu: " + ConvertUtils.bytes2HexString(Arrays.copyOfRange(apduEntity.getDataIn(),0,apduEntity.getLc())));
+
             boolean ret = cpucard.exchangeApdu(apduEntity);
             cpucard.powerOff();
 
             if (ret == true) {
                 if (apduEntity.getDataOutLen() > 0) {
-                    showResult(textView, HexUtil.bytesToHexString(apduEntity.getDataOut()));
+                    showResult(textView, ConvertUtils.bytes2HexString(Arrays.copyOfRange(apduEntity.getDataOut(),0,apduEntity.getDataOutLen())));
                 } else {
 
                 }

@@ -110,6 +110,7 @@ public class SerialPortActivity extends BaseActivity {
         int ret = 0;
         try {
             ret = serialPort.open();
+            Log.d(TAG, "connect open: " + ret);
             // FIXME: 2023/8/28 need to connect again
             if (ret != 0){
                 serialPort.close();

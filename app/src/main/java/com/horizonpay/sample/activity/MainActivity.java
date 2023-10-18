@@ -16,6 +16,9 @@ import android.widget.TextView;
 import androidx.appcompat.app.AppCompatActivity;
 import com.horizonpay.sample.R;
 import com.horizonpay.sample.model.Catalog;
+import com.horizonpay.sample.utils.HexUtil;
+import com.horizonpay.smartpossdk.aidl.cpucard.PApduEntity;
+import com.horizonpay.utils.ConvertUtils;
 
 
 import java.util.ArrayList;
@@ -140,6 +143,51 @@ public class MainActivity extends AppCompatActivity {
         catalogs.add(new Catalog(getString(R.string.pressure_test_print), PressurePrintActivity.class));
         catalogs.add(new Catalog(getString(R.string.serialport_test), SerialPortActivity.class));
         catalogs.add(new Catalog(getString(R.string.api_test), SysActivity.class));
+
+        String cmd = "00A40400";
+        String data = "325041592E5359532E4444463031";
+        byte le = 0x06;
+
+        byte[] cmdBytes = ConvertUtils.hexString2Bytes(cmd);
+        byte[] dataArray = ConvertUtils.hexString2Bytes(data);
+        byte[] temp = new byte[1];
+
+        byte[] tmp = new byte[256];
+        System.arraycopy(dataArray, 0, tmp, 0, dataArray.length);
+
+        PApduEntity apduEntity = new PApduEntity();
+
+        apduEntity.setCla(cmdBytes[0]);
+        apduEntity.setIns(cmdBytes[1]);
+        apduEntity.setP1(cmdBytes[2]);
+        apduEntity.setP2(cmdBytes[3]);
+        apduEntity.setLc(dataArray.length);
+        apduEntity.setLe(le);
+        apduEntity.setDataIn(dataArray);
+
+        Log.d("MainActivity", "addCatalog: " + ConvertUtils.bytes2HexString(cmdBytes) +" len: " + cmdBytes.length);
+        StringBuilder sb = new StringBuilder();
+
+        temp[0] = apduEntity.getCla();
+        sb.append(ConvertUtils.bytes2HexString(temp));
+        temp[0] = apduEntity.getIns();
+        sb.append(ConvertUtils.bytes2HexString(temp));
+
+        temp[0] = apduEntity.getP1();
+        sb.append(ConvertUtils.bytes2HexString(temp));
+        temp[0] = apduEntity.getP2();
+        sb.append(ConvertUtils.bytes2HexString(temp));
+        temp = ConvertUtils.long2BytesHex(apduEntity.getLc(),1) ;
+        sb.append(ConvertUtils.bytes2HexString(temp));
+
+
+        sb.append(ConvertUtils.bytes2HexString(apduEntity.getDataIn()));
+        temp = ConvertUtils.long2BytesHex(apduEntity.getLe(),1) ;
+        sb.append(ConvertUtils.bytes2HexString(temp));
+
+//       byte[] tmp = ConvertUtils.long2BytesHex(255,1);
+//       temp[0] = cmdBytes[0];
+        Log.d("MainActivity","one cmd ni: " + sb.toString());
 
     }
 

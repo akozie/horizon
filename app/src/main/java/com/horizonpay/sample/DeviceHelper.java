@@ -55,6 +55,7 @@ public class DeviceHelper {
             return;
         }
         device = application.getDevice();
+
         if (device != null) {
             try {
 //                emvHandler = device.getNewEmvL2("com.horizonpay.sample");

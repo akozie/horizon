@@ -8,8 +8,6 @@ import android.view.View;
 import android.widget.TextView;
 
 import com.horizonpay.sample.DeviceHelper;
-import com.horizonpay.sample.MyApplication;
-
 import com.horizonpay.sample.R;
 import com.horizonpay.sample.utils.AidsUtil;
 import com.horizonpay.smartpossdk.aidl.emv.AidEntity;
@@ -84,7 +82,13 @@ public class AidManagerActivity extends BaseActivity {
 
     private void downloadAID() {
         List<AidEntity> aidEntityList = AidsUtil.getAllAids();
+
         boolean ret = false;
+//        try {
+//            mEmvL2.addAids(aidEntityList);
+//        } catch (RemoteException e) {
+//            throw new RuntimeException(e);
+//        }
         for (int i = 0; i < aidEntityList.size(); i++) {
             String tip = "Download aid" + String.format("(%d)", i);
             showResult(textView, tip);

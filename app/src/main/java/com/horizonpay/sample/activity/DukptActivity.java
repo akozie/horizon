@@ -170,7 +170,7 @@ public class DukptActivity extends BaseActivity {
 
     private void dukptEncrypt() {
         try {
-            String data = "12345678ABCDEFGH";
+            String data = "4960092291228127D200922613418746";
 
             int alg = PinpadConst.AlgoMode.ALG_CBC;
             int oper = PinpadConst.EncryptMode.MODE_ENCRYPT;
@@ -203,7 +203,7 @@ public class DukptActivity extends BaseActivity {
             String key = "C1D0F8FB4958670DBA40AB1F3752EF0D";
             String ksn = "FFFF9876543210" + "000000";
 
-            pinpad.setKeyAlgorithm(PinpadConst.KeyAlgorithm.DUKPT);
+            pinpad.setKeyAlgorithm(PinpadConst.KeyAlgorithm.DUKPT_2);
 
             DukptObj dukptObj = new DukptObj(key, ksn, PinpadConst.DukptKeyType.DUKPT_IPEK_PLAINTEXT, PinpadConst.DukptKeyIndex.DUKPT_KEY_INDEX_0);
             int ret = pinpad.dukptKeyLoad(dukptObj);
