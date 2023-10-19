@@ -2,6 +2,7 @@ package com.horizonpay.sample.activity;
 
 import android.os.Bundle;
 import android.os.RemoteException;
+import android.text.TextUtils;
 import android.util.Log;
 import android.view.View;
 import android.widget.TextView;
@@ -155,12 +156,18 @@ public class DukptActivity extends BaseActivity {
             int type = PinpadConst.DukptType.DUKPT_DES_KEY_DATA1;
             int alg = PinpadConst.AlgoMode.ALG_CBC;
             int oper = PinpadConst.EncryptMode.MODE_DECRYPT;
+            int index = PinpadConst.DukptKeyIndex.DUKPT_KEY_INDEX_0;
 
             DukptEncryptObj dukptEncryptObj = new DukptEncryptObj(type, oper, alg, data);
             Bundle bundle = pinpad.dukptCalcDes(dukptEncryptObj);
 
+            if (TextUtils.isEmpty(bundle.getString(DukptEncryptObj.DUKPT_DATA))){
+                showResult(textView, "this terminal don't support dukpt decrypt");
 
-            showResult(textView, "dukpt decrypt:" + bundle.getString(DukptEncryptObj.DUKPT_DATA));
+            }else {
+                showResult(textView, "dukpt decrypt:" + bundle.getString(DukptEncryptObj.DUKPT_DATA));
+
+            }
             showResult(textView, "ksn:" + bundle.getString(DukptEncryptObj.DUKPT_KSN));
 
         } catch (RemoteException e) {
@@ -201,7 +208,7 @@ public class DukptActivity extends BaseActivity {
 
 
             String key = "C1D0F8FB4958670DBA40AB1F3752EF0D";
-            String ksn = "FFFF9876543210" + "000000";
+            String ksn = "FFFF9876543210" + "000001";
 
             pinpad.setKeyAlgorithm(PinpadConst.KeyAlgorithm.DUKPT_2);
 
