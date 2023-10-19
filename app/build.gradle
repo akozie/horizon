@@ -21,7 +21,7 @@ def getVersionCode() {
 
 static def getVersionName() {
     def date = new Date()
-    def versionName = "1.07." + date.format('yyyyMMddHH')
+    def versionName = "2.07." + date.format('yyyyMMddHH')
     return versionName
 }
 
