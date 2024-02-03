@@ -29,6 +29,7 @@ import com.horizonpay.smartpossdk.aidl.emv.EmvTransData;
 import com.horizonpay.smartpossdk.aidl.emv.EmvTransOutputData;
 import com.horizonpay.smartpossdk.aidl.emv.IAidlEmvL2;
 import com.horizonpay.smartpossdk.aidl.magcard.TrackData;
+import com.horizonpay.smartpossdk.data.CardTypeConst;
 import com.horizonpay.smartpossdk.data.EmvConstant;
 import com.horizonpay.utils.ToastUtils;
 
@@ -67,6 +68,7 @@ public class IccCardReaderActivity extends BaseActivity {
         setButtonName();
         try {
             cardreader = DeviceHelper.getCardReader();
+//            cardreader.isCardExisted(CardTypeConst.ICC);
             mEmvL2 = DeviceHelper.getEmvHandler();
             isSupport = cardreader.isSupport();
         } catch (RemoteException e) {

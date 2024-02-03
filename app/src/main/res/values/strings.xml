@@ -169,4 +169,28 @@
     <string name="api_test">API TEST</string>
     <string name="demo_ver">Demo Version:</string>
     <string name="sp">"Sp: "</string>
+
+    <string name="subLcd_test">SubLcd  Test</string>
+    <string name="showText_leftAlign">showText Left align</string>
+    <string name="showText_centerAlignment">showText Center alignment</string>
+    <string name="showText_rightAlign">showText Right align</string>
+    <string name="showImage">showImage</string>
+    <string name="showScan">Scan</string>
+    <string name="openBacklight">openBacklight</string>
+    <string name="closeBacklight">closeBacklight</string>
+    <string name="showQRcode">showQRcode</string>
+    <string name="showVersion">showVersion</string>
+    <string name="updatelogo">updatelogo</string>
+    <string name="updatesocket">updatesocket</string>
+    <string name="updateimage">updateimage</string>
+    <string name="updateforceupdate">updateforceupdate</string>
+    <string name="filenotexist">The file does not exist and cannot be upgraded</string>
+    <string name="updatesuccessed">update successed</string>
+    <string name="same_version">Same version, no need to upgrade</string>
+    <string name="permissiontip">Upgrade function cannot be used without storage permission</string>
+    <string name="sure">Sure</string>
+    <string name="cancel">Cancel</string>
+    <string name="sureupgrade">Are you sure you want to upgrade?</string>
+    <string name="showreceipt">Show receipt</string>
+
 </resources>

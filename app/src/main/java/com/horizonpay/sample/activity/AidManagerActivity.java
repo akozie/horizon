@@ -10,7 +10,9 @@ import android.widget.TextView;
 import com.horizonpay.sample.DeviceHelper;
 import com.horizonpay.sample.R;
 import com.horizonpay.sample.utils.AidsUtil;
+import com.horizonpay.sample.utils.EmvUtil;
 import com.horizonpay.smartpossdk.aidl.emv.AidEntity;
+import com.horizonpay.smartpossdk.aidl.emv.CapkEntity;
 import com.horizonpay.smartpossdk.aidl.emv.IAidlEmvL2;
 import com.horizonpay.utils.ToastUtils;
 
@@ -67,7 +69,8 @@ public class AidManagerActivity extends BaseActivity {
                 new Thread(new Runnable() {
                     @Override
                     public void run() {
-                        downloadAID();
+//                        downloadAID();
+                        initAid();
                     }
                 }).start();
                 break;
@@ -105,6 +108,36 @@ public class AidManagerActivity extends BaseActivity {
             showResult(textView, "Download aid :" + emvAidPara.getAID() + (ret == true ? " success" : " fail"));
         }
     }
+
+    private void initAid(){
+
+        try {
+            IAidlEmvL2 iAidlEmvL2 = DeviceHelper.getEmvHandler();
+
+            iAidlEmvL2.deleteAllAids();
+
+            List<AidEntity> aidEntityList = EmvUtil.getAidList();
+            if (aidEntityList == null){
+                Log.d("TAG", "aidEntityList: null");
+
+                return;
+            }
+            boolean ret =  iAidlEmvL2.addAids(aidEntityList);
+            if (ret) {
+                showResult(textView, "Download aid :" + aidEntityList.size() + (ret == true ? " success" : " fail"));
+
+            }
+
+        } catch (RemoteException e) {
+            throw new RuntimeException(e);
+        }
+        //clear the aid
+
+    }
+
+    /**
+     * init capk
+     */
 
     private void clearAID() {
         try {

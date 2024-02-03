@@ -21,7 +21,7 @@ def getVersionCode() {
 
 static def getVersionName() {
     def date = new Date()
-    def versionName = "2.07." + date.format('yyyyMMddHH')
+    def versionName = "2.10." + date.format('yyyyMMddHH')
     return versionName
 }
 
@@ -32,6 +32,15 @@ android {
     def currentVersionCode = getVersionCode()
     def currentVersionName = getVersionName()
 
+    signingConfigs {
+        config {
+            keyAlias 'PayApp'
+            keyPassword 'j7yu5Tsdb%98sBm7'
+            storeFile file('../Dev.jks')
+            storePassword 'uS9hj6tSL!0op8an'
+        }
+    }
+
     defaultConfig {
         applicationId "com.horizonpay.sample"
         minSdkVersion 22
@@ -40,9 +49,16 @@ android {
         versionName currentVersionName
     }
     buildTypes {
+        debug {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+            signingConfig signingConfigs.config
+        }
         release {
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+            signingConfig signingConfigs.config
+
         }
     }
     android.applicationVariants.all { variant ->
@@ -74,7 +90,7 @@ dependencies {
     implementation 'androidx.appcompat:appcompat:1.2.0'
     implementation 'androidx.annotation:annotation:1.1.0'
     implementation 'com.jakewharton:butterknife:10.2.0'
-    implementation files('libs/horizonpay_smartpossdk_V1.14.230809.jar')
+    implementation files('libs/horizonpay_smartpossdk_V1.16.240117.jar')
 
     annotationProcessor 'com.jakewharton:butterknife-compiler:10.2.0'
     implementation 'com.github.f0ris.sweetalert:library:1.5.1'

@@ -1,17 +1,32 @@
 package com.horizonpay.sample.utils;
 
 
+import android.os.Environment;
 import android.os.RemoteException;
 import android.text.TextUtils;
+import android.util.Log;
+
+import com.google.gson.Gson;
+import com.google.gson.JsonArray;
+import com.google.gson.JsonElement;
+import com.google.gson.JsonParser;
 import com.horizonpay.sample.DeviceHelper;
+import com.horizonpay.smartpossdk.aidl.emv.AidEntity;
+import com.horizonpay.smartpossdk.aidl.emv.CapkEntity;
 import com.horizonpay.smartpossdk.aidl.emv.EmvTags;
 import com.horizonpay.smartpossdk.aidl.emv.EmvTermConfig;
+import com.horizonpay.utils.BaseUtils;
 import com.horizonpay.utils.FormatUtils;
 
+import java.io.FileInputStream;
+import java.io.IOException;
+import java.io.InputStream;
 import java.text.DateFormat;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
+import java.util.ArrayList;
 import java.util.Date;
+import java.util.List;
 import java.util.Locale;
 
 /***************************************************************************************************
@@ -103,10 +118,11 @@ public class EmvUtil {
         config.setCapability("E0F8C8");
         config.setExtCapability("E000F0A001");
         config.setTermType(0x22);
-        config.setCountryCode("0344");
-        config.setTransCurrCode("0344");
+        config.setCountryCode("0566");
+        config.setTransCurrCode("0566");
         config.setTransCurrExp(2);
         config.setMerchCateCode("0000");
+
         return config;
     }
 
@@ -258,6 +274,98 @@ public class EmvUtil {
 
         return builder;
     }
+
+    public static List<AidEntity> getAidList() {
+        Log.d(TAG, "getAidList: ");
+        List<AidEntity> aidEntityList = new ArrayList<>();
+        Gson gson = new Gson();
+        JsonParser parser = new JsonParser();
+        JsonArray jsonArray;
+
+
+
+        jsonArray = parser.parse(readAssetsTxt("aid.json")).getAsJsonArray();
+
+        if (jsonArray == null) {
+            return null;
+        }
+        for (JsonElement user : jsonArray) {
+            AidEntity userBean = gson.fromJson(user, AidEntity.class);
+            Log.d(TAG, "getAidList: " + userBean.getAID());
+            aidEntityList.add(userBean);
+        }
+        return aidEntityList;
+    }
+
+    /**
+     *
+     * @return
+     */
+    public static List<CapkEntity> getCapkList() {
+        List<CapkEntity> capkEntityList = new ArrayList<>();
+        Gson gson = new Gson();
+        JsonParser parser = new JsonParser();
+
+        // convert json string to JsonArray
+        JsonArray jsonArray;
+        jsonArray = parser.parse(readAssetsTxt("capk.json")).getAsJsonArray();
+
+        if (jsonArray == null) {
+            return null;
+        }
+
+        for (JsonElement user : jsonArray) {
+            CapkEntity userBean = gson.fromJson(user, CapkEntity.class);
+            capkEntityList.add(userBean);
+        }
+        return capkEntityList;
+    }
+
+    /**
+     *
+     * @param fileName
+     * @return
+     */
+    private static String readAssetsTxt(String fileName) {
+        try {
+            InputStream is = BaseUtils.getApp().getAssets().open(fileName);
+            int size = is.available();
+            // Read the entire asset into a local byte buffer.
+            byte[] buffer = new byte[size];
+            //noinspection ResultOfMethodCallIgnored
+            is.read(buffer);
+            is.close();
+            // Convert the buffer into a string.
+            return new String(buffer, "utf-8");
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+        return null;
+
+    }
+
+    /**
+     *
+     * @param filePath
+     * @return
+     */
+    private static String readFile(String filePath) {
+        try {
+            InputStream is = new FileInputStream(filePath);
+            int size = is.available();
+            // Read the entire asset into a local byte buffer.
+            byte[] buffer = new byte[size];
+            //noinspection ResultOfMethodCallIgnored
+            is.read(buffer);
+            is.close();
+            // Convert the buffer into a string.
+            return new String(buffer, "utf-8");
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+        return null;
+    }
+
 
 
 }

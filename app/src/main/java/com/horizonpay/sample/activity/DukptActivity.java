@@ -152,6 +152,10 @@ public class DukptActivity extends BaseActivity {
     private void dukptDecrypt() {
         try {
             String data = encrypt;
+            if (TextUtils.isEmpty(data)){
+                showResult(textView, "Data is null,please do the encrypt first");
+                return;
+            }
 
             int type = PinpadConst.DukptType.DUKPT_DES_KEY_DATA1;
             int alg = PinpadConst.AlgoMode.ALG_CBC;
@@ -224,10 +228,10 @@ public class DukptActivity extends BaseActivity {
 
     private void inputPin() {
 
-        Bundle bundle = new Bundle();
-        bundle.putString(PinpadConst.PinpadShow.TITLE_HEAD_CONTENT, "Please input the online pin");
+        Bundle bundle = setPinpadUI(true);
+
         try {
-            pinpad.inputOnlinePin(bundle, new int[]{4, 6}, 300, "6225751180527297", 0, PinpadConst.PinAlgorithmMode.ISO9564FMT1, new AidlPinPadInputListener.Stub() {
+            pinpad.inputOnlinePin(bundle, new int[]{4, 6}, 30000, "6225751180527297", 0, PinpadConst.PinAlgorithmMode.ISO9564FMT1, new AidlPinPadInputListener.Stub() {
                 @Override
                 public void onConfirm(byte[] data, boolean noPin, String ksn) throws RemoteException {
                     StringBuilder builder = new StringBuilder();
@@ -263,6 +267,24 @@ public class DukptActivity extends BaseActivity {
     @Override
     protected void setButtonName() {
 
+    }
+
+    private Bundle setPinpadUI(boolean isOnline) {
+        Bundle bundle = new Bundle();
+        bundle.putBoolean(PinpadConst.PinpadShow.COMMON_NEW_LAYOUT, true);
+        bundle.putString(PinpadConst.PinpadShow.COMMON_OK_TEXT, "Enter");
+        bundle.putBoolean(PinpadConst.PinpadShow.COMMON_SUPPORT_BYPASS, false);
+        bundle.putBoolean(PinpadConst.PinpadShow.COMMON_SUPPORT_KEYVOICE, true);
+        bundle.putBoolean(PinpadConst.PinpadShow.COMMON_IS_RANDOM, true);
+        bundle.putBoolean(PinpadConst.PinpadShow.IS_SHOW_PASSWORD_BOX, true);
+
+        if (isOnline) {
+            bundle.putString(PinpadConst.PinpadShow.TITLE_HEAD_CONTENT, "Please Enter PIN");
+        } else {
+            bundle.putString(PinpadConst.PinpadShow.TITLE_HEAD_CONTENT, "Please Enter Offline PIN");
+        }
+
+        return bundle;
     }
 
 

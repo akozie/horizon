@@ -98,6 +98,7 @@ public class SerialPortActivity extends BaseActivity {
         config.setDataBit(SerialPortConst.DataBit.BIT_8);
         config.setOddCheck(SerialPortConst.OddCheck.NONE);
         config.setStopBit(SerialPortConst.StopBit.BIT_1);
+
         try {
             serialPort.setConfig(config);
         } catch (Exception e) {
@@ -107,7 +108,7 @@ public class SerialPortActivity extends BaseActivity {
 
     private void connect() {
         setConfig();
-        int ret = 0;
+        int ret = -1;
         try {
             ret = serialPort.open();
             Log.d(TAG, "connect open: " + ret);

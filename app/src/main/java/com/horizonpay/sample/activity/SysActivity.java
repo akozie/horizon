@@ -19,6 +19,7 @@ import com.horizonpay.sample.utils.AppLog;
 import com.horizonpay.smartpossdk.SdkResult;
 import com.horizonpay.smartpossdk.aidl.sys.AidlLocationListener;
 import com.horizonpay.smartpossdk.aidl.sys.IAidlSys;
+import com.horizonpay.smartpossdk.aidl.sys.SysActionListener;
 import com.horizonpay.smartpossdk.data.SysConst;
 import com.horizonpay.utils.BaseUtils;
 
@@ -51,6 +52,7 @@ public class SysActivity extends BaseActivity {
         setButtonName();
         try {
             system = DeviceHelper.getSysHandle();
+            Log.d(TAG, "onCreate: " + system);
         } catch (RemoteException e) {
             AppLog.d(TAG, e.getMessage());
         }
@@ -62,7 +64,8 @@ public class SysActivity extends BaseActivity {
     @OnClick({R.id.sn, R.id.model, R.id.firmware, R.id.app0, R.id.app1,
             R.id.gpsoff, R.id.gpson, R.id.updatefm, R.id.reboot, R.id.launcher1,
             R.id.log, R.id.recovery, R.id.isfore, R.id.isnotfore, R.id.install,
-            R.id.uninstall, R.id.launcher2, R.id.sim, R.id.appstore, R.id.settings
+            R.id.uninstall, R.id.launcher2, R.id.sim, R.id.appstore, R.id.settings,
+            R.id.enableUsb,R.id.disableUsb
     })
     public void onClick(View view) {
         switch (view.getId()) {
@@ -76,16 +79,17 @@ public class SysActivity extends BaseActivity {
                 getfm();
                 break;
             case R.id.install:
-                installApp();
+//                installApp();
+                newInstallApp();
                 break;
             case R.id.uninstall:
                 uninstallApp();
                 break;
             case R.id.app0:
-                switchApp("com.horizon.helper", false);
+                switchApp("com.centerm.cpaysdksample", false);
                 break;
             case R.id.app1:
-                switchApp("com.horizon.helper", true);
+                switchApp("com.centerm.cpaysdksample", true);
                 break;
             case R.id.isfore:
                 isForeground("com.horizonpay.sample");
@@ -126,7 +130,24 @@ public class SysActivity extends BaseActivity {
             case R.id.settings:
                 startActivity("com.android.settings","com.android.settings.Settings");
                 break;
+            case R.id.enableUsb:
+//                switcdSim();
+                Log.d(TAG, "onClick: enable");
+                enableUsb("0");
+                break;
+            case R.id.disableUsb:
+//                switcdSim();
+                Log.d(TAG, "onClick: enable");
+                enableUsb("1");
+                break;
         }
+    }
+
+    public  void enableUsb(String value) {
+        Log.d(TAG, "otgCtrl value " + value);
+        Intent idleIntent = new Intent("com.morefun.otgctrl");
+        idleIntent.putExtra("status", value);
+        sendBroadcast(idleIntent);
     }
 
     private void getsn() {
@@ -144,6 +165,7 @@ public class SysActivity extends BaseActivity {
     private String getmodel() {
         String model = null;
         try {
+            Log.d(TAG, "getmodel: " + system);
             model = system.getModel();
             showResult(textView, "Model: " + model);
         } catch (RemoteException e) {
@@ -198,13 +220,49 @@ public class SysActivity extends BaseActivity {
         }.start();
     }
 
+    private void newInstallApp() {
+        new Thread() {
+            @Override
+            public void run() {
+                super.run();
+                try {
+//                    try {
+//                        String fileName = "//sdcard/app-debug.apk";
+//                        execCommand("chmod 777 "+fileName);
+//                    } catch (IOException e) {
+//                        e.printStackTrace();
+//                    }
+
+                    String path = "//sdcard/app-debug.apk"; /// ///sdcard/Download/test.apk
+                    System.out.println("install->" + path + " " );
+                    Log.d(TAG, "run: install");
+                     system.newInstallApp(path, new SysActionListener.Stub() {
+                        @Override
+                        public void onError(int errorCode) throws RemoteException {
+                            showResult(textView, "install App: " + errorCode);
+                        }
+
+                        @Override
+                        public void onSuccess() throws RemoteException {
+                            showResult(textView, "install App: Successful");
+                        }
+                    });
+
+
+                } catch (RemoteException e) {
+                    e.printStackTrace();
+                }
+            }
+        }.start();
+    }
+
     private void uninstallApp() {
         new Thread() {
             @Override
             public void run() {
                 super.run();
                 try {
-                    final String ret = system.unInstallApp("cn.horizonpay.mpos.hpmps");
+                    final String ret = system.unInstallApp("com.basic.pay");
                     System.out.println("unInstallApp->" + ret);
                     runOnUiThread(new Runnable() {
                         @Override
@@ -268,7 +326,8 @@ public class SysActivity extends BaseActivity {
 
     private void updatefm() {
         try {
-            String ret = system.updateFirmware("/mnt/usb_storage/update.img");
+            String path = "//sdcard/Horizonpay-alpha/apks/DriverUpdate.zip";//"//sdcard/d0111_kozen_combo_base_20231121-OTA.zip"; //"/mnt/usb_storage/update.img"
+            String ret = system.updateFirmware(path);
             showResult(textView, "updateFirmware: " + ret);
         } catch (RemoteException e) {
             e.printStackTrace();

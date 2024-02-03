@@ -5,6 +5,8 @@ import android.app.AlertDialog;
 import android.content.Context;
 import android.content.DialogInterface;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.os.RemoteException;
 import android.text.TextUtils;
 import android.util.Log;
@@ -82,6 +84,11 @@ public class PayProcessor {
     private Context mContext;
     private CreditCard creditCard;
 
+    private  Handler handler;
+
+    private boolean debug = true;
+
+
     public PayProcessor(Context context) {
         mContext = context;
     }
@@ -92,6 +99,7 @@ public class PayProcessor {
             mEmvL2 = DeviceHelper.getEmvHandler();
             mPinPad = DeviceHelper.getPinpad();
             mEmvL2.isSupport();
+            handler = new Handler(Looper.getMainLooper());
         } catch (RemoteException e) {
             e.printStackTrace();
         }
@@ -108,7 +116,7 @@ public class PayProcessor {
         init();
         mListener = listener;
         mAount = amount;
-        Log.d(TAG, "pay: " + "read carding");
+        Log.d(TAG, "pay: " + "read carding" + mEmvL2);
         try {
             mListener.onRetry(0);
             startTick = System.currentTimeMillis();
@@ -274,14 +282,13 @@ public class PayProcessor {
             }
             AppLog.d(LOG_TAG, "resp Code: " + respCode);
             AppLog.d(LOG_TAG, "iccData: " + iccData);
-            mEmvL2.requestOnlineResp(respCode, null);
+            mEmvL2.requestOnlineResp("00", null);
         }
 
         @Override
         public void onFinish(final int emvResult, EmvTransOutputData emvTransOutputData) throws RemoteException {
             AppLog.d(LOG_TAG, "CallBack onFinish: ");
             AppLog.d(LOG_TAG, "time = " + (System.currentTimeMillis() - startTick) + "ms");
-            AppLog.d(LOG_TAG,"get tk1:" + mEmvL2.getTagValue("56") + " " + mEmvL2.getTagValue("5F20"));
 
             emvFinish(emvResult, emvTransOutputData);
         }
@@ -289,11 +296,14 @@ public class PayProcessor {
         @Override
         public void onError(int errCode) throws RemoteException {
             AppLog.e(LOG_TAG, "onError: errcode: " + errCode);
+
             emvFinish(EmvConstant.EmvTransResultCode.ERROR_UNKNOWN, new EmvTransOutputData());
         }
 
 
     };
+
+
 
     public String getEmvRecordTLV() {
         final String[] standard_Tags = {
@@ -441,13 +451,18 @@ public class PayProcessor {
 
                 case EmvConstant.EmvACType.ARQC: //ARQC
                     AppLog.d(LOG_TAG, "onFinish: ARQC");
-                    mOnlineRespEntitiy = mListener.onPerformOnlineProcessing(creditCard);
-                    if (mOnlineRespEntitiy != null && "00".equals(mOnlineRespEntitiy.respCode)) {
+                    if (debug){
                         transactionResultCode = TransactionResultCode.APPROVED_BY_ONLINE;
                     } else {
-                        transactionResultCode = TransactionResultCode.DECLINED_BY_OFFLINE;
+                        mOnlineRespEntitiy = mListener.onPerformOnlineProcessing(creditCard);
+                        if (mOnlineRespEntitiy != null && "00".equals(mOnlineRespEntitiy.respCode)) {
+                            transactionResultCode = TransactionResultCode.APPROVED_BY_ONLINE;
+                        } else {
+                            transactionResultCode = TransactionResultCode.DECLINED_BY_OFFLINE;
 
+                        }
                     }
+
                     break;
             }
             AppLog.d(LOG_TAG, "emvFinish: " + transactionResultCode.toString());
@@ -592,7 +607,7 @@ public class PayProcessor {
         Bundle bundle = setPinpadUI(true);
 
         try {
-            mPinPad.inputOnlinePin(bundle, new int[]{4, 6}, 30, sPAN, 0, PinpadConst.PinAlgorithmMode.ISO9564FMT1, new AidlPinPadInputListener.Stub() {
+            mPinPad.inputOnlinePin(bundle, new int[]{4, 6}, 60000, sPAN, 0, PinpadConst.PinAlgorithmMode.ISO9564FMT1, new AidlPinPadInputListener.Stub() {
                 @Override
                 public void onConfirm(byte[] data, boolean noPin, String s) throws RemoteException {
                     StringBuilder builder = new StringBuilder();
@@ -613,7 +628,9 @@ public class PayProcessor {
                 @Override
                 public void onCancel() throws RemoteException {
                     AppLog.d(LOG_TAG, "inputOnlinePin onCancel: ");
+//                    mEmvL2.stopEmvProcess();
                     mEmvL2.requestPinResp(null, false);
+                    return;
                 }
 
                 @Override
@@ -726,7 +743,7 @@ public class PayProcessor {
         emvTransData.setForceOnline(true);
         emvTransData.setEmvFlowType(EmvConstant.EmvTransFlow.FULL);
         setEmvTransDataExt();   // Set ext trans data.
-
+        Log.d(TAG, "startEMVProcess: " + mEmvL2);
         try {
             mEmvL2.startEmvProcess(emvTransData, emvStartListener);
         } catch (RemoteException e) {

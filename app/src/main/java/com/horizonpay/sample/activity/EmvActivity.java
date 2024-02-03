@@ -119,6 +119,15 @@ public class EmvActivity extends BaseActivity {
             ToastUtils.showShort(R.string.err_not_support_api);
             return;
         }
+        //clear first
+        stopEmvProcess();
+        runOnUiThread(new Runnable() {
+            @Override
+            public void run() {
+                textView.setText("");
+            }
+        });
+
         String amountString = etAmount.getText().toString();
 
         if (amountString == null || amountString.equals("")) {
@@ -234,6 +243,8 @@ public class EmvActivity extends BaseActivity {
 
         @Override
         public void onCompleted(TransactionResultCode result, CreditCard creditCard) {
+            Log.d(TAG, "onCompleted");
+
             final StringBuilder resultText = new StringBuilder();
             switch (result) {
                 case APPROVED_BY_OFFLINE:
@@ -258,17 +269,17 @@ public class EmvActivity extends BaseActivity {
                     resultText.append(TransactionResultCode.ERROR_UNKNOWN.toString());
                     break;
             }
+
             showResult(textView, ">>>onCompleted :" + resultText);
+
             if ((result == APPROVED_BY_OFFLINE) || (result ==APPROVED_BY_ONLINE)){
                 showResult(textView, "" + EmvUtil.showEmvTransResult().toString());
             }
-            stopEmvProcess();
 
-            try {
-                Log.d(TAG, "onCompleted: finish: " + mEmvL2.getTagValue("5A"));
-            } catch (RemoteException e) {
-                throw new RuntimeException(e);
-            }
+
+            stopEmvProcess();
+            displayEnd();
+
 
         }
     };
@@ -343,18 +354,25 @@ public class EmvActivity extends BaseActivity {
     }
 
     private void stopEmvProcess() {
+
+        try {
+            Log.d(TAG, "stopEmvProcess: " + mEmvL2);
+            mEmvL2.stopEmvProcess();
+        } catch (RemoteException | NullPointerException e) {
+            e.printStackTrace();
+        }
+
+
+
+    }
+
+    private void displayEnd(){
         runOnUiThread(new Runnable() {
             @Override
             public void run() {
                 button.setEnabled(true);
-                try {
-                    mEmvL2.stopEmvProcess();
-                } catch (RemoteException | NullPointerException e) {
-                    e.printStackTrace();
-                }
             }
         });
-
     }
 
 

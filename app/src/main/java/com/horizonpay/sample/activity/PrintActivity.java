@@ -19,6 +19,7 @@ import com.horizonpay.sample.utils.CombBitmap;
 import com.horizonpay.sample.utils.GenerateBitmap;
 import com.horizonpay.smartpossdk.aidl.printer.AidlPrinterListener;
 import com.horizonpay.smartpossdk.aidl.printer.IAidlPrinter;
+import com.horizonpay.smartpossdk.aidl.sys.IAidlSys;
 import com.horizonpay.smartpossdk.data.PrinterConst;
 
 
@@ -48,6 +49,9 @@ public class PrintActivity extends BaseActivity {
     Button button;
 
     IAidlPrinter printer;
+
+    IAidlSys system;
+
     private ImageView iv;
 
     @Override
@@ -59,6 +63,7 @@ public class PrintActivity extends BaseActivity {
         setButtonName();
         try {
             printer = DeviceHelper.getPrinter();
+            system = DeviceHelper.getSysHandle();
         } catch (RemoteException e) {
             e.printStackTrace();
         }
@@ -143,14 +148,25 @@ public class PrintActivity extends BaseActivity {
         //Print Logo
         CombBitmap combBitmap = new CombBitmap();
         Bitmap bitmap;
+
+        try {
+            if (system.getModel().equals("T5")){
+                GenerateBitmap.setPaperWidth(576);
+            }
+        } catch (RemoteException e) {
+            throw new RuntimeException(e);
+        }
+
         bitmap = getImageFromAssetsFile(this, "horizonpayprintlogo.bmp");
         combBitmap.addBitmap(bitmap);
         //Title
-//        combBitmap.addBitmap(GenerateBitmap.str2Bitmap("Horizon Test Slip", 50, GenerateBitmap.AlignEnum.CENTER, true, false));
+        combBitmap.addBitmap(GenerateBitmap.str2Bitmap("Horizon Test Slip", 26, GenerateBitmap.AlignEnum.CENTER, true, false));
 
-        combBitmap.addBitmap(GenerateBitmap.generateLine(1)); // print one line
+//        combBitmap.addBitmap(GenerateBitmap.generateLine(1)); // print one line
+        combBitmap.addBitmap(GenerateBitmap.formatBitmap(GenerateBitmap.generateLine(1), GenerateBitmap.AlignEnum.CENTER));
+        combBitmap.addBitmap(GenerateBitmap.str2Bitmap(" ", 26, GenerateBitmap.AlignEnum.LEFT, true, false));
 
-        //Content
+//        //Content
         combBitmap.addBitmap(GenerateBitmap.str2Bitmap("Terminal ID:", "123456", 26, true, false));
         combBitmap.addBitmap(GenerateBitmap.str2Bitmap("Merchant ID:", "123456789012345", 26, true, false));
         combBitmap.addBitmap(GenerateBitmap.str2Bitmap("Merchant Name", "Demo Test", 26, true, false));
@@ -169,7 +185,10 @@ public class PrintActivity extends BaseActivity {
         combBitmap.addBitmap(GenerateBitmap.str2Bitmap("Card Holder Signature:", 20, GenerateBitmap.AlignEnum.LEFT, true, false));
 
         combBitmap.addBitmap(GenerateBitmap.generateGap(60)); // print row gap
-        combBitmap.addBitmap(GenerateBitmap.generateLine(1)); // print one line
+//        combBitmap.addBitmap(GenerateBitmap.generateLine(1)); // print one line
+        combBitmap.addBitmap(GenerateBitmap.formatBitmap(GenerateBitmap.generateLine(1), GenerateBitmap.AlignEnum.CENTER));
+
+        combBitmap.addBitmap(GenerateBitmap.str2Bitmap(" ", 26, GenerateBitmap.AlignEnum.LEFT, true, false));
 
         combBitmap.addBitmap(GenerateBitmap.formatBitmap(GenerateBitmap.generateQRCodeBitmap("123545678901235456789012354567890", 200), GenerateBitmap.AlignEnum.CENTER));
         combBitmap.addBitmap(GenerateBitmap.formatBitmap(GenerateBitmap.generateBarCodeBitmap("123456", 260, 50), GenerateBitmap.AlignEnum.CENTER));

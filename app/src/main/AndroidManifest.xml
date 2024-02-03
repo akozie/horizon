@@ -7,6 +7,7 @@
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
     <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
+
     <application
         android:name="com.horizonpay.sample.MyApplication"
         android:allowBackup="true"
@@ -29,6 +30,7 @@
         <activity
             android:name="com.horizonpay.sample.activity.MagCardReaderActivity"
             android:screenOrientation="unspecified" />
+
         <activity
             android:name="com.horizonpay.sample.activity.IccCardReaderActivity"
             android:screenOrientation="unspecified" />
@@ -64,7 +66,9 @@
             android:screenOrientation="unspecified" />
         <activity
             android:name="com.horizonpay.sample.activity.DeviceInfoActivity"
-            android:screenOrientation="unspecified" />
+            android:screenOrientation="unspecified" >
+        </activity>
+
         <activity
             android:name="com.horizonpay.sample.activity.BeepActivity"
             android:screenOrientation="unspecified" />
@@ -80,6 +84,7 @@
         <activity
             android:name="com.horizonpay.sample.activity.SerialPortActivity"
             android:screenOrientation="unspecified" />
+        <activity android:name=".activity.SubLcdActivity"/>
         <provider
             android:name="androidx.core.content.FileProvider"
             android:authorities="com.horizonpay.sample.fileProvider"
@@ -89,6 +94,8 @@
                 android:name="android.support.FILE_PROVIDER_PATHS"
                 android:resource="@xml/file_paths" />
         </provider>
+
+        <activity android:name=".activity.ProcessEmvActivity"/>
 
     </application>
 

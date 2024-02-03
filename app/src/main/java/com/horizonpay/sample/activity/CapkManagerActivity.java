@@ -13,6 +13,7 @@ import com.horizonpay.sample.MyApplication;
 import com.horizonpay.sample.R;
 
 import com.horizonpay.sample.utils.AidsUtil;
+import com.horizonpay.sample.utils.EmvUtil;
 import com.horizonpay.sample.utils.HexUtil;
 import com.horizonpay.smartpossdk.aidl.emv.CapkEntity;
 import com.horizonpay.smartpossdk.aidl.emv.IAidlEmvL2;
@@ -59,7 +60,8 @@ public class CapkManagerActivity extends BaseActivity {
                 new Thread(new Runnable() {
                     @Override
                     public void run() {
-                        downloadCAPK();
+//                        downloadCAPK();
+                        initCapk();
                     }
                 }).start();
                 break;
@@ -72,6 +74,26 @@ public class CapkManagerActivity extends BaseActivity {
         }
     }
 
+    private void initCapk(){
+        try {
+            IAidlEmvL2 iAidlEmvL2 = DeviceHelper.getEmvHandler();
+            iAidlEmvL2.deleteAllCapks();
+            List<CapkEntity> capkEntityList = EmvUtil.getCapkList();
+            if (capkEntityList == null){
+                Log.d("TAG", "capkEntityList: null");
+                return;
+            }
+           boolean ret =  iAidlEmvL2.addCapks(capkEntityList);
+            if (ret) {
+                showResult(textView, "Download aid :" + capkEntityList.size() + (ret == true ? " success" : " fail"));
+
+            }
+
+        } catch (RemoteException e) {
+            throw new RuntimeException(e);
+        }
+
+    }
 
     private void downloadCAPK() {
         List<CapkEntity> capkEntityList = AidsUtil.getAllCapks();

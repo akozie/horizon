@@ -7,6 +7,7 @@ import android.graphics.Matrix;
 import android.graphics.Paint;
 import android.graphics.Rect;
 import android.graphics.Typeface;
+import android.os.RemoteException;
 import android.text.Layout;
 import android.text.StaticLayout;
 import android.text.TextPaint;
@@ -18,6 +19,7 @@ import com.google.zxing.MultiFormatWriter;
 import com.google.zxing.WriterException;
 import com.google.zxing.common.BitMatrix;
 import com.google.zxing.qrcode.QRCodeWriter;
+import com.horizonpay.sample.DeviceHelper;
 import com.horizonpay.utils.BaseUtils;
 
 import java.util.HashMap;
@@ -39,13 +41,7 @@ public class GenerateBitmap {
     }
 
     private static int PAPER_WIDTH = 384;  // bitmap width
-//     private static Typeface FONT = Typeface.MONOSPACE;
-//    private static Typeface FONT = Typeface.SERIF;
-//    private static Typeface FONT = Typeface.DEFAULT;
-//    private static Typeface FONT = Typeface.DEFAULT_BOLD;
-//    private static Typeface FONT = Typeface.SANS_SERIF;
-//    private static final Typeface FONT = Typeface.createFromAsset(BaseUtils.getApp().getAssets(), "fonts/calibri.ttf");
-//    private static final Typeface FONT = Typeface.createFromAsset(BaseUtils.getApp().getAssets(), "fonts/calibri_italic.ttf");
+
     private static final Typeface FONT = Typeface.createFromAsset(BaseUtils.getApp().getAssets(), "fonts/Fangsong.ttf");
     /**
      * setPaperWidth
@@ -458,9 +454,21 @@ public class GenerateBitmap {
      * @return
      */
     public static Bitmap generateLine(int height) {
+
         Bitmap bitmap = Bitmap.createBitmap(PAPER_WIDTH, height, Bitmap.Config.ARGB_8888);
+
+        try {
+            if (DeviceHelper.getSysHandle().getModel().equals("T5")){
+                 bitmap = Bitmap.createBitmap(540, height, Bitmap.Config.ARGB_8888);
+            }
+        } catch (RemoteException e) {
+            throw new RuntimeException(e);
+        }
+
+
         Canvas canvas = new Canvas(bitmap);
         canvas.drawRGB(0, 0, 0);
+//        canvas.drawRGB(255, 255, 255);
         canvas.save();
         canvas.restore();
         return bitmap;

@@ -1,8 +1,19 @@
 package com.horizonpay.sample.activity;
 
+import android.Manifest;
+import android.content.Context;
 import android.content.Intent;
+import android.content.pm.PackageManager;
+import android.graphics.Point;
+import android.os.Build;
 import android.os.Bundle;
+import android.os.Environment;
+import android.os.RemoteException;
+import android.telecom.TelecomManager;
+import android.telephony.TelephonyManager;
+import android.util.DisplayMetrics;
 import android.util.Log;
+import android.view.Display;
 import android.view.LayoutInflater;
 import android.view.Menu;
 import android.view.MenuItem;
@@ -14,13 +25,24 @@ import android.widget.ArrayAdapter;
 import android.widget.ListView;
 import android.widget.TextView;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.content.ContextCompat;
+
+import com.horizonpay.sample.DeviceHelper;
 import com.horizonpay.sample.R;
 import com.horizonpay.sample.model.Catalog;
+import com.horizonpay.sample.utils.EmvUtil;
 import com.horizonpay.sample.utils.HexUtil;
+import com.horizonpay.sample.utils.TerminalModel;
+import com.horizonpay.smartpossdk.aidl.IAidlDevice;
 import com.horizonpay.smartpossdk.aidl.cpucard.PApduEntity;
+import com.horizonpay.smartpossdk.aidl.emv.AidEntity;
+import com.horizonpay.smartpossdk.aidl.emv.CapkEntity;
+import com.horizonpay.smartpossdk.aidl.emv.IAidlEmvL2;
+import com.horizonpay.utils.BaseUtils;
 import com.horizonpay.utils.ConvertUtils;
 
 
+import java.io.File;
 import java.util.ArrayList;
 import java.util.List;
 import butterknife.ButterKnife;
@@ -52,6 +74,9 @@ public class MainActivity extends AppCompatActivity {
         init();
         setTitle();
         Log.d(LOG_TAG, "onCreate: ");
+
+
+
     }
 
 
@@ -120,9 +145,14 @@ public class MainActivity extends AppCompatActivity {
                 }
             }
         });
+
     }
 
+
     private void addCatalog() {
+        String model = Build.MODEL;
+        Log.d("TAG", "addCatalog: " + model);
+
         catalogs = new ArrayList<Catalog>();
 
         catalogs.add(new Catalog(getString(R.string.menu_magcard_reader), MagCardReaderActivity.class));
@@ -142,6 +172,9 @@ public class MainActivity extends AppCompatActivity {
         catalogs.add(new Catalog(getString(R.string.menu_beep), BeepActivity.class));
         catalogs.add(new Catalog(getString(R.string.pressure_test_print), PressurePrintActivity.class));
         catalogs.add(new Catalog(getString(R.string.serialport_test), SerialPortActivity.class));
+        if (model.equals(TerminalModel.D1)){
+            catalogs.add(new Catalog(getString(R.string.subLcd_test),SubLcdActivity.class));
+        }
         catalogs.add(new Catalog(getString(R.string.api_test), SysActivity.class));
 
         String cmd = "00A40400";

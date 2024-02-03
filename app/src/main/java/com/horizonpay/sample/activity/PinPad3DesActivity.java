@@ -92,7 +92,7 @@ public class PinPad3DesActivity extends BaseActivity {
 
     private void loadClearMasterKey() {
         try {
-            //MK: 4B9F30D51BCB6A594B9F30D51BCB6A59
+            //MK: 4B9F30D51BCB6A594B9F30D51BCB6A59 31313131313131313131313131313131
             byte[] masterKey = HexUtil.hexStringToByte("31313131313131313131313131313131");
             boolean result = innerpinpad.injectClearTMK(MASTER_KEY_INDEX, masterKey, new byte[4]);
             if (result) {
@@ -121,6 +121,7 @@ public class PinPad3DesActivity extends BaseActivity {
 
             byte[] masterKey = HexUtil.hexStringToByte("E168332B6C49D3C7E168332B6C49D3C7");
             byte[] kcv = HexUtil.hexStringToByte("40826A58");
+
             boolean result = innerpinpad.injectSecureTMK(KEK_KEY_INDEX, MASTER_KEY_INDEX, masterKey, kcv);
             if (result) {
                 showResult(textView, "injectSecureTMK [31313131313131313131313131313131] success");
@@ -184,7 +185,7 @@ public class PinPad3DesActivity extends BaseActivity {
             //Encrypted PIN key
             byte[] pinKey = HexUtil.hexStringToByte("D0FB24EA73F599C1D0FB24EA73F599C1");
             byte[] kcv = HexUtil.hexStringToByte("D2DB51F1");   // load PIN key "35353535353535353535353535353535"
-            kcv = HexUtil.hexStringToByte("00000000");  // load PIN key "D0FB24EA73F599C1D0FB24EA73F599C1"
+            kcv = HexUtil.hexStringToByte("D2DB51F1");  // load PIN key "D0FB24EA73F599C1D0FB24EA73F599C1"
             boolean result = innerpinpad.injectWorkKey(WORK_KEY_INDEX, PinpadConst.PinPadKeyType.TPINK, pinKey, kcv);
             if (result) {
                 showResult(textView, "load pin key success");
@@ -263,7 +264,7 @@ public class PinPad3DesActivity extends BaseActivity {
 
     private void inputOfflinePin() {
         // FIXME: 2023/8/1 add bruce
-        Bundle bundle = setPinpadUI(true);
+        Bundle bundle = setPinpadUI(false);
         try {
             innerpinpad.inputOfflinePin(bundle, new int[]{4, 6}, 15, new AidlPinPadInputListener.Stub() {
                 @Override
@@ -301,6 +302,7 @@ public class PinPad3DesActivity extends BaseActivity {
         byte[] mac = new byte[0];
         try {
             mac = innerpinpad.calcMac(WORK_KEY_INDEX, PinpadConst.MacType.TYPE_CUP_ECB, data, new byte[16]);
+            Log.d(TAG, "calcMac: " + ConvertUtils.bytes2HexString(mac));
             //System.out.println("Random Data:"+ HexUtil.bytesToHexString(innerpinpad.getRandom()));
         } catch (RemoteException e) {
             e.printStackTrace();

@@ -8,8 +8,13 @@ import android.widget.TextView;
 import com.horizonpay.sample.DeviceHelper;
 import com.horizonpay.sample.MyApplication;
 import com.horizonpay.sample.R;
+import com.horizonpay.sample.utils.ScannerZebraParam;
 import com.horizonpay.smartpossdk.aidl.camera.AidlScanListener;
 import com.horizonpay.smartpossdk.aidl.camera.IAidlCamera;
+import com.horizonpay.smartpossdk.data.ScannerConstant;
+
+import java.util.ArrayList;
+
 import butterknife.BindView;
 import butterknife.ButterKnife;
 import butterknife.OnClick;
@@ -44,10 +49,11 @@ public class ScannerActivity extends BaseActivity {
 
         try {
             scanner = DeviceHelper.getCamera();
+
         } catch (RemoteException e) {
-
+            throw new RuntimeException(e);
         }
-
+        initScanner();
     }
 
     @OnClick({R.id.button})
@@ -76,6 +82,37 @@ public class ScannerActivity extends BaseActivity {
             e.printStackTrace();
         }
 
+    }
+
+    /**
+     *
+     */
+    private void  initScanner(){
+        Bundle bundle = new Bundle();
+
+        int scannerType = 1;
+//        if (rb_camera.isChecked()) {
+//            scannerType = 1;
+//        } else if (rb_infrared.isChecked()) {
+//            scannerType = 3;
+//        } else if (rb_zebra.isChecked()) {
+//            scannerType = 0;
+//
+//            ArrayList<ScannerZebraParam> list = new ArrayList<>();
+//
+//            list.add(new ScannerZebraParam((short) 15, (byte) 1));
+//            list.add(new ScannerZebraParam((short) 277, (byte) 1));
+//
+//            bundle.putParcelableArrayList(ScannerConstant.ZEBRA_PARAM, list);
+//        }
+        bundle.putInt(ScannerConstant.COMM_SCANNER_TYPE, 1);
+        bundle.putBoolean(ScannerConstant.KEEP_SCAN, true);
+
+        try {
+            scanner.initScan(bundle);
+        } catch (RemoteException e) {
+            throw new RuntimeException(e);
+        }
     }
 
     @Override
