@@ -1,11 +1,7 @@
 package com.horizonpay.sample.activity;
 
-import android.content.BroadcastReceiver;
 import android.content.ComponentName;
-import android.content.Context;
 import android.content.Intent;
-import android.content.IntentFilter;
-import android.os.Build;
 import android.os.Bundle;
 import android.os.RemoteException;
 import android.util.Log;
@@ -16,24 +12,13 @@ import com.horizonpay.sample.DeviceHelper;
 import com.horizonpay.sample.MyApplication;
 import com.horizonpay.sample.R;
 import com.horizonpay.sample.utils.AppLog;
-import com.horizonpay.smartpossdk.SdkResult;
 import com.horizonpay.smartpossdk.aidl.sys.AidlLocationListener;
 import com.horizonpay.smartpossdk.aidl.sys.IAidlSys;
 import com.horizonpay.smartpossdk.aidl.sys.SysActionListener;
-import com.horizonpay.smartpossdk.data.SysConst;
-import com.horizonpay.utils.BaseUtils;
-
 
 import butterknife.BindView;
 import butterknife.ButterKnife;
 import butterknife.OnClick;
-
-import static androidx.core.content.ContextCompat.startActivity;
-
-import java.io.BufferedReader;
-import java.io.IOException;
-import java.io.InputStream;
-import java.io.InputStreamReader;
 
 public class SysActivity extends BaseActivity {
     IAidlSys system;
@@ -56,20 +41,32 @@ public class SysActivity extends BaseActivity {
         } catch (RemoteException e) {
             AppLog.d(TAG, e.getMessage());
         }
+        Log.d(TAG, "onCreate: " + symAlgorithm.KEY_ALG_3DES.value + " " + symAlgorithm.KEY_ALG_AES.value);
 
+    }
 
+    enum symAlgorithm {
+        KEY_ALG_3DES(0),
+        KEY_ALG_AES(0x10);
+        private int value;
+
+        symAlgorithm(int i) {
+            value = i;
+        }
     }
 
 
     @OnClick({R.id.sn, R.id.model, R.id.firmware, R.id.app0, R.id.app1,
             R.id.gpsoff, R.id.gpson, R.id.updatefm, R.id.reboot, R.id.launcher1,
-            R.id.log, R.id.recovery, R.id.isfore, R.id.isnotfore, R.id.install,
+             R.id.recovery, R.id.isfore, R.id.isnotfore, R.id.install,
             R.id.uninstall, R.id.launcher2, R.id.sim, R.id.appstore, R.id.settings,
-            R.id.enableUsb,R.id.disableUsb
+             R.id.b_location, R.id.usb_device, R.id.usb_host,
+            R.id.enableKioskMode, R.id.disableKiosk
     })
     public void onClick(View view) {
         switch (view.getId()) {
             case R.id.sn:
+
                 getsn();
                 break;
             case R.id.model:
@@ -79,8 +76,7 @@ public class SysActivity extends BaseActivity {
                 getfm();
                 break;
             case R.id.install:
-//                installApp();
-                newInstallApp();
+                installApp();
                 break;
             case R.id.uninstall:
                 uninstallApp();
@@ -96,9 +92,6 @@ public class SysActivity extends BaseActivity {
                 break;
             case R.id.isnotfore:
                 isForeground("com.horizon.helper");
-                break;
-            case R.id.log:
-                getlog();
                 break;
             case R.id.gpson:
                 switchGps(true);
@@ -116,7 +109,7 @@ public class SysActivity extends BaseActivity {
                 updatefm();
                 break;
             case R.id.launcher1:
-                setLauncher("com.android.horizonlauncher", "com.android.horizon.Launcher");
+                setLauncher("com.nairapoint.app", "com.nairapoint.app.nairapoint.activity.ui.DashboardActivity");
                 break;
             case R.id.launcher2:
                 setLauncher("com.android.test", "com.android.horizon.Launcher");
@@ -125,36 +118,44 @@ public class SysActivity extends BaseActivity {
                 switcdSim();
                 break;
             case R.id.appstore:
-                startActivity("com.horizonpay.mdm","com.horizonpay.mdm.activity.main.MainActivity");
+                startActivity("com.horizonpay.mdm", "com.horizonpay.mdm.activity.main.MainActivity");
                 break;
             case R.id.settings:
-                startActivity("com.android.settings","com.android.settings.Settings");
+                startActivity("com.android.settings", "com.android.settings.Settings");
                 break;
-            case R.id.enableUsb:
-//                switcdSim();
-                Log.d(TAG, "onClick: enable");
-                enableUsb("0");
+
+            case R.id.b_location:
+                getLocation();
                 break;
-            case R.id.disableUsb:
-//                switcdSim();
-                Log.d(TAG, "onClick: enable");
-                enableUsb("1");
+            case R.id.usb_device:
+                switchUsbToDevice();
                 break;
+            case R.id.usb_host:
+                switchUsbToHost();
+                break;
+            case R.id.enableKioskMode:
+                enableKioskMode();
+                break;
+            case R.id.disableKiosk:
+                disableKioskMode();
+                break;
+
         }
     }
 
-    public  void enableUsb(String value) {
+    public void enableUsb(String value) {
         Log.d(TAG, "otgCtrl value " + value);
         Intent idleIntent = new Intent("com.morefun.otgctrl");
         idleIntent.putExtra("status", value);
         sendBroadcast(idleIntent);
+
     }
 
     private void getsn() {
+
         try {
             String sn = system.getSn();
             showResult(textView, "SN: " + sn);
-            showResult(textView, "Serial: " + Build.SERIAL);
         } catch (RemoteException e) {
             e.printStackTrace();
             showResult(textView, e.getMessage());
@@ -221,39 +222,37 @@ public class SysActivity extends BaseActivity {
     }
 
     private void newInstallApp() {
+
         new Thread() {
+
             @Override
             public void run() {
                 super.run();
                 try {
-//                    try {
-//                        String fileName = "//sdcard/app-debug.apk";
-//                        execCommand("chmod 777 "+fileName);
-//                    } catch (IOException e) {
-//                        e.printStackTrace();
-//                    }
-
                     String path = "//sdcard/app-debug.apk"; /// ///sdcard/Download/test.apk
-                    System.out.println("install->" + path + " " );
+                    System.out.println("install->" + path + " ");
                     Log.d(TAG, "run: install");
-                     system.newInstallApp(path, new SysActionListener.Stub() {
+
+                    system.newInstallApp(path, new SysActionListener.Stub() {
                         @Override
                         public void onError(int errorCode) throws RemoteException {
+                            Log.d(TAG, "install onError: ");
                             showResult(textView, "install App: " + errorCode);
                         }
-
                         @Override
                         public void onSuccess() throws RemoteException {
+                            Log.d(TAG, "install onSuccess: ");
                             showResult(textView, "install App: Successful");
                         }
                     });
-
+                    Log.d(TAG, "waiting the call back ");
 
                 } catch (RemoteException e) {
                     e.printStackTrace();
                 }
             }
         }.start();
+
     }
 
     private void uninstallApp() {
@@ -262,7 +261,7 @@ public class SysActivity extends BaseActivity {
             public void run() {
                 super.run();
                 try {
-                    final String ret = system.unInstallApp("com.basic.pay");
+                    final String ret = system.unInstallApp("com.dothantech.android.weida");
                     System.out.println("unInstallApp->" + ret);
                     runOnUiThread(new Runnable() {
                         @Override
@@ -283,6 +282,7 @@ public class SysActivity extends BaseActivity {
     }
 
     private void reboot() {
+
         try {
             boolean ret = system.reboot();
             showResult(textView, "Reboot: " + ret);
@@ -295,14 +295,6 @@ public class SysActivity extends BaseActivity {
     private void recovery() {
         showResult(textView, "Recovery: " + false);
 
-        //Be careful use this API.
-//        try {
-//            boolean ret = system.recovery();
-//            showResult(textView, "Recovery: " + ret);
-//        } catch (RemoteException e) {
-//            e.printStackTrace();
-//            showResult(textView, e.getMessage());
-//        }
     }
 
     public boolean startActivity(String pkgName, String clsName) {
@@ -329,16 +321,6 @@ public class SysActivity extends BaseActivity {
             String path = "//sdcard/Horizonpay-alpha/apks/DriverUpdate.zip";//"//sdcard/d0111_kozen_combo_base_20231121-OTA.zip"; //"/mnt/usb_storage/update.img"
             String ret = system.updateFirmware(path);
             showResult(textView, "updateFirmware: " + ret);
-        } catch (RemoteException e) {
-            e.printStackTrace();
-            showResult(textView, e.getMessage());
-        }
-    }
-
-    private void getlog() {
-        try {
-            String ret = system.getLogcat();
-            showResult(textView, "Log Path: " + ret);
         } catch (RemoteException e) {
             e.printStackTrace();
             showResult(textView, e.getMessage());
@@ -395,20 +377,24 @@ public class SysActivity extends BaseActivity {
         startActivity(intent);
     }
 
+
     private void getLocation() {
         try {
             system.getLocation(new AidlLocationListener.Stub() {
                 @Override
                 public void onError(int i) throws RemoteException {
+                    Log.d(TAG, "onError: ");
                     showResult(textView, "Location  Error");
                 }
 
                 @Override
                 public void onSuccess(String s, String s1) throws RemoteException {
+                    Log.d("location", "Location  Longitude:" + s + "  Latitude:" + s1);
                     showResult(textView, "Location  Longitude:" + s + "  Latitude:" + s1);
 
                 }
             });
+
 
         } catch (RemoteException e) {
             e.printStackTrace();
@@ -416,7 +402,7 @@ public class SysActivity extends BaseActivity {
         }
     }
 
-    private void setDateTime(){
+    private void setDateTime() {
         try {
             system.setDateTime("20210618121212");  //Format: YYYYMMDDhhmmss
         } catch (RemoteException e) {
@@ -429,36 +415,120 @@ public class SysActivity extends BaseActivity {
 
     }
 
-    public static void execCommand(String command) throws IOException {
-        Runtime runtime = Runtime.getRuntime();
-        Process proc = runtime.exec(command);        //这句话就是shell与高级语言间的调用
-        //如果有参数的话可以用另外一个被重载的exec方法
-        //实际上这样执行时启动了一个子进程,它没有父进程的控制台
-        //也就看不到输出,所以我们需要用输出流来得到shell执行后的输出
-        InputStream inputstream = proc.getInputStream();
-        InputStreamReader inputstreamreader = new InputStreamReader(inputstream);
-        BufferedReader bufferedreader = new BufferedReader(inputstreamreader);
-        // read the ls output
-        String line = "";
-        StringBuilder sb = new StringBuilder(line);
-        while ((line = bufferedreader.readLine()) != null) {
-            //System.out.println(line);
-            sb.append(line);
-            sb.append('\n');
-        }
-        //tv.setText(sb.toString());
-        //使用exec执行不会等执行成功以后才返回,它会立即返回
-        //所以在某些情况下是很要命的(比如复制文件的时候)
-        //使用wairFor()可以等待命令执行完成以后才返回
+    /**
+     * switch the usb to host (base dock)
+     */
+    private void switchUsbToHost(){
         try {
-            if (proc.waitFor() != 0) {
-                System.err.println("exit value = " + proc.exitValue());
-            }
-        }
-        catch (InterruptedException e) {
-            System.err.println(e);
+            system.switchUsbToHost();
+        } catch (RemoteException e) {
+            throw new RuntimeException(e);
         }
     }
+
+    /**
+     * switch the usb to device
+     */
+    private void switchUsbToDevice(){
+        try {
+            system.switchUsbToDevice();
+        } catch (RemoteException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    /**
+     * set enable kiosk mode
+     */
+    private void enableKioskMode(){
+        try {
+            system.enableSetKioskMode("com.horizonpay.sample","123456");
+            restartApp();
+        } catch (RemoteException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    /**
+     * restart app
+     */
+    private void restartApp() {
+        final Intent intent = MyApplication.getINSTANCE().getPackageManager().getLaunchIntentForPackage(MyApplication.getINSTANCE().getPackageName());
+        intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
+        MyApplication.getINSTANCE().startActivity(intent);
+        System.exit(0);
+    }
+
+    /**
+     * disable kiosk mode
+     */
+    private void disableKioskMode(){
+        try {
+            system.disableSetKioskMode("com.horizonpay.sample");
+            finish();
+        } catch (RemoteException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    private void openWifi(){
+        try {
+            system.setWifiSwitch(1);
+        } catch (RemoteException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    private void closeWifi(){
+        try {
+            system.setWifiSwitch(0);
+        } catch (RemoteException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    private void openNFC(){
+        try {
+            system.SetNFCSwitch(true);
+        } catch (RemoteException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    private void closeNFC(){
+        try {
+            system.SetNFCSwitch(false);
+        } catch (RemoteException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    private void setNaviBar(Boolean flag){
+        try {
+            system.setNaviBar(flag);
+        } catch (RemoteException e) {
+            throw new RuntimeException(e);
+        }
+
+    }
+
+    private void setFullKeyMode(Boolean flag){
+        try {
+          int ret =  system.setFullKeyMode(flag);
+            Log.d(TAG, "setFullKeyMode: " + ret);
+        } catch (RemoteException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    private void setHomekey(boolean flag){
+        try {
+            system.setHomeKey(flag);
+        } catch (RemoteException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
 
 
 }

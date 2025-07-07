@@ -14,6 +14,7 @@ import com.horizonpay.smartpossdk.aidl.emv.AidlCheckCardListener;
 import com.horizonpay.smartpossdk.aidl.magcard.TrackData;
 import com.horizonpay.sample.R;
 
+import com.horizonpay.utils.ConvertUtils;
 import com.horizonpay.utils.ToastUtils;
 
 import butterknife.BindView;
@@ -86,6 +87,7 @@ public class MagCardReaderActivity extends BaseActivity {
             showResult(textView, "time = " + (System.currentTimeMillis() - startTick) + "ms");
             String builder = "Card: " + data.getCardNo() +
                     "\nTk1: " + data.getTrack1Data() +
+                    "\nTk1: " + ConvertUtils.formatHexString(data.getTrack1Data()) +
                     "\nTk2: " + data.getTrack2Data() +
                     "\nTk3: " + data.getTrack3Data() +
                     "\nExpiryDate: " + data.getExpiryDate() +

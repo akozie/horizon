@@ -194,6 +194,8 @@ public class IccCardReaderActivity extends BaseActivity {
         emvTransData.setOtherAmount(0);
         emvTransData.setForceOnline(true);
         emvTransData.setEmvFlowType(EmvConstant.EmvTransFlow.FULL);
+        emvTransData.setTransType((byte) 0x00);
+        emvTransData.setTransTime("60000");
 
         Bundle config = new Bundle();
         // FIXME: 2023/8/1 use for centerm

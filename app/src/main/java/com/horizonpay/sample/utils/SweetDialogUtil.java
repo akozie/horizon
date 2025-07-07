@@ -3,6 +3,10 @@ package com.horizonpay.sample.utils;
 import android.app.Activity;
 import android.graphics.Color;
 
+import androidx.appcompat.app.AlertDialog;
+
+import com.horizonpay.sample.R;
+
 import cn.pedant.SweetAlert.SweetAlertDialog;
 /***************************************************************************************************
  *                          Copyright (C),  Shenzhen Horizon Technology Limited                    *
@@ -95,6 +99,20 @@ public class SweetDialogUtil {
 
     public static void setProgressText(String text) {
         pDialog.setTitleText(text);
+    }
+
+    public static void showAlertDialog(Activity activity, String msg) {
+        activity.runOnUiThread(new Runnable() {
+            @Override
+            public void run() {
+                AlertDialog.Builder builder = new AlertDialog.Builder(activity);
+                builder.setTitle("Prompt");
+                builder.setMessage(msg);
+                builder.setCancelable(true);
+                builder.setPositiveButton("Confirm", null);
+                builder.show();
+            }
+        });
     }
 
 }

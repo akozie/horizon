@@ -140,7 +140,7 @@
     <string name="serialNo">Serail No: </string>
     <string name="basechip">Basechip:</string>
     <string name="firmware">Firmware:</string>
-    <string name="hl">HL version:</string>
+    <string name="hl">vendor SDK versionCode:</string>
     <string name="sdkv">SDK Version:</string>
     <string name="clear_capk_aid">clear AID and CAPK</string>
     <string name="dukpt_calculation">dukptCalculation</string>
@@ -192,5 +192,47 @@
     <string name="cancel">Cancel</string>
     <string name="sureupgrade">Are you sure you want to upgrade?</string>
     <string name="showreceipt">Show receipt</string>
+
+    <string name="num_0">0</string>
+    <string name="num_1">1</string>
+    <string name="num_2">2</string>
+    <string name="num_3">3</string>
+    <string name="num_4">4</string>
+    <string name="num_5">5</string>
+    <string name="num_6">6</string>
+    <string name="num_7">7</string>
+    <string name="num_8">8</string>
+    <string name="num_9">9</string>
+    <string name="num_00">00</string>
+    <string name="num_clear">C</string>
+    <string name="usb_serial_port_test">USB Serial Port Test</string>
+    <string name="vendor_sdk_ver">vendorSdkVer: </string>
+    <string name="key_test">Key Test</string>
+    <string name="media_player_test">Media Player Test</string>
+
+    <string name="touch_to_focus">Touch screen focusing</string>
+    <string name="no_flash">This device does not support flash</string>
+    <string name="crop_fail">Cropping failed</string>
+    <string name="keep_button">Keep Scan</string>
+    <string name="camera">Camera</string>
+    <string name="open">open</string>
+    <string name="close">close</string>
+    <string name="read">read</string>
+    <string name="write">write</string>
+    <string name="compatible_write">compatible write</string>
+    <string name="auth">auth</string>
+    <string name="card_type">Card Type</string>
+    <string name="fast_read">fast read</string>
+    <string name="read_counter">read counter</string>
+    <string name="increase_count">increase count</string>
+    <string name="read_sign">read sign</string>
+    <string name="tear">tear</string>
+    <string name="write_key">write key</string>
+    <string name="send">Send</string>
+    <string name="exist">Exist</string>
+    <string name="cpurfcard">CPURfCard</string>
+    <string name="mifareultrac">MifareUltraC</string>
+    <string name="mifareultraev1">MifareUltraEV1</string>
+    <string name="mifareultrantag">MifareUltraNTAG</string>
 
 </resources>

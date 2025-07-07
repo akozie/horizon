@@ -2,13 +2,13 @@ package com.horizonpay.sample.activity;
 
 import android.os.Bundle;
 import android.os.RemoteException;
+import android.view.View;
 import android.widget.Button;
 import android.widget.CheckBox;
+import android.widget.ImageView;
 
 import com.horizonpay.sample.DeviceHelper;
-import com.horizonpay.sample.MyApplication;
 import com.horizonpay.sample.R;
-import com.horizonpay.smartpossdk.aidl.led.IAidlLed;
 import com.horizonpay.utils.ToastUtils;
 
 import butterknife.BindView;
@@ -28,7 +28,7 @@ import butterknife.OnClick;
 public class LedActivity extends BaseActivity {
     private final String TAG = LedActivity.class.getName();
     private boolean isSupport;
-    @BindView(R.id.button)
+    @BindView(R.id.btn_hardware_led)
     Button button;
 
     @BindView(R.id.led1)
@@ -42,6 +42,18 @@ public class LedActivity extends BaseActivity {
 
     @BindView(R.id.led4)
     CheckBox led4;
+
+    @BindView(R.id.iv_blue)
+    ImageView iv_blue;
+
+    @BindView(R.id.iv_green)
+    ImageView iv_green;
+
+    @BindView(R.id.iv_yellow)
+    ImageView iv_yellow;
+
+    @BindView(R.id.iv_red)
+    ImageView iv_red;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -57,13 +69,21 @@ public class LedActivity extends BaseActivity {
         }
     }
 
-    @OnClick({R.id.button})
-    public void onClick() {
-        if (!isSupport) {
-            ToastUtils.showShort(R.string.err_not_support_api);
-        } else {
-            setLed();
+    @OnClick({R.id.btn_hardware_led, R.id.btn_soft_led})
+    public void onClick(View view) {
+        switch (view.getId()){
+            case R.id.btn_hardware_led:
+                if (!isSupport) {
+                    ToastUtils.showShort(R.string.err_not_support_api);
+                } else {
+                    setLed();
+                }
+                break;
+            case R.id.btn_soft_led:
+                softLed();
+                break;
         }
+
     }
 
     private void setLed() {
@@ -73,6 +93,49 @@ public class LedActivity extends BaseActivity {
             e.printStackTrace();
         }
 
+    }
+
+    private void softLed() {
+        setBlueLed(led1.isChecked());
+        setYellowLed(led2.isChecked());
+        setGreenLed(led3.isChecked());
+        setRedLed(led4.isChecked());
+    }
+
+    private void setBlueLed(boolean isOn) {
+        this.runOnUiThread(new Runnable() {
+            @Override
+            public void run() {
+                iv_blue.setBackgroundResource(isOn ? R.drawable.blue_led_on : R.drawable.blue_led_off);
+            }
+        });
+    }
+
+    private void setYellowLed(boolean isOn) {
+        this.runOnUiThread(new Runnable() {
+            @Override
+            public void run() {
+                iv_yellow.setBackgroundResource(isOn ? R.drawable.yellow_led_on : R.drawable.yellow_led_off);
+            }
+        });
+    }
+
+    private void setGreenLed(boolean isOn) {
+        this.runOnUiThread(new Runnable() {
+            @Override
+            public void run() {
+                iv_green.setBackgroundResource(isOn ? R.drawable.green_led_on : R.drawable.green_led_off);
+            }
+        });
+    }
+
+    private void setRedLed(boolean isOn) {
+        this.runOnUiThread(new Runnable() {
+            @Override
+            public void run() {
+                iv_red.setBackgroundResource(isOn ? R.drawable.red_led_on : R.drawable.red_led_off);
+            }
+        });
     }
 
     @Override

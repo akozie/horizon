@@ -68,12 +68,19 @@
 
     </LinearLayout>
 
-
     <Button
         android:id="@+id/calcMac"
         style="@style/doneBtn"
         android:layout_width="match_parent"
         android:text="Calc Mac" />
+
+    <Button
+        android:id="@+id/softwareDukpt"
+        style="@style/doneBtn"
+        android:layout_width="match_parent"
+        android:text="Software DUKPT Encrypt PIN" />
+
+
 
     <ScrollView
         android:layout_width="match_parent"

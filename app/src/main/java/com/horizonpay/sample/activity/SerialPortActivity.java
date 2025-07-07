@@ -1,38 +1,31 @@
 package com.horizonpay.sample.activity;
 
 import android.content.Context;
-import android.content.res.AssetManager;
-import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
+import android.content.Intent;
+import android.hardware.usb.UsbDevice;
+import android.hardware.usb.UsbManager;
+import android.os.Build;
 import android.os.Bundle;
 import android.os.RemoteException;
 import android.os.SystemClock;
 import android.text.TextUtils;
 import android.util.Log;
 import android.view.View;
-import android.widget.Button;
 import android.widget.EditText;
-import android.widget.ImageView;
 import android.widget.TextView;
 
 import com.horizonpay.sample.DeviceHelper;
 import com.horizonpay.sample.R;
 import com.horizonpay.sample.utils.AppLog;
-import com.horizonpay.sample.utils.CombBitmap;
-import com.horizonpay.sample.utils.GenerateBitmap;
-import com.horizonpay.sample.utils.HexUtil;
 import com.horizonpay.smartpossdk.SdkResult;
-import com.horizonpay.smartpossdk.aidl.printer.AidlPrinterListener;
-import com.horizonpay.smartpossdk.aidl.printer.IAidlPrinter;
 import com.horizonpay.smartpossdk.aidl.serialport.IAidlSerialPort;
+import com.horizonpay.smartpossdk.aidl.serialport.IAidlUsbSerialPort;
 import com.horizonpay.smartpossdk.aidl.serialport.SerialPortConfig;
-import com.horizonpay.smartpossdk.data.PrinterConst;
 import com.horizonpay.smartpossdk.data.SerialPortConst;
 import com.horizonpay.utils.ConvertUtils;
 
-import java.io.IOException;
-import java.io.InputStream;
 import java.util.Arrays;
+import java.util.HashMap;
 
 import butterknife.BindView;
 import butterknife.ButterKnife;
@@ -60,6 +53,13 @@ public class SerialPortActivity extends BaseActivity {
     private IAidlSerialPort serialPort;
     private boolean isOpen = false;
 
+//    private SerialPortHelper serialPortHelper;
+
+
+    private UsbManager usbManager;
+
+    private HashMap<String, UsbDevice> usbDevices;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -71,6 +71,8 @@ public class SerialPortActivity extends BaseActivity {
         } catch (Exception e) {
             e.printStackTrace();
         }
+//        serialPortHelper = new SerialPortHelper(32);
+        usbManager = (UsbManager) getSystemService(Context.USB_SERVICE);
 
 
     }
@@ -107,9 +109,18 @@ public class SerialPortActivity extends BaseActivity {
     }
 
     private void connect() {
+
+//        String usbConfig = "diag,serial_tty,serial_smd,adb";
+//        if (Build.VERSION.SDK_INT >= 29) {
+//            usbConfig = "morefun_tty,adb";
+//        }
+//        Intent intent = new Intent("com.morefun.usbdevice");
+//        sendBroadcast(intent);
+
         setConfig();
         int ret = -1;
         try {
+
             ret = serialPort.open();
             Log.d(TAG, "connect open: " + ret);
             // FIXME: 2023/8/28 need to connect again
@@ -164,6 +175,9 @@ public class SerialPortActivity extends BaseActivity {
         }
     }
 
+    /**
+     * send the data
+     */
     private void send() {
 
         try {
@@ -190,6 +204,9 @@ public class SerialPortActivity extends BaseActivity {
     }
 
 
+    /**
+     * receive the data
+     */
     private void recv() {
         new Thread(new Runnable() {
             @Override
@@ -221,6 +238,7 @@ public class SerialPortActivity extends BaseActivity {
     protected void setButtonName() {
 
     }
+
 }
 
 

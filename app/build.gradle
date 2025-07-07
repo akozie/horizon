@@ -27,24 +27,16 @@ static def getVersionName() {
 
 
 android {
-    compileSdkVersion 28
+    compileSdkVersion 29
 
     def currentVersionCode = getVersionCode()
     def currentVersionName = getVersionName()
 
-    signingConfigs {
-        config {
-            keyAlias 'PayApp'
-            keyPassword 'j7yu5Tsdb%98sBm7'
-            storeFile file('../Dev.jks')
-            storePassword 'uS9hj6tSL!0op8an'
-        }
-    }
 
     defaultConfig {
         applicationId "com.horizonpay.sample"
-        minSdkVersion 22
-        targetSdkVersion 26
+        minSdkVersion 21
+        targetSdkVersion 29
         versionCode currentVersionCode
         versionName currentVersionName
     }
@@ -52,12 +44,10 @@ android {
         debug {
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
-            signingConfig signingConfigs.config
         }
         release {
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
-            signingConfig signingConfigs.config
 
         }
     }
@@ -85,12 +75,18 @@ android {
     }
 }
 
+repositories {
+    flatDir {
+        dirs 'libs'
+    }
+}
+
 dependencies {
     implementation 'com.google.zxing:core:3.3.0'
     implementation 'androidx.appcompat:appcompat:1.2.0'
     implementation 'androidx.annotation:annotation:1.1.0'
     implementation 'com.jakewharton:butterknife:10.2.0'
-    implementation files('libs/horizonpay_smartpossdk_V1.16.240117.jar')
+    implementation files('libs\\horizonpay_smartpossdk_V1.19.250702.jar')
 
     annotationProcessor 'com.jakewharton:butterknife-compiler:10.2.0'
     implementation 'com.github.f0ris.sweetalert:library:1.5.1'
@@ -104,6 +100,21 @@ dependencies {
     implementation 'com.squareup.retrofit2:converter-gson:2.3.0'
     implementation 'com.squareup.retrofit2:adapter-rxjava2:2.3.0'
     implementation 'com.squareup.okhttp3:logging-interceptor:3.8.1'
+
+    implementation 'com.android.support:gridlayout-v7:26.1.0'
+    implementation 'com.google.android.material:material:1.2.1'
+
+    implementation 'org.greenrobot:eventbus:3.2.0'
+    //T5 not need this
+    implementation 'com.github.JessYanCoding:AndroidAutoSize:v1.2.1'
+    //get the permissions
+    implementation 'pub.devrel:easypermissions:3.0.0'
+    implementation 'com.journeyapps:zxing-android-embedded:3.6.0'
+
+//    implementation 'com.github.freyskill:SerialPortHelper:v1.0.1'
+
+
+//    implementation 'com.github.mik3y:usb-serial-for-android:3.7.0'
 
 
 }

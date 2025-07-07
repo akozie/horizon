@@ -6,6 +6,7 @@ import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.os.Bundle;
 import android.os.RemoteException;
+import android.util.Log;
 import android.widget.Button;
 import android.widget.ImageView;
 import android.widget.TextView;
@@ -64,6 +65,7 @@ public class PrintActivity extends BaseActivity {
         try {
             printer = DeviceHelper.getPrinter();
             system = DeviceHelper.getSysHandle();
+            Log.d(TAG, "onCreate print: " + printer.getPrinterState());
         } catch (RemoteException e) {
             e.printStackTrace();
         }
@@ -102,6 +104,9 @@ public class PrintActivity extends BaseActivity {
                             break;
                         case PrinterConst.RetCode.ERROR_DEV_IS_BUSY:
                             showResult(textView, getString(R.string.msg_print_busy));
+                            break;
+                        case -13:
+                            showResult(textView, "please connect charging");
                             break;
                         default:
                         case PrinterConst.RetCode.ERROR_OTHER:

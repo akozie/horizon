@@ -12,6 +12,7 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonParser;
 import com.horizonpay.sample.DeviceHelper;
 import com.horizonpay.smartpossdk.aidl.emv.AidEntity;
+import com.horizonpay.smartpossdk.aidl.emv.AidNewEntity;
 import com.horizonpay.smartpossdk.aidl.emv.CapkEntity;
 import com.horizonpay.smartpossdk.aidl.emv.EmvTags;
 import com.horizonpay.smartpossdk.aidl.emv.EmvTermConfig;
@@ -298,6 +299,32 @@ public class EmvUtil {
     }
 
     /**
+     * new aid entity
+     * @return
+     */
+    public static List<AidNewEntity> getNewAidList() {
+        Log.d(TAG, "getAidList: ");
+        List<AidNewEntity> aidEntityList = new ArrayList<>();
+        Gson gson = new Gson();
+        JsonParser parser = new JsonParser();
+        JsonArray jsonArray;
+
+
+
+        jsonArray = parser.parse(readAssetsTxt("new_aid.json")).getAsJsonArray();
+
+        if (jsonArray == null) {
+            return null;
+        }
+        for (JsonElement user : jsonArray) {
+            AidNewEntity userBean = gson.fromJson(user, AidNewEntity.class);
+            Log.d(TAG, "getAidList: " + userBean.getAID());
+            aidEntityList.add(userBean);
+        }
+        return aidEntityList;
+    }
+
+    /**
      *
      * @return
      */
@@ -326,7 +353,7 @@ public class EmvUtil {
      * @param fileName
      * @return
      */
-    private static String readAssetsTxt(String fileName) {
+    public static String readAssetsTxt(String fileName) {
         try {
             InputStream is = BaseUtils.getApp().getAssets().open(fileName);
             int size = is.available();

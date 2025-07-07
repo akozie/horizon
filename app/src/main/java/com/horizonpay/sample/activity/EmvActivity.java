@@ -1,8 +1,12 @@
 package com.horizonpay.sample.activity;
 
 
+import android.app.AlertDialog;
 import android.content.Context;
+import android.content.DialogInterface;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.os.RemoteException;
 import android.util.Log;
 import android.view.View;
@@ -30,6 +34,8 @@ import com.horizonpay.sample.utils.EmvUtil;
 import com.horizonpay.sample.utils.HexUtil;
 import com.horizonpay.sample.utils.TlvDataList;
 import com.horizonpay.sample.utils.UUIDUtils;
+import com.horizonpay.smartpossdk.aidl.beeper.IAidlBeeper;
+import com.horizonpay.smartpossdk.aidl.cardreader.IAidlCardReader;
 import com.horizonpay.smartpossdk.aidl.emv.CandidateAID;
 import com.horizonpay.sample.R;
 import com.horizonpay.smartpossdk.aidl.emv.EmvTags;
@@ -82,6 +88,10 @@ public class EmvActivity extends BaseActivity {
     private final String TAG = EmvActivity.class.getName();
     private PayProcessor payProcessor;
     IAidlEmvL2 mEmvL2;
+
+    IAidlCardReader mCardReader;
+
+    private IAidlBeeper beeper;
     private IAidlPinpad mPinPad;
     private boolean isSupport;
     @BindView(R.id.textView)
@@ -93,22 +103,27 @@ public class EmvActivity extends BaseActivity {
     private EditText etAmount;
     private long amount = 0;
 
+    private Handler handler = new Handler(Looper.getMainLooper());
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_emv);
         ButterKnife.bind(this);
         etAmount = findViewById(R.id.et_amount);
+
         setButtonName();
         try {
+            mCardReader = DeviceHelper.getCardReader();
             mEmvL2 = DeviceHelper.getEmvHandler();
+            beeper = DeviceHelper.getDevice().getBeeper();
             Log.d(TAG, "onCreate: " + mEmvL2);
             mPinPad = DeviceHelper.getPinpad();
             isSupport = mEmvL2.isSupport();
         } catch (RemoteException e) {
             e.printStackTrace();
         }
-        payProcessor = new PayProcessor();
+        payProcessor = new PayProcessor(this);
 
     }
 
@@ -137,11 +152,12 @@ public class EmvActivity extends BaseActivity {
             amount = Long.parseLong(etAmount.getText().toString());
         }
         // FIXME: 2023/7/21 hide key board
-        InputMethodManager imm = (InputMethodManager) getSystemService(Context.INPUT_METHOD_SERVICE);
-        imm.hideSoftInputFromWindow(EmvActivity.this.getCurrentFocus().getWindowToken(), 0);
-
+//        InputMethodManager imm = (InputMethodManager) getSystemService(Context.INPUT_METHOD_SERVICE);
+//        imm.hideSoftInputFromWindow(EmvActivity.this.getCurrentFocus().getWindowToken(), 0);
+        ((InputMethodManager) getSystemService(Context.INPUT_METHOD_SERVICE)).hideSoftInputFromWindow(etAmount.getWindowToken(),InputMethodManager.HIDE_NOT_ALWAYS);
 
         button.setEnabled(false);
+
         payProcessor.pay(amount, processorListener);
     }
 
@@ -358,12 +374,10 @@ public class EmvActivity extends BaseActivity {
         try {
             Log.d(TAG, "stopEmvProcess: " + mEmvL2);
             mEmvL2.stopEmvProcess();
+
         } catch (RemoteException | NullPointerException e) {
             e.printStackTrace();
         }
-
-
-
     }
 
     private void displayEnd(){
@@ -375,5 +389,13 @@ public class EmvActivity extends BaseActivity {
         });
     }
 
-
+    @Override
+    protected void onDestroy() {
+        try {
+            mCardReader.cancelSearchCard();
+        } catch (RemoteException e) {
+            throw new RuntimeException(e);
+        }
+        super.onDestroy();
+    }
 }

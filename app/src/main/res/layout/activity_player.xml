@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+
+    <RadioGroup
+        android:id="@+id/radioGroup1"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignTop="@+id/textView1"
+        android:layout_marginLeft="21dp"
+        android:layout_toRightOf="@+id/textView1"
+        android:orientation="vertical" >
+
+        <RadioButton
+            android:id="@+id/one"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:checked="true"
+            android:text="one" />
+        <RadioButton
+            android:id="@+id/double_beep"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="double" />
+        <RadioButton
+            android:id="@+id/trible_beep"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Trible" />
+    </RadioGroup>
+
+    <Button
+        android:id="@+id/button"
+        android:layout_width="match_parent"
+        style="@style/doneBtn"
+        android:text="play" />
+
+    <LinearLayout
+        android:id="@+id/layout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp">
+
+        <Button
+            android:id="@+id/btnDown"
+            style="@style/doneBtn"
+            android:layout_width="match_parent"
+            android:layout_weight="1"
+            android:text="down" />
+
+        <Button
+            android:id="@+id/btnUp"
+            style="@style/doneBtn"
+            android:layout_width="match_parent"
+            android:layout_weight="1"
+            android:text="up" />
+
+    </LinearLayout>
+
+</LinearLayout>

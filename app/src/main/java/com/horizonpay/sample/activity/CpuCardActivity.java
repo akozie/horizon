@@ -63,6 +63,9 @@ public class CpuCardActivity extends BaseActivity {
             cardreader = DeviceHelper.getCardReader();
             cpucard = DeviceHelper.getCpuCardHandler();
             isSupport = cpucard.isSupport();
+
+
+
         } catch (RemoteException e) {
             e.printStackTrace();
         }

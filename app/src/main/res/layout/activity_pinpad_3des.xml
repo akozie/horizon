@@ -1,8 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:orientation="vertical">
+    android:layout_height="match_parent">
 
 <!--    <Button-->
 <!--        android:id="@+id/login"-->
@@ -12,76 +11,141 @@
 
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="50dp"
-        android:orientation="horizontal">
+        android:layout_height="match_parent"
+        android:orientation="vertical">
 
-        <Button
-            android:id="@+id/loadclearmasterkey"
-            style="@style/doneBtn"
+        <LinearLayout
             android:layout_width="match_parent"
-            android:layout_weight="0.8"
-            android:text="Load clear master key" />
+            android:layout_height="50dp"
+            android:orientation="horizontal">
 
-        <Button
-            android:id="@+id/loadmasterkey"
-            style="@style/doneBtn"
+
+            <Button
+                android:id="@+id/loadclearmasterkey"
+                style="@style/doneBtn"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_margin="5dp"
+                android:layout_weight="1"
+                android:text="Load clear master key"
+                android:textSize="16sp" />
+
+
+
+            <Button
+                android:id="@+id/loadmasterkey"
+                style="@style/doneBtn"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_margin="5dp"
+                android:layout_weight="1"
+                android:text="Load master key"
+                android:textSize="16sp" />
+
+        </LinearLayout>
+
+        <LinearLayout
             android:layout_width="match_parent"
-            android:layout_weight="1"
-            android:text="Load master key" />
+            android:layout_height="50dp"
+            android:orientation="horizontal">
 
-    </LinearLayout>
+            <Button
+                android:focusable="false"
+                android:id="@+id/calcMac"
+                style="@style/doneBtn"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_margin="5dp"
+                android:layout_weight="1"
+                android:text="Calc Mac" />
 
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="50dp"
-        android:orientation="horizontal">
+            <Button
+                android:focusable="false"
+                android:id="@+id/loadworkkey"
+                style="@style/doneBtn"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_margin="5dp"
+                android:layout_weight="1"
+                android:text="Load work key" />
 
-        <Button
-            android:id="@+id/calcMac"
-            style="@style/doneBtn"
-            android:layout_width="match_parent"
-            android:layout_weight="0.8"
-            android:text="Calc Mac" />
-
-        <Button
-            android:id="@+id/loadworkkey"
-            style="@style/doneBtn"
-            android:layout_width="match_parent"
-            android:layout_weight="1"
-            android:text="Load work key" />
-
-    </LinearLayout>
-
-    <Button
-        android:id="@+id/inputPin"
-        style="@style/doneBtn"
-        android:layout_width="match_parent"
-        android:text="Input Online PIN" />
-    <Button
-        android:id="@+id/inputoffPin"
-        style="@style/doneBtn"
-        android:layout_width="match_parent"
-        android:text="Input Offline PIN" />
+        </LinearLayout>
 
 
-    <ScrollView
-        android:layout_width="match_parent"
-        android:layout_height="match_parent">
 
-
-        <TextView
-            android:id="@+id/textView"
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_margin="5dp"
-            android:text=""
-            android:textSize="18sp" />
+            android:orientation="horizontal">
 
-    </ScrollView>
+            <Button
+                android:id="@+id/loadPlainWorkKey"
+                style="@style/doneBtn"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_margin="5dp"
+                android:layout_weight="1"
+                android:textSize="16sp"
+                android:text="Load plain work key" />
 
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:orientation="horizontal"></LinearLayout>
+        </LinearLayout>
 
-</LinearLayout>
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/inputPin"
+                style="@style/doneBtn"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_margin="5dp"
+                android:layout_weight="1"
+                android:textSize="16sp"
+                android:text="Input Online PIN" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/inputoffPin"
+                style="@style/doneBtn"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_margin="5dp"
+                android:layout_weight="1"
+                android:textSize="16sp"
+                android:text="Input Offline PIN" />
+
+        </LinearLayout>
+
+
+
+        <ScrollView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+
+            <TextView
+                android:id="@+id/textView"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_margin="5dp"
+                android:text=""
+                android:textSize="18sp" />
+
+        </ScrollView>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="horizontal"></LinearLayout>
+    </LinearLayout>
+
+
+</ScrollView>

@@ -1,9 +1,14 @@
 package com.horizonpay.sample.pay;
 
 
+import static com.horizonpay.sample.pay.TransactionResultCode.ERROR_TRANSCATION_CANCEL;
+import static com.horizonpay.sample.pay.TransactionResultCode.ERROR_TRANSCATION_TIMEOUT;
+import static com.horizonpay.sample.pay.TransactionResultCode.ERROR_UNKNOWN;
+
 import android.app.AlertDialog;
 import android.content.Context;
 import android.content.DialogInterface;
+import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
@@ -11,9 +16,6 @@ import android.os.RemoteException;
 import android.text.TextUtils;
 import android.util.Log;
 
-
-import com.google.zxing.common.StringUtils;
-import com.horizonpay.sample.BuildConfig;
 import com.horizonpay.sample.DeviceHelper;
 import com.horizonpay.sample.activity.EmvActivity;
 import com.horizonpay.sample.utils.AppLog;
@@ -35,16 +37,10 @@ import com.horizonpay.smartpossdk.aidl.pinpad.AidlPinPadInputListener;
 import com.horizonpay.smartpossdk.aidl.pinpad.IAidlPinpad;
 import com.horizonpay.smartpossdk.data.EmvConstant;
 import com.horizonpay.smartpossdk.data.PinpadConst;
-
 import com.horizonpay.utils.ConvertUtils;
-import com.horizonpay.utils.StringUtil;
 
 import java.util.ArrayList;
 import java.util.List;
-
-import static com.horizonpay.sample.pay.TransactionResultCode.ERROR_TRANSCATION_CANCEL;
-import static com.horizonpay.sample.pay.TransactionResultCode.ERROR_TRANSCATION_TIMEOUT;
-import static com.horizonpay.sample.pay.TransactionResultCode.ERROR_UNKNOWN;
 
 /***************************************************************************************************
  *                          Copyright (C),  Shenzhen Horizon Technology Limited                    *
@@ -84,17 +80,25 @@ public class PayProcessor {
     private Context mContext;
     private CreditCard creditCard;
 
-    private  Handler handler;
+    private PaymentInterface paymentInterface;
+
+
+    private Handler handler;
 
     private boolean debug = true;
 
+    private int emvFlow = EmvConstant.EmvTransFlow.FULL;
+
+
+    public PayProcessor() {
+
+    }
 
     public PayProcessor(Context context) {
         mContext = context;
-    }
 
-    public PayProcessor() {
         try {
+
             mCardReader = DeviceHelper.getCardReader();
             mEmvL2 = DeviceHelper.getEmvHandler();
             mPinPad = DeviceHelper.getPinpad();
@@ -117,10 +121,17 @@ public class PayProcessor {
         mListener = listener;
         mAount = amount;
         Log.d(TAG, "pay: " + "read carding" + mEmvL2);
+
+        Log.d(TAG, "startEMVProcess: ");
+
+        Log.d(TAG, "startEMVProcess: ");
+
+
         try {
             mListener.onRetry(0);
             startTick = System.currentTimeMillis();
             creditCard = new CreditCard();
+//            startEMVProcess();
             mCardReader.searchCard(true, true, true, 100, checkCardListener);
         } catch (RemoteException e) {
             mListener.onCompleted(ERROR_UNKNOWN, new CreditCard());
@@ -195,6 +206,8 @@ public class PayProcessor {
     };
 
     private String cardNum = "";
+
+
     private AidlEmvStartListener.Stub emvStartListener = new AidlEmvStartListener.Stub() {
         @Override
         public void onRequestAmount() throws RemoteException {
@@ -208,7 +221,13 @@ public class PayProcessor {
 //            int index = aids.indexOf(confirmApplicationSelection);
 //            mEmvL2.requestAidSelectResp(index);
             AppLog.d(LOG_TAG, "onRequestAidSelect: ");
-            selApp(aids);
+            handler.post(new Runnable() {
+                @Override
+                public void run() {
+                    selApp(aids);
+                }
+            });
+
         }
 
 
@@ -216,13 +235,15 @@ public class PayProcessor {
         public void onFinalSelectAid(EmvFinalSelectData emvFinalSelectData) throws RemoteException {
             AppLog.d(LOG_TAG, "onFinalSelectAid: " + emvFinalSelectData.getAid());
             mEmvL2.requestFinalSelectAidResp(emvFinalSelectData.getAid());
+            //test
+
         }
 
         @Override
         public void onConfirmCardNo(final String cardNo) throws RemoteException {
             AppLog.d(LOG_TAG, "onConfirmCardNo: " + cardNo);
             AppLog.i(LOG_TAG, "time = " + (System.currentTimeMillis() - startTick) + "ms");
-            AppLog.d(LOG_TAG,"countryCode:" + mEmvL2.getTagValue("9F1A") + " " + mEmvL2.getTagValue("5F20"));
+            AppLog.d(LOG_TAG, "countryCode:" + mEmvL2.getTagValue("9F1A") + " " + mEmvL2.getTagValue("5F20"));
             cardNum = cardNo;
             mEmvL2.confirmCardNoResp(true);
         }
@@ -230,7 +251,7 @@ public class PayProcessor {
 
         @Override
         public void onRequestPin(boolean isOnlinePIN, int leftTimes) throws RemoteException {
-            AppLog.d(LOG_TAG, "onCardHolderInputPin isOnlinePin: " + isOnlinePIN + "offlinePIN leftTimes: " + leftTimes);
+            AppLog.d(LOG_TAG, "onCardHolderInputPin isOnlinePin: " + isOnlinePIN + " offlinePIN leftTimes: " + leftTimes);
 
             String PAN = mEmvL2.getTagValue("5A");
             if (PAN != null) {
@@ -238,12 +259,14 @@ public class PayProcessor {
             }
             AppLog.d(LOG_TAG, "onRequestPin: PAN " + PAN);
             // FIXME: 2023/7/20 add to check the 5A is null
-            if (TextUtils.isEmpty(PAN)){
+            if (TextUtils.isEmpty(PAN)) {
                 AppLog.d(LOG_TAG, "onRequestPin: PAN " + PAN + " " + cardNum);
                 PAN = cardNum;
             }
+//            mEmvL2.requestPinResp(null, false);
             if (isOnlinePIN) {
                 inputOnlinePIN(PAN);
+//                newInputOnlinePIN(PAN);
             } else {
                 AppLog.d(LOG_TAG, "onRequestPin: offline PIN");
                 inputOfflinePIN(PAN, leftTimes);
@@ -269,17 +292,17 @@ public class PayProcessor {
             AppLog.d(LOG_TAG, "onRequestOnline PIN : " + creditCard.getPIN());
             AppLog.d(LOG_TAG, "onRequestOnline: true");
             AppLog.d(LOG_TAG, "time = " + (System.currentTimeMillis() - startTick) + "ms");
-            if (BuildConfig.DEBUG == true) {
-                AppLog.d(LOG_TAG, "onRequestOnline: Simulate Online process>>>>");
-                iccData = onlineProc();
-            } else {
-                mOnlineRespEntitiy = mListener.onPerformOnlineProcessing(creditCard);
-            }
-
-            if (mOnlineRespEntitiy != null) {
-                respCode = mOnlineRespEntitiy.getRespCode();
-                iccData = mOnlineRespEntitiy.getIccData();
-            }
+//            if (BuildConfig.DEBUG == true) {
+//                AppLog.d(LOG_TAG, "onRequestOnline: Simulate Online process>>>>");
+//                iccData = onlineProc();
+//            } else {
+//                mOnlineRespEntitiy = mListener.onPerformOnlineProcessing(creditCard);
+//            }
+//
+//            if (mOnlineRespEntitiy != null) {
+//                respCode = mOnlineRespEntitiy.getRespCode();
+//                iccData = mOnlineRespEntitiy.getIccData();
+//            }
             AppLog.d(LOG_TAG, "resp Code: " + respCode);
             AppLog.d(LOG_TAG, "iccData: " + iccData);
             mEmvL2.requestOnlineResp("00", null);
@@ -302,7 +325,6 @@ public class PayProcessor {
 
 
     };
-
 
 
     public String getEmvRecordTLV() {
@@ -430,41 +452,46 @@ public class PayProcessor {
         AppLog.d(LOG_TAG, "emvFinish AC: " + emvTransOutputData.getAcType());
         AppLog.d(LOG_TAG, "emvFinish PIN : " + creditCard.getPIN());
         if (emvResult == EmvConstant.EmvTransResultCode.SUCCESS) { // SUCCESS
-            switch (emvTransOutputData.getAcType()) {
-                case EmvConstant.EmvACType.AAC: //Trans End
-                    if (mOnlineRespEntitiy == null) {
-                        transactionResultCode = TransactionResultCode.DECLINED_BY_OFFLINE;
-                    } else if ("00".equals(mOnlineRespEntitiy.getRespCode())) {
-                        transactionResultCode = TransactionResultCode.DECLINED_BY_TERMINAL_NEED_REVERSE;
-                    } else {
-                        transactionResultCode = TransactionResultCode.DECLINED_BY_ONLINE;
-                    }
-                    break;
+            if (emvFlow == EmvConstant.EmvTransFlow.SIMPLE) {
+                transactionResultCode = TransactionResultCode.APPROVED_BY_OFFLINE;
+            } else {
+                switch (emvTransOutputData.getAcType()) {
+//                case EmvConstant.EmvACType.AAC: //Trans End
+//                    if (mOnlineRespEntitiy == null) {
+//                        transactionResultCode = TransactionResultCode.DECLINED_BY_OFFLINE;
+//                    } else if ("00".equals(mOnlineRespEntitiy.getRespCode())) {
+//                        transactionResultCode = TransactionResultCode.DECLINED_BY_TERMINAL_NEED_REVERSE;
+//                    } else {
+//                        transactionResultCode = TransactionResultCode.DECLINED_BY_ONLINE;
+//                    }
+//                    break;
 
-                case EmvConstant.EmvACType.TC:  //Trans accept
-                    if (mOnlineRespEntitiy == null) {
-                        transactionResultCode = TransactionResultCode.APPROVED_BY_OFFLINE;
-                    } else {
-                        transactionResultCode = TransactionResultCode.APPROVED_BY_ONLINE;
-                    }
-                    break;
+                    case EmvConstant.EmvACType.TC:  //Trans accept
+                        if (mOnlineRespEntitiy == null) {
+                            transactionResultCode = TransactionResultCode.APPROVED_BY_OFFLINE;
+                        } else {
+                            transactionResultCode = TransactionResultCode.APPROVED_BY_ONLINE;
+                        }
+                        break;
 
-                case EmvConstant.EmvACType.ARQC: //ARQC
-                    AppLog.d(LOG_TAG, "onFinish: ARQC");
-                    if (debug){
-                        transactionResultCode = TransactionResultCode.APPROVED_BY_ONLINE;
-                    } else {
-                        mOnlineRespEntitiy = mListener.onPerformOnlineProcessing(creditCard);
-                        if (mOnlineRespEntitiy != null && "00".equals(mOnlineRespEntitiy.respCode)) {
+                    case EmvConstant.EmvACType.ARQC: //ARQC
+                        AppLog.d(LOG_TAG, "onFinish: ARQC");
+                        if (debug) {
                             transactionResultCode = TransactionResultCode.APPROVED_BY_ONLINE;
                         } else {
-                            transactionResultCode = TransactionResultCode.DECLINED_BY_OFFLINE;
+                            mOnlineRespEntitiy = mListener.onPerformOnlineProcessing(creditCard);
+                            if (mOnlineRespEntitiy != null && "00".equals(mOnlineRespEntitiy.respCode)) {
+                                transactionResultCode = TransactionResultCode.APPROVED_BY_ONLINE;
+                            } else {
+                                transactionResultCode = TransactionResultCode.DECLINED_BY_OFFLINE;
 
+                            }
                         }
-                    }
 
-                    break;
+                        break;
+                }
             }
+
             AppLog.d(LOG_TAG, "emvFinish: " + transactionResultCode.toString());
         } else if (emvResult == EmvConstant.EmvTransResultCode.EMV_RESULT_NOAPP) {  // fallback
             mCardReader.searchCard(true, false, false, 30, new AidlCheckCardListener.Stub() {
@@ -559,6 +586,10 @@ public class PayProcessor {
         bundle.putBoolean(PinpadConst.PinpadShow.COMMON_IS_RANDOM, true);
         bundle.putBoolean(PinpadConst.PinpadShow.IS_SHOW_PASSWORD_BOX, true);
 
+        if (Build.MODEL.equals("S60")){
+            bundle.putBoolean("COMMON_IS_PHYSICAL_KEYBOARD", true);
+        }
+
         if (isOnline) {
             bundle.putString(PinpadConst.PinpadShow.TITLE_HEAD_CONTENT, "Please Enter PIN");
         } else {
@@ -571,7 +602,7 @@ public class PayProcessor {
     public void magCardInputPIN(String sPAN) {
         Bundle bundle = setPinpadUI(true);
         try {
-            mPinPad.inputOnlinePin(bundle, new int[]{4, 6}, 300, sPAN, 0, PinpadConst.PinAlgorithmMode.ISO9564FMT1, new AidlPinPadInputListener.Stub() {
+            mPinPad.inputOnlinePin(bundle, new int[]{4, 6}, 30, sPAN, 0, PinpadConst.PinAlgorithmMode.ISO9564FMT1, new AidlPinPadInputListener.Stub() {
                 @Override
                 public void onConfirm(byte[] data, boolean noPin, String s) throws RemoteException {
 
@@ -596,6 +627,16 @@ public class PayProcessor {
                 public void onError(int errorCode) throws RemoteException {
                     AppLog.e(LOG_TAG, "onError: code:" + errorCode);
                     mListener.onCompleted(ERROR_UNKNOWN, creditCard);
+                }
+
+                @Override
+                public void getPinPadKey(byte[] keys) throws RemoteException {
+
+                }
+
+                @Override
+                public void getPinNum(String num) throws RemoteException {
+
                 }
             });
         } catch (RemoteException e) {
@@ -638,11 +679,23 @@ public class PayProcessor {
                     AppLog.d(LOG_TAG, "onError: code:" + errorCode);
                     mEmvL2.requestPinResp(null, false);
                 }
+
+                @Override
+                public void getPinPadKey(byte[] keys) throws RemoteException {
+                    Log.d(TAG, "getPinPadKey: " + ConvertUtils.bytes2HexString(keys));
+                }
+
+                @Override
+                public void getPinNum(String num) throws RemoteException {
+                    Log.d(TAG, "getPinNum: " + num);
+                }
             });
         } catch (RemoteException e) {
             e.printStackTrace();
         }
     }
+
+
 
     private void inputOfflinePIN(String pan, int lefttimes) {
         AppLog.d(LOG_TAG, "inputOfflinePIN: " + pan);
@@ -690,6 +743,16 @@ public class PayProcessor {
                     AppLog.e(LOG_TAG, "onError: code:" + errorCode);
                     mEmvL2.requestPinResp(null, false);
                 }
+
+                @Override
+                public void getPinPadKey(byte[] keys) throws RemoteException {
+                    Log.d(TAG, "getPinPadKey: ");
+                }
+
+                @Override
+                public void getPinNum(String num) throws RemoteException {
+                    Log.d(TAG, "getPinNum: ");
+                }
             });
         } catch (RemoteException e) {
             e.printStackTrace();
@@ -727,6 +790,8 @@ public class PayProcessor {
         config.putByte(EmvConstant.EmvTransDataConstants.TRANS_TYPE, (byte) 0x00);
 
         config.putStringArrayList(EmvConstant.EmvTerminalConstraints.CONFIG, createArrayList("DF81180170", "DF81190118", "DF811B0130"));
+        //test
+        config.putString(EmvConstant.EmvTerminalConstraints.AMEX_DRL_CONFIG, "df011adf2303200000df2403010000df2503010000df300138df320101df0100df011adf2303200000df2403010000df2503010000df300138df320101df0100df0100df0100df0100df0100df0100df0100df0100df0100df0100df0100df0100df011adf2303200000df2403010000df2503010000df300138df320101df0100");
         try {
             mEmvL2.setTransDataConfigExt(config);
         } catch (RemoteException e) {
@@ -738,10 +803,14 @@ public class PayProcessor {
     private void startEMVProcess() {
         initEmvParam();
         EmvTransData emvTransData = new EmvTransData();
+        Log.d(TAG, "startEMVProcess: " + mAount);
         emvTransData.setAmount(mAount);
         emvTransData.setOtherAmount(0);
         emvTransData.setForceOnline(true);
         emvTransData.setEmvFlowType(EmvConstant.EmvTransFlow.FULL);
+        emvFlow = emvTransData.getEmvFlowType();
+        emvTransData.setTransType((byte) 1);
+        emvTransData.setTransTime("60000");
         setEmvTransDataExt();   // Set ext trans data.
         Log.d(TAG, "startEMVProcess: " + mEmvL2);
         try {
@@ -764,6 +833,7 @@ public class PayProcessor {
             public void onClick(DialogInterface dialogInterface, int index) {
                 try {
                     mEmvL2.requestAidSelectResp(index);
+
                 } catch (RemoteException e) {
 
                 }

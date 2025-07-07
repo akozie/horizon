@@ -1,19 +1,19 @@
 package com.horizonpay.sample.activity;
 
 import android.Manifest;
+import android.annotation.SuppressLint;
+import android.app.AppOpsManager;
+import android.app.NotificationChannel;
+import android.app.NotificationManager;
 import android.content.Context;
 import android.content.Intent;
-import android.content.pm.PackageManager;
-import android.graphics.Point;
+import android.content.IntentFilter;
+import android.content.pm.ApplicationInfo;
+import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
-import android.os.Environment;
-import android.os.RemoteException;
-import android.telecom.TelecomManager;
-import android.telephony.TelephonyManager;
-import android.util.DisplayMetrics;
+import android.provider.Settings;
 import android.util.Log;
-import android.view.Display;
 import android.view.LayoutInflater;
 import android.view.Menu;
 import android.view.MenuItem;
@@ -24,28 +24,24 @@ import android.widget.AdapterView.OnItemClickListener;
 import android.widget.ArrayAdapter;
 import android.widget.ListView;
 import android.widget.TextView;
-import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.content.ContextCompat;
 
-import com.horizonpay.sample.DeviceHelper;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.app.NotificationCompat;
+import androidx.core.app.NotificationManagerCompat;
+
 import com.horizonpay.sample.R;
 import com.horizonpay.sample.model.Catalog;
-import com.horizonpay.sample.utils.EmvUtil;
-import com.horizonpay.sample.utils.HexUtil;
+import com.horizonpay.sample.utils.PowerBroadcastReceiver;
 import com.horizonpay.sample.utils.TerminalModel;
-import com.horizonpay.smartpossdk.aidl.IAidlDevice;
-import com.horizonpay.smartpossdk.aidl.cpucard.PApduEntity;
-import com.horizonpay.smartpossdk.aidl.emv.AidEntity;
-import com.horizonpay.smartpossdk.aidl.emv.CapkEntity;
-import com.horizonpay.smartpossdk.aidl.emv.IAidlEmvL2;
 import com.horizonpay.utils.BaseUtils;
-import com.horizonpay.utils.ConvertUtils;
 
-
-import java.io.File;
+import java.lang.reflect.Field;
+import java.lang.reflect.Method;
 import java.util.ArrayList;
 import java.util.List;
+
 import butterknife.ButterKnife;
+import pub.devrel.easypermissions.EasyPermissions;
 
 /***************************************************************************************************
  *                          Copyright (C),  Shenzhen Horizon Technology Limited                    *
@@ -65,6 +61,14 @@ public class MainActivity extends AppCompatActivity {
     private ArrayAdapter<Catalog> adapter;
     private static final boolean LOG_ENABLE = true;
     private static final String LOG_TAG = MainActivity.class.getSimpleName();
+    private PowerBroadcastReceiver powerBroadcastReceiver;
+
+    public final static String[] REQUEST_PERMISSION = {Manifest.permission.WRITE_EXTERNAL_STORAGE, Manifest.permission.READ_EXTERNAL_STORAGE,
+            Manifest.permission.ACCESS_NETWORK_STATE, Manifest.permission.ACCESS_WIFI_STATE, Manifest.permission.CHANGE_WIFI_STATE,
+            Manifest.permission.ACCESS_COARSE_LOCATION, Manifest.permission.ACCESS_FINE_LOCATION,Manifest.permission.ACCESS_LOCATION_EXTRA_COMMANDS,
+            Manifest.permission.READ_PHONE_STATE};
+    private final int REQUEST_CODE = 60;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -73,9 +77,11 @@ public class MainActivity extends AppCompatActivity {
         lvCatalog = (ListView) findViewById(R.id.lvCatalog);
         init();
         setTitle();
-        Log.d(LOG_TAG, "onCreate: ");
+        initPowerBroadReceiver();
+        openTheNotice();
 
-
+        // FIXME: 2025/1/10 check the permissions
+        checkPermissions();
 
     }
 
@@ -166,62 +172,129 @@ public class MainActivity extends AppCompatActivity {
         catalogs.add(new Catalog(getString(R.string.menu_print), PrintActivity.class));
         catalogs.add(new Catalog(getString(R.string.device_info), DeviceInfoActivity.class));
         catalogs.add(new Catalog(getString(R.string.menu_apdu), CpuCardActivity.class));
+        catalogs.add(new Catalog(getString(R.string.cpurfcard), CpuRfActivity.class));
         catalogs.add(new Catalog(getString(R.string.menu_mifare), MifareCardActivity.class));
         catalogs.add(new Catalog(getString(R.string.menu_scanner), ScannerActivity.class));
         catalogs.add(new Catalog(getString(R.string.menu_sign), SignActivity.class));
         catalogs.add(new Catalog(getString(R.string.menu_beep), BeepActivity.class));
         catalogs.add(new Catalog(getString(R.string.pressure_test_print), PressurePrintActivity.class));
         catalogs.add(new Catalog(getString(R.string.serialport_test), SerialPortActivity.class));
-        if (model.equals(TerminalModel.D1)){
-            catalogs.add(new Catalog(getString(R.string.subLcd_test),SubLcdActivity.class));
+        catalogs.add(new Catalog(getString(R.string.key_test), keyActivity.class));
+        catalogs.add(new Catalog(getString(R.string.camera), CameraTestActivity.class));
+        catalogs.add(new Catalog(getString(R.string.mifareultrac), MifareUltraCActivity.class));
+        catalogs.add(new Catalog(getString(R.string.mifareultraev1), MifareUltraEv1Activity.class));
+        catalogs.add(new Catalog(getString(R.string.mifareultrantag), MifareNTAGActivity.class));
+        if (model.equals(TerminalModel.D1)) {
+            catalogs.add(new Catalog(getString(R.string.subLcd_test), SubLcdActivity.class));
         }
-        catalogs.add(new Catalog(getString(R.string.api_test), SysActivity.class));
+        Log.d("TAG", "addCatalog: test data");
 
-        String cmd = "00A40400";
-        String data = "325041592E5359532E4444463031";
-        byte le = 0x06;
-
-        byte[] cmdBytes = ConvertUtils.hexString2Bytes(cmd);
-        byte[] dataArray = ConvertUtils.hexString2Bytes(data);
-        byte[] temp = new byte[1];
-
-        byte[] tmp = new byte[256];
-        System.arraycopy(dataArray, 0, tmp, 0, dataArray.length);
-
-        PApduEntity apduEntity = new PApduEntity();
-
-        apduEntity.setCla(cmdBytes[0]);
-        apduEntity.setIns(cmdBytes[1]);
-        apduEntity.setP1(cmdBytes[2]);
-        apduEntity.setP2(cmdBytes[3]);
-        apduEntity.setLc(dataArray.length);
-        apduEntity.setLe(le);
-        apduEntity.setDataIn(dataArray);
-
-        Log.d("MainActivity", "addCatalog: " + ConvertUtils.bytes2HexString(cmdBytes) +" len: " + cmdBytes.length);
-        StringBuilder sb = new StringBuilder();
-
-        temp[0] = apduEntity.getCla();
-        sb.append(ConvertUtils.bytes2HexString(temp));
-        temp[0] = apduEntity.getIns();
-        sb.append(ConvertUtils.bytes2HexString(temp));
-
-        temp[0] = apduEntity.getP1();
-        sb.append(ConvertUtils.bytes2HexString(temp));
-        temp[0] = apduEntity.getP2();
-        sb.append(ConvertUtils.bytes2HexString(temp));
-        temp = ConvertUtils.long2BytesHex(apduEntity.getLc(),1) ;
-        sb.append(ConvertUtils.bytes2HexString(temp));
-
-
-        sb.append(ConvertUtils.bytes2HexString(apduEntity.getDataIn()));
-        temp = ConvertUtils.long2BytesHex(apduEntity.getLe(),1) ;
-        sb.append(ConvertUtils.bytes2HexString(temp));
-
-//       byte[] tmp = ConvertUtils.long2BytesHex(255,1);
-//       temp[0] = cmdBytes[0];
-        Log.d("MainActivity","one cmd ni: " + sb.toString());
 
     }
+
+    private void initPowerBroadReceiver() {
+        powerBroadcastReceiver = new PowerBroadcastReceiver();
+        Log.d("TAG", "initPowerBroadReceiver: ");
+        IntentFilter powerFliter = new IntentFilter();
+        powerFliter.addAction(Intent.ACTION_POWER_DISCONNECTED);
+        powerFliter.addAction(Intent.ACTION_POWER_CONNECTED);
+        BaseUtils.getApp().getApplicationContext().registerReceiver(powerBroadcastReceiver, powerFliter);
+
+    }
+
+    private void openTheNotice(){
+        Log.d("TAG", "openTheNotice: " + checkNotifySetting(this));
+        NotificationManager notificationManager = (NotificationManager) this.getSystemService(NOTIFICATION_SERVICE);
+        NotificationCompat.Builder builder;
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {//Android 8.0版本适配
+            NotificationChannel channel = new NotificationChannel("default", "default", NotificationManager.IMPORTANCE_HIGH);
+            notificationManager.createNotificationChannel(channel);
+            // FIXME: 2024/10/21
+            if (!notificationManager.areNotificationsEnabled()){
+                Intent intent = new Intent();
+                intent.setAction(Settings.ACTION_APP_NOTIFICATION_SETTINGS);
+                intent.putExtra(Settings.EXTRA_APP_PACKAGE,getPackageName());
+                startActivity(intent);
+            }
+        }
+
+
+
+    }
+
+    public static class NotificationsUtils {
+
+        private static final String CHECK_OP_NO_THROW = "checkOpNoThrow";
+        private static final String OP_POST_NOTIFICATION = "OP_POST_NOTIFICATION";
+
+        @SuppressLint("NewApi")
+        public static boolean isNotificationEnabled(Context context) {
+
+            AppOpsManager mAppOps =
+                    (AppOpsManager) context.getSystemService(Context.APP_OPS_SERVICE);
+
+            ApplicationInfo appInfo = context.getApplicationInfo();
+            String pkg = context.getApplicationContext().getPackageName();
+            int uid = appInfo.uid;
+            Class appOpsClass = null;
+
+            /* Context.APP_OPS_MANAGER */
+            try {
+                appOpsClass = Class.forName(AppOpsManager.class.getName());
+
+                Method checkOpNoThrowMethod =
+                        appOpsClass.getMethod(CHECK_OP_NO_THROW,
+                                Integer.TYPE, Integer.TYPE, String.class);
+
+                Field opPostNotificationValue = appOpsClass.getDeclaredField(OP_POST_NOTIFICATION);
+                int value = (Integer) opPostNotificationValue.get(Integer.class);
+
+                return ((Integer) checkOpNoThrowMethod.invoke(mAppOps, value, uid, pkg) ==
+                        AppOpsManager.MODE_ALLOWED);
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+            return false;
+        }
+    }
+
+    /**
+     * 功用：检查是否已经开启了通知权限
+     * 说明：
+     */
+    public static boolean  checkNotifySetting(Context context) {
+        NotificationManagerCompat manager = NotificationManagerCompat.from(context);
+        // areNotificationsEnabled方法的有效性官方只最低支持到API 19，低于19的仍可调用此方法不过只会返回true，即默认为用户已经开启了通知。
+        boolean isOpened = manager.areNotificationsEnabled();
+        return isOpened;
+    }
+
+
+    public static void goToSetting(Context context) {
+        Intent intent = new Intent();
+        if (Build.VERSION.SDK_INT >= 26) {// android 8.0引导
+            intent.setAction("android.settings.APP_NOTIFICATION_SETTINGS");
+            intent.putExtra("android.provider.extra.APP_PACKAGE", context.getPackageName());
+        } else if (Build.VERSION.SDK_INT >= 21) { // android 5.0-7.0
+            intent.setAction("android.settings.APP_NOTIFICATION_SETTINGS");
+            intent.putExtra("app_package",  context.getPackageName());
+            intent.putExtra("app_uid",  context.getApplicationInfo().uid);
+        } else {//其它
+            intent.setAction("android.settings.APPLICATION_DETAILS_SETTINGS");
+            intent.setData(Uri.fromParts("package",  context.getPackageName(), null));
+        }
+        intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+        context.startActivity(intent);
+    }
+
+    private void checkPermissions(){
+        if (EasyPermissions.hasPermissions(this,REQUEST_PERMISSION)){
+            Log.d("TAG", "checkPermissions  success");
+        }else {
+            EasyPermissions.requestPermissions(this, "Pls agree these permission.", REQUEST_CODE, REQUEST_PERMISSION);
+            Log.d("TAG", "checkPermissions failed");
+        }
+    }
+
 
 }

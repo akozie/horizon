@@ -1,262 +1,361 @@
 <?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
 
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
-android:layout_width="match_parent"
-android:layout_height="match_parent">
-    <LinearLayout
+    <ScrollView
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:orientation="vertical">
-
+        android:layout_height="match_parent">
 
         <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="50dp"
-            android:orientation="horizontal">
+            android:layout_height="match_parent"
+            android:layout_margin="5dp"
+            android:orientation="vertical">
 
-            <Button
-                android:id="@+id/sn"
-                style="@style/doneBtn"
+            <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_weight="0.8"
-                android:text="Get SN" />
-
-            <Button
-                android:id="@+id/model"
-                style="@style/doneBtn"
-                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Get Model" />
+                android:layout_margin="5dp"
+                android:orientation="vertical">
 
-            <Button
-                android:id="@+id/firmware"
-                style="@style/doneBtn"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Get Firmware" />
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
 
-        </LinearLayout>
+                    <Button
+                        android:id="@+id/sn"
+                        style="@style/doneBtn"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_margin="5dp"
+                        android:layout_weight="1"
+                        android:text="Get SN"
+                        android:textSize="16sp" />
 
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="50dp"
-            android:orientation="horizontal">
+                    <Button
+                        android:id="@+id/model"
+                        style="@style/doneBtn"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_margin="5dp"
+                        android:layout_weight="1"
+                        android:text="Get Model"
+                        android:textSize="16sp" />
+                </LinearLayout>
 
-            <Button
-                android:id="@+id/install"
-                style="@style/doneBtn"
-                android:layout_width="match_parent"
-                android:layout_weight="0.8"
-                android:text="Install App" />
+                <Button
+                    android:id="@+id/firmware"
+                    style="@style/doneBtn"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:text="Get Firmware" />
 
-            <Button
-                android:id="@+id/uninstall"
-                style="@style/doneBtn"
-                android:layout_width="match_parent"
-                android:layout_weight="1"
-                android:text="Uninstall App" />
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
 
-        </LinearLayout>
 
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="50dp"
-            android:orientation="horizontal">
+                    <Button
+                        android:id="@+id/install"
+                        style="@style/doneBtn"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_margin="5dp"
+                        android:layout_weight="1"
+                        android:textSize="16sp"
+                        android:text="Install App" />
 
-            <Button
-                android:id="@+id/gpson"
-                style="@style/doneBtn"
-                android:layout_width="match_parent"
-                android:layout_weight="0.8"
-                android:text="Enable GPS" />
+                    <Button
+                        android:id="@+id/uninstall"
+                        style="@style/doneBtn"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_margin="5dp"
+                        android:layout_weight="1"
+                        android:textSize="16sp"
+                        android:text="Uninstall App" />
 
-            <Button
-                android:id="@+id/gpsoff"
-                style="@style/doneBtn"
-                android:layout_width="match_parent"
-                android:layout_weight="1"
-                android:text="Disable GPS" />
+                </LinearLayout>
 
-        </LinearLayout>
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
 
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="50dp"
-            android:orientation="horizontal">
+                    <Button
+                        android:id="@+id/gpson"
+                        style="@style/doneBtn"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_margin="5dp"
+                        android:layout_weight="1"
+                        android:textSize="16sp"
+                        android:text="Enable GPS" />
 
-            <Button
-                android:id="@+id/app1"
-                style="@style/doneBtn"
-                android:layout_width="match_parent"
-                android:layout_weight="0.8"
-                android:text="Enable App" />
+                    <Button
+                        android:id="@+id/gpsoff"
+                        style="@style/doneBtn"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_margin="5dp"
+                        android:layout_weight="1"
+                        android:textSize="16sp"
+                        android:text="Disable GPS" />
 
-            <Button
-                android:id="@+id/app0"
-                style="@style/doneBtn"
-                android:layout_width="match_parent"
-                android:layout_weight="1"
-                android:text="Disable App" />
+                </LinearLayout>
 
-        </LinearLayout>
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
 
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="50dp"
-            android:orientation="horizontal">
+                    <Button
+                        android:id="@+id/app1"
+                        style="@style/doneBtn"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_margin="5dp"
+                        android:layout_weight="1"
+                        android:textSize="16sp"
+                        android:text="Enable App" />
 
-            <Button
-                android:id="@+id/launcher1"
-                style="@style/doneBtn"
-                android:layout_width="match_parent"
-                android:layout_weight="0.8"
-                android:text="Set Default Launcher1" />
+                    <Button
+                        android:id="@+id/app0"
+                        style="@style/doneBtn"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_margin="5dp"
+                        android:layout_weight="1"
+                        android:textSize="16sp"
+                        android:text="Disable App" />
 
-            <Button
-                android:id="@+id/launcher2"
-                style="@style/doneBtn"
-                android:layout_width="match_parent"
-                android:layout_weight="1"
-                android:text="Set Default Launcher2" />
+                </LinearLayout>
 
-        </LinearLayout>
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
 
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="50dp"
-            android:orientation="horizontal">
+                    <Button
+                        android:id="@+id/launcher1"
+                        style="@style/doneBtn"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_margin="5dp"
+                        android:layout_weight="1"
+                        android:textSize="16sp"
+                        android:text="Set Default Launcher1" />
 
-            <Button
-                android:id="@+id/isfore"
-                style="@style/doneBtn"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:text="Is Foreground" />
+                    <Button
+                        android:id="@+id/launcher2"
+                        style="@style/doneBtn"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_margin="5dp"
+                        android:layout_weight="1"
+                        android:textSize="16sp"
+                        android:text="Set Default Launcher2" />
 
-            <Button
-                android:id="@+id/isnotfore"
-                style="@style/doneBtn"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
+                </LinearLayout>
 
-                android:text="Is not Foreground" />
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
 
-        </LinearLayout>
+                    <Button
+                        android:id="@+id/isfore"
+                        style="@style/doneBtn"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_margin="5dp"
+                        android:layout_weight="1"
+                        android:textSize="16sp"
+                        android:text="Is Foreground" />
 
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="50dp"
-            android:orientation="horizontal">
+                    <Button
+                        android:id="@+id/isnotfore"
+                        style="@style/doneBtn"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_margin="5dp"
+                        android:layout_weight="1"
+                        android:textSize="16sp"
 
-            <Button
-                android:id="@+id/reboot"
-                style="@style/doneBtn"
-                android:layout_width="match_parent"
-                android:layout_weight="0.8"
-                android:text="Reboot" />
+                        android:text="Is not Foreground" />
 
-            <Button
-                android:id="@+id/log"
-                style="@style/doneBtn"
-                android:layout_width="match_parent"
-                android:layout_weight="0.8"
-                android:text="Get Log File" />
-        </LinearLayout>
+                </LinearLayout>
 
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="50dp"
-            android:orientation="horizontal">
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
 
-            <Button
-                android:id="@+id/recovery"
-                style="@style/doneBtn"
-                android:layout_width="match_parent"
-                android:layout_weight="0.8"
-                android:text="Recovery" />
+                    <Button
+                        android:id="@+id/reboot"
+                        style="@style/doneBtn"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_margin="5dp"
+                        android:layout_weight="1"
+                        android:textSize="16sp"
+                        android:text="Reboot" />
 
-            <Button
-                android:id="@+id/updatefm"
-                style="@style/doneBtn"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Update Firmware" />
+                </LinearLayout>
 
-        </LinearLayout>
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
 
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="50dp"
-            android:orientation="horizontal">
+                    <Button
+                        android:id="@+id/recovery"
+                        style="@style/doneBtn"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_margin="5dp"
+                        android:layout_weight="1"
+                        android:textSize="16sp"
+                        android:text="Recovery" />
 
-            <Button
-                android:id="@+id/sim"
-                style="@style/doneBtn"
-                android:layout_width="match_parent"
-                android:layout_weight="0.8"
-                android:text="Switch SIM" />
+                    <Button
+                        android:id="@+id/updatefm"
+                        style="@style/doneBtn"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_margin="5dp"
+                        android:layout_weight="1"
+                        android:textSize="16sp"
+                        android:text="Update Firmware" />
 
-        </LinearLayout>
+                </LinearLayout>
 
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="50dp"
-            android:orientation="horizontal">
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
 
-            <Button
-                android:id="@+id/appstore"
-                style="@style/doneBtn"
-                android:layout_width="match_parent"
-                android:layout_weight="0.8"
-                android:text="App Store" />
+                    <Button
+                        android:id="@+id/sim"
+                        style="@style/doneBtn"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_margin="5dp"
+                        android:layout_weight="1"
+                        android:textSize="16sp"
+                        android:text="Switch SIM" />
 
-            <Button
-                android:id="@+id/settings"
-                style="@style/doneBtn"
-                android:layout_width="match_parent"
-                android:layout_weight="1"
-                android:text="Settings" />
+                </LinearLayout>
 
-            <Button
-                android:id="@+id/enableUsb"
-                style="@style/doneBtn"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Enable USB" />
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
 
-            <Button
-                android:id="@+id/disableUsb"
-                style="@style/doneBtn"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Disable USB" />
+                    <Button
+                        android:id="@+id/appstore"
+                        style="@style/doneBtn"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_margin="5dp"
+                        android:layout_weight="1"
+                        android:textSize="16sp"
+                        android:text="App Store" />
 
-        </LinearLayout>
+                    <Button
+                        android:id="@+id/settings"
+                        style="@style/doneBtn"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_margin="5dp"
+                        android:layout_weight="1"
+                        android:textSize="16sp"
+                        android:text="Settings" />
 
-        <ScrollView
-            android:layout_width="match_parent"
-            android:layout_height="match_parent">
+
+                </LinearLayout>
+
+
+                <Button
+                    android:id="@+id/b_location"
+                    style="@style/doneBtn"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:text="Location" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <Button
+                        android:id="@+id/usb_device"
+                        style="@style/doneBtn"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_margin="5dp"
+                        android:layout_weight="1"
+                        android:textSize="16sp"
+                        android:text="USB Device" />
+
+                    <Button
+                        android:id="@+id/usb_host"
+                        style="@style/doneBtn"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_margin="5dp"
+                        android:layout_weight="1"
+                        android:textSize="16sp"
+                        android:text="USB Host" />
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <Button
+                        android:id="@+id/enableKioskMode"
+                        style="@style/doneBtn"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_margin="5dp"
+                        android:layout_weight="1"
+                        android:textSize="16sp"
+                        android:text="Enable kioskMode" />
+
+                    <Button
+                        android:id="@+id/disableKiosk"
+                        style="@style/doneBtn"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_margin="5dp"
+                        android:layout_weight="1"
+                        android:textSize="16sp"
+                        android:text="disable KioskMode" />
+
+
+                </LinearLayout>
+
+
+            </LinearLayout>
 
 
             <TextView
                 android:id="@+id/textView"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_margin="5dp"
+                android:layout_marginLeft="10dp"
                 android:text=""
                 android:textSize="18sp" />
 
-        </ScrollView>
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:orientation="horizontal">
 
         </LinearLayout>
 
-
-    </LinearLayout>
-
-</ScrollView>
+    </ScrollView>
+</LinearLayout>

@@ -3,6 +3,7 @@ package com.horizonpay.sample.activity;
 import android.os.Bundle;
 import android.os.RemoteException;
 import android.os.SystemClock;
+import android.text.TextUtils;
 import android.util.Log;
 import android.view.View;
 import android.widget.TextView;
@@ -12,8 +13,10 @@ import com.horizonpay.sample.R;
 import com.horizonpay.sample.utils.AidsUtil;
 import com.horizonpay.sample.utils.EmvUtil;
 import com.horizonpay.smartpossdk.aidl.emv.AidEntity;
+import com.horizonpay.smartpossdk.aidl.emv.AidNewEntity;
 import com.horizonpay.smartpossdk.aidl.emv.CapkEntity;
 import com.horizonpay.smartpossdk.aidl.emv.IAidlEmvL2;
+import com.horizonpay.smartpossdk.data.SysConst;
 import com.horizonpay.utils.ToastUtils;
 
 import java.util.List;
@@ -70,7 +73,7 @@ public class AidManagerActivity extends BaseActivity {
                     @Override
                     public void run() {
 //                        downloadAID();
-                        initAid();
+                        addAid();
                     }
                 }).start();
                 break;
@@ -109,7 +112,7 @@ public class AidManagerActivity extends BaseActivity {
         }
     }
 
-    private void initAid(){
+    private void initAid() {
 
         try {
             IAidlEmvL2 iAidlEmvL2 = DeviceHelper.getEmvHandler();
@@ -117,12 +120,12 @@ public class AidManagerActivity extends BaseActivity {
             iAidlEmvL2.deleteAllAids();
 
             List<AidEntity> aidEntityList = EmvUtil.getAidList();
-            if (aidEntityList == null){
+            if (aidEntityList == null) {
                 Log.d("TAG", "aidEntityList: null");
 
                 return;
             }
-            boolean ret =  iAidlEmvL2.addAids(aidEntityList);
+            boolean ret = iAidlEmvL2.addAids(aidEntityList);
             if (ret) {
                 showResult(textView, "Download aid :" + aidEntityList.size() + (ret == true ? " success" : " fail"));
 
@@ -132,7 +135,58 @@ public class AidManagerActivity extends BaseActivity {
             throw new RuntimeException(e);
         }
         //clear the aid
+        ////  "emvId": "08"
 
+    }
+
+    private void initNewAid() {
+        try {
+            IAidlEmvL2 iAidlEmvL2 = DeviceHelper.getEmvHandler();
+
+            iAidlEmvL2.deleteAllAids();
+
+            List<AidNewEntity> aidEntityList = EmvUtil.getNewAidList();
+            if (aidEntityList == null) {
+                Log.d("TAG", "aidEntityList: null");
+
+                return;
+            }
+            boolean ret = iAidlEmvL2.newAddAids(aidEntityList);
+            if (ret) {
+                showResult(textView, "Download aid :" + aidEntityList.size() + (ret == true ? " success" : " fail"));
+
+            }
+
+        } catch (RemoteException e) {
+            throw new RuntimeException(e);
+        }
+        //clear the aid
+        ////  "emvId": "08"
+
+    }
+
+    /**
+     * check use which aid inject way
+     */
+    private void addAid() {
+        String sdkVersion = "";
+        try {
+            Bundle bundle = DeviceHelper.getDevice().getSysHandler().getDeviceInfo();
+            sdkVersion = bundle.getString(SysConst.DeviceInfo.DEVICE_SDK_VER);
+            Log.d(LOG_TAG, "searchCard: " + sdkVersion);
+        } catch (RemoteException e) {
+            throw new RuntimeException(e);
+        }
+        if (!TextUtils.isEmpty(sdkVersion)) {
+            if (sdkVersion.compareTo("2.21.250103") >= 0) {
+                initNewAid();
+            } else {
+                initAid();
+            }
+        } else {
+            //still go the old aid
+            initAid();
+        }
     }
 
     /**
@@ -177,7 +231,7 @@ public class AidManagerActivity extends BaseActivity {
 
             showResult(textView, builder.toString());
         } catch (RemoteException e) {
-                e.printStackTrace();
+            e.printStackTrace();
             showResult(textView, e.getMessage());
         }
 

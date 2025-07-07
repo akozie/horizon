@@ -16,4 +16,5 @@
     <color name="set_succed_background_color">#ffffff</color>
     <color name="grey_background">#DDDDDD</color>
     <color name="light_blue">#689afc</color>
+    <color name="preview_mock">#9a000000</color>
 </resources>

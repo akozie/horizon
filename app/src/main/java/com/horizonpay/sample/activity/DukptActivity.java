@@ -8,35 +8,21 @@ import android.view.View;
 import android.widget.TextView;
 
 import com.horizonpay.sample.DeviceHelper;
-import com.horizonpay.sample.MyApplication;
 import com.horizonpay.sample.R;
-import com.horizonpay.sample.utils.AppLog;
+import com.horizonpay.sample.utils.Hex;
 import com.horizonpay.sample.utils.HexUtil;
+import com.horizonpay.sample.utils.SoftwareDukpt;
 import com.horizonpay.smartpossdk.aidl.pinpad.AidlPinPadInputListener;
 import com.horizonpay.smartpossdk.aidl.pinpad.DukptEncryptObj;
 import com.horizonpay.smartpossdk.aidl.pinpad.DukptObj;
 import com.horizonpay.smartpossdk.aidl.pinpad.IAidlPinpad;
 import com.horizonpay.smartpossdk.data.PinpadConst;
-import com.horizonpay.utils.FormatUtils;
+import com.horizonpay.utils.ConvertUtils;
 import com.horizonpay.utils.ToastUtils;
-
-import java.io.ByteArrayOutputStream;
-import java.util.Arrays;
 
 import butterknife.BindView;
 import butterknife.ButterKnife;
 import butterknife.OnClick;
-
-import javax.crypto.Cipher;
-import javax.crypto.SecretKey;
-import javax.crypto.SecretKeyFactory;
-import javax.crypto.spec.DESKeySpec;
-
-import java.io.ByteArrayOutputStream;
-import java.security.spec.KeySpec;
-
-import static com.horizonpay.sample.R2.string.fail;
-import static com.horizonpay.sample.R2.string.pan;
 
 /***************************************************************************************************
  *                          Copyright (C),  Shenzhen Horizon Technology Limited                    *
@@ -70,7 +56,7 @@ public class DukptActivity extends BaseActivity {
         }
     }
 
-    @OnClick({R.id.inputPin, R.id.dukptInit, R.id.dukptDeccrypt, R.id.dukptEncrypt, R.id.calcMac, R.id.increaseKsn, R.id.getKsn})
+    @OnClick({R.id.inputPin, R.id.dukptInit, R.id.dukptDeccrypt, R.id.dukptEncrypt, R.id.calcMac, R.id.increaseKsn, R.id.getKsn, R.id.softwareDukpt})
     public void onClick(View view) {
 
         if (!isSupport) {
@@ -98,6 +84,9 @@ public class DukptActivity extends BaseActivity {
                 break;
             case R.id.calcMac:
                 calcMac();
+                break;
+            case R.id.softwareDukpt:
+                getPinBlockSoftwareDukpt();
                 break;
         }
     }
@@ -142,8 +131,17 @@ public class DukptActivity extends BaseActivity {
 
             DukptEncryptObj dukptEncryptObj = new DukptEncryptObj(type, oper, alg, HexUtil.bytesToHexString(xor));
             Bundle bundle = pinpad.dukptCalcDes(dukptEncryptObj);
-            showResult(textView, "dukpt mac:" + bundle.getString(DukptEncryptObj.DUKPT_DATA));
-            showResult(textView, "ksn:" + bundle.getString(DukptEncryptObj.DUKPT_KSN));
+            String macData =  bundle.getString(DukptEncryptObj.DUKPT_DATA);
+            String ksn = bundle.getString(DukptEncryptObj.DUKPT_KSN);
+            //macData
+            if (!TextUtils.isEmpty(macData)){
+                showResult(textView, "dukpt mac:" +macData);
+            }
+            //ksn
+            if (!TextUtils.isEmpty(ksn)){
+                showResult(textView, "ksn:" + ksn);
+            }
+
         } catch (RemoteException e) {
 
         }
@@ -212,6 +210,7 @@ public class DukptActivity extends BaseActivity {
 
 
             String key = "C1D0F8FB4958670DBA40AB1F3752EF0D";
+//            String key = "C1D0F8FB4958670D";
             String ksn = "FFFF9876543210" + "000001";
 
             pinpad.setKeyAlgorithm(PinpadConst.KeyAlgorithm.DUKPT_2);
@@ -256,6 +255,16 @@ public class DukptActivity extends BaseActivity {
                     showResult(textView, "inputOnlinePin:" + "onError:" + errorCode);
 
                 }
+
+                @Override
+                public void getPinPadKey(byte[] keys) throws RemoteException {
+
+                }
+
+                @Override
+                public void getPinNum(String num) throws RemoteException {
+
+                }
             });
         } catch (RemoteException e) {
             e.printStackTrace();
@@ -285,6 +294,59 @@ public class DukptActivity extends BaseActivity {
         }
 
         return bundle;
+    }
+
+    /**
+     *test the softwareDukpt
+     */
+    private void getPinBlockSoftwareDukpt(){
+        inputGetPin();
+    }
+
+    private void inputGetPin() {
+        // FIXME: 2023/8/1 add bruce
+        Bundle bundle = setPinpadUI(false);
+        try {
+            pinpad.inputOfflinePin(bundle, new int[]{4, 6}, 15, new AidlPinPadInputListener.Stub() {
+                @Override
+                public void onConfirm(byte[] data, boolean noPin, String s) throws RemoteException {
+
+                    Log.d("DUKPT","en pin:" + Hex.HexStr2Str(ConvertUtils.bytes2HexString(data)));
+
+                    String ret = SoftwareDukpt.getPinblock("4514617629214476",Hex.HexStr2Str(ConvertUtils.bytes2HexString(data)));
+                    showResult(textView, "Dukpt init:" + ret);
+
+                }
+
+                @Override
+                public void onSendKey(int keyCode) throws RemoteException {
+                }
+
+                @Override
+                public void onCancel() throws RemoteException {
+                    showResult(textView, "inputOfflinePin: onCancel");
+                }
+
+                @Override
+                public void onError(int errorCode) throws RemoteException {
+                    showResult(textView, "inputOfflinePin:" + "onError:" + errorCode);
+
+                }
+
+                @Override
+                public void getPinPadKey(byte[] keys) throws RemoteException {
+
+                }
+
+                @Override
+                public void getPinNum(String num) throws RemoteException {
+
+                }
+            });
+        } catch (RemoteException e) {
+            e.printStackTrace();
+            showResult(textView, "inputOfflinePin:" + "RemoteException");
+        }
     }
 
 

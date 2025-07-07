@@ -1,13 +1,15 @@
 package com.horizonpay.sample.activity;
 
+import android.os.Build;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.os.RemoteException;
 import android.util.Log;
 import android.view.View;
 import android.widget.TextView;
 
 import com.horizonpay.sample.DeviceHelper;
-import com.horizonpay.sample.MyApplication;
 import com.horizonpay.sample.utils.AppLog;
 import com.horizonpay.smartpossdk.aidl.pinpad.AidlPinPadInputListener;
 import com.horizonpay.smartpossdk.aidl.pinpad.IAidlPinpad;
@@ -59,7 +61,7 @@ public class PinPad3DesActivity extends BaseActivity {
 
     }
 
-    @OnClick({R.id.loadmasterkey, R.id.loadclearmasterkey, R.id.loadworkkey, R.id.inputPin, R.id.calcMac, R.id.inputoffPin})
+    @OnClick({R.id.loadmasterkey, R.id.loadclearmasterkey, R.id.loadworkkey, R.id.inputPin, R.id.calcMac, R.id.inputoffPin,R.id.loadPlainWorkKey})
     public void onClick(View view) {
         if (!isSupport) {
             showResult(textView, getString(R.string.err_not_support_api));
@@ -77,12 +79,16 @@ public class PinPad3DesActivity extends BaseActivity {
                 break;
             case R.id.inputPin:
                 inputPin();
+//                newInputOnlinePIN();
                 break;
             case R.id.inputoffPin:
                 inputOfflinePin();
                 break;
             case R.id.calcMac:
                 calcMac();
+                break;
+            case R.id.loadPlainWorkKey:
+                loadPlainWorkKey();
                 break;
 
             default:
@@ -227,6 +233,59 @@ public class PinPad3DesActivity extends BaseActivity {
 
     }
 
+    /**
+     * test the loadPlain work key interface
+     */
+    private void loadPlainWorkKey() {
+        //Pin key: 35353535353535353535353535353535
+        try {
+            //Encrypted PIN key
+            byte[] pinKey = HexUtil.hexStringToByte("35353535353535353535353535353535");
+            byte[] kcv = HexUtil.hexStringToByte("D2DB51F1");   // load PIN key "35353535353535353535353535353535"
+            kcv = HexUtil.hexStringToByte("D2DB51F1");  // load PIN key "D0FB24EA73F599C1D0FB24EA73F599C1"
+            boolean result = innerpinpad.injectPlainWorkKey(WORK_KEY_INDEX, PinpadConst.PinPadKeyType.TPINK, pinKey, kcv);
+            if (result) {
+                showResult(textView, "load pin key success");
+            } else {
+                showResult(textView, "load pin key failed");
+            }
+        } catch (RemoteException e) {
+            AppLog.d(TAG, e.getMessage());
+        }
+        //Mac key: 33333333333333333333333333333333
+        try {
+            //Encrypted Mac key
+            byte[] mackey = HexUtil.hexStringToByte("35353535353535353535353535353535");
+            byte[] kcv = HexUtil.hexStringToByte("ADC67D84");
+            boolean result = innerpinpad.injectPlainWorkKey(WORK_KEY_INDEX, PinpadConst.PinPadKeyType.TMACK, mackey, kcv);
+            if (result) {
+                showResult(textView, "load mac key success");
+            } else {
+                showResult(textView, "load mac key failed");
+            }
+        } catch (RemoteException e) {
+            AppLog.d(TAG, e.getMessage());
+        }
+        //Data key: 37373737373737373737373737373737
+        try {
+            //plain data key
+            byte[] datakey = HexUtil.hexStringToByte("35353535353535353535353535353535");
+            byte[] kcv = HexUtil.hexStringToByte("3AA3EA2D");
+//            byte[] kcv = new byte[4];
+            boolean result = innerpinpad.injectPlainWorkKey(WORK_KEY_INDEX, PinpadConst.PinPadKeyType.TDATAK, datakey, kcv);
+            if (result) {
+                showResult(textView, "load td key success");
+            } else {
+                showResult(textView, "load td key failed");
+            }
+        } catch (RemoteException e) {
+            AppLog.d(TAG, e.getMessage());
+        }
+
+    }
+
+
+
 
     private void inputPin() {
         // FIXME: 2023/8/1 bruce
@@ -235,7 +294,7 @@ public class PinPad3DesActivity extends BaseActivity {
             innerpinpad.inputOnlinePin(bundle, new int[]{4, 4}, 10, "1234567890123456", 0, PinpadConst.PinAlgorithmMode.ISO9564FMT1, new AidlPinPadInputListener.Stub() {
                 @Override
                 public void onConfirm(byte[] data, boolean noPin, String s) throws RemoteException {
-
+                    Log.d(TAG, "onConfirm: " + noPin);
                     String builder = "Is Pin input:" + (noPin ? "No" : "Yes") +
                             "\npinBlock:" + HexUtil.bytesToHexString(data);
                     showResult(textView, builder);
@@ -253,6 +312,16 @@ public class PinPad3DesActivity extends BaseActivity {
                 @Override
                 public void onError(int errorCode) throws RemoteException {
                     showResult(textView, "inputOnlinePin:" + "onError:" + errorCode);
+
+                }
+
+                @Override
+                public void getPinPadKey(byte[] keys) throws RemoteException {
+                    Log.d(TAG, "getPinPadKey: ");
+                }
+
+                @Override
+                public void getPinNum(String num) throws RemoteException {
 
                 }
             });
@@ -290,6 +359,16 @@ public class PinPad3DesActivity extends BaseActivity {
                     showResult(textView, "inputOfflinePin:" + "onError:" + errorCode);
 
                 }
+
+                @Override
+                public void getPinPadKey(byte[] keys) throws RemoteException {
+
+                }
+
+                @Override
+                public void getPinNum(String num) throws RemoteException {
+
+                }
             });
         } catch (RemoteException e) {
             e.printStackTrace();
@@ -301,7 +380,7 @@ public class PinPad3DesActivity extends BaseActivity {
         byte[] data = HexUtil.hexStringToByte("00000000005010016222620910029130840241205100100367FD3414057DB801BE18A309A544C5174CC777525974CBD467BCC56EA16629F3B016488A6C314921485C75F57066D4682FEDC1F910C5C8136A201279B590898B40D7098461D345168810CCFEBC61204B3E6F364A95175EF54C7EBAAEC2A6AEE44D9783747124D313B78A3F754C5ECC611533C4957377DD2067DF927C80461C4E4C20A8A4CC57EF1CCE2BC1AEEA442431256F66A25AB855912BA82FB8AD308F0EDE358CDDDEA63C95401B8335C8689E5735E0FB96733426FD71A7248E140A95CB4B4313AC0DBDA1E70EA8800000000000");
         byte[] mac = new byte[0];
         try {
-            mac = innerpinpad.calcMac(WORK_KEY_INDEX, PinpadConst.MacType.TYPE_CUP_ECB, data, new byte[16]);
+            mac = innerpinpad.calcMac(WORK_KEY_INDEX, PinpadConst.MacType.TYPE_X919, data, new byte[16]);
             Log.d(TAG, "calcMac: " + ConvertUtils.bytes2HexString(mac));
             //System.out.println("Random Data:"+ HexUtil.bytesToHexString(innerpinpad.getRandom()));
         } catch (RemoteException e) {
@@ -309,7 +388,7 @@ public class PinPad3DesActivity extends BaseActivity {
         }
 
 
-        showResult(textView, "Calc mac:" + HexUtil.bcd2Str(mac));
+        showResult(textView, "Calc mac:" + ConvertUtils.bytes2HexString(mac));
 
     }
 
@@ -329,11 +408,11 @@ public class PinPad3DesActivity extends BaseActivity {
      */
     private Bundle setPinpadUI(boolean isOnline) {
         Bundle bundle = new Bundle();
-        bundle.putBoolean(PinpadConst.PinpadShow.COMMON_NEW_LAYOUT, true);
+        bundle.putBoolean(PinpadConst.PinpadShow.COMMON_NEW_LAYOUT, false);
         bundle.putString(PinpadConst.PinpadShow.COMMON_OK_TEXT, "Enter");
         bundle.putBoolean(PinpadConst.PinpadShow.COMMON_SUPPORT_BYPASS, false);
         bundle.putBoolean(PinpadConst.PinpadShow.COMMON_SUPPORT_KEYVOICE, true);
-        bundle.putBoolean(PinpadConst.PinpadShow.COMMON_IS_RANDOM, true);
+        bundle.putBoolean(PinpadConst.PinpadShow.COMMON_IS_RANDOM, false);
         bundle.putBoolean(PinpadConst.PinpadShow.IS_SHOW_PASSWORD_BOX, true);
 
         if (isOnline) {
@@ -341,9 +420,14 @@ public class PinPad3DesActivity extends BaseActivity {
         } else {
             bundle.putString(PinpadConst.PinpadShow.TITLE_HEAD_CONTENT, "Please Enter Offline PIN");
         }
+        //
+        if (Build.MODEL.equals("S60")){
+            bundle.putBoolean("COMMON_IS_PHYSICAL_KEYBOARD", true);
 
+        }
         return bundle;
     }
+
 
 
 }

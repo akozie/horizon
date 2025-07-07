@@ -25,10 +25,12 @@ public class MyApplication extends Application {
     private static final String TAG = "MyApplication";
     private static MyApplication INSTANCE;
     private IAidlDevice device;
-    public static MyApplication getINSTANCE(){
+
+    public static MyApplication getINSTANCE() {
         return INSTANCE;
     }
-    public IAidlDevice getDevice(){
+
+    public IAidlDevice getDevice() {
         return device;
     }
 
@@ -39,6 +41,7 @@ public class MyApplication extends Application {
         INSTANCE = this;
         BaseUtils.init(this);
         AppLog.debug(true);
+
         bindDriverService();
     }
 
@@ -75,10 +78,10 @@ public class MyApplication extends Application {
         @Override
         public void binderDied() {
 
-            AppLog.d(TAG,"binderDied deviceing");
+            AppLog.d(TAG, "binderDied deviceing");
 
             if (MyApplication.this.device == null) {
-                AppLog.d(TAG,"binderDied device is null");
+                AppLog.d(TAG, "binderDied device is null");
                 return;
             }
 

@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="vertical">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="10dp"
+                    android:orientation="vertical">
+
+                    <Button
+
+                        android:id="@+id/btn_open"
+                        style="@style/doneBtn"
+                        android:layout_width="match_parent"
+                        android:text="@string/open" />
+
+                    <Button
+                        android:id="@+id/btn_close"
+                        style="@style/doneBtn"
+                        android:layout_width="match_parent"
+                        android:text="@string/close" />
+
+                    <Button
+                        android:id="@+id/btn_version"
+                        style="@style/doneBtn"
+                        android:layout_width="match_parent"
+                        android:text="@string/card_type" />
+
+
+                    <Button
+                        android:id="@+id/btn_read"
+                        style="@style/doneBtn"
+                        android:layout_width="match_parent"
+                        android:text="@string/read" />
+
+                    <Button
+                        android:id="@+id/btn_fast_read"
+                        style="@style/doneBtn"
+                        android:layout_width="match_parent"
+                        android:text="@string/fast_read" />
+
+
+                    <Button
+                        android:id="@+id/btn_write"
+                        style="@style/doneBtn"
+                        android:layout_width="match_parent"
+                        android:text="@string/write" />
+
+                    <Button
+                        android:id="@+id/btn_compatible_write"
+                        style="@style/doneBtn"
+                        android:layout_width="match_parent"
+                        android:text="@string/compatible_write" />
+
+                    <Button
+                        android:id="@+id/btn_auth"
+                        style="@style/doneBtn"
+                        android:layout_width="match_parent"
+                        android:text="@string/auth" />
+
+                    <Button
+                        android:id="@+id/btn_read_counter"
+                        style="@style/doneBtn"
+                        android:layout_width="match_parent"
+                        android:text="@string/read_counter" />
+
+                    <Button
+                        android:visibility="gone"
+                        android:id="@+id/btn_increase_counter"
+                        style="@style/doneBtn"
+                        android:layout_width="match_parent"
+                        android:text="@string/increase_count" />
+                    <Button
+                        android:id="@+id/btn_read_sign"
+                        style="@style/doneBtn"
+                        android:layout_width="match_parent"
+                        android:text="@string/read_sign" />
+                    <Button
+                        android:visibility="gone"
+                        android:id="@+id/btn_tear"
+                        style="@style/doneBtn"
+                        android:layout_width="match_parent"
+                        android:text="@string/tear" />
+                    <Button
+                        android:id="@+id/btn_write_key"
+                        style="@style/doneBtn"
+                        android:layout_width="match_parent"
+                        android:text="@string/write_key" />
+
+
+                </LinearLayout>
+
+
+                <TextView
+                    android:id="@+id/tv_tip"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginLeft="10dp"
+                    android:text=""
+                    android:textColor="@color/gray"
+                    android:textSize="16sp">
+
+                </TextView>
+
+            </LinearLayout>
+
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

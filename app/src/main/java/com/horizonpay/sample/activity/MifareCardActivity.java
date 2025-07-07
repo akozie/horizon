@@ -18,18 +18,17 @@ import com.horizonpay.smartpossdk.aidl.m0ccard.IAidlM0CCard;
 import com.horizonpay.smartpossdk.aidl.m0ev1card.IAidlM0Ev1Card;
 import com.horizonpay.smartpossdk.aidl.m1card.IAidlM1Card;
 import com.horizonpay.smartpossdk.aidl.magcard.TrackData;
+import com.horizonpay.smartpossdk.data.CardReaderConst;
+import com.horizonpay.smartpossdk.data.CardTypeConst;
+import com.horizonpay.smartpossdk.data.MifareConst;
+import com.horizonpay.utils.AlgorithmUtils;
+import com.horizonpay.utils.ConvertUtils;
 
 import java.util.Arrays;
 
 import butterknife.BindView;
 import butterknife.ButterKnife;
 import butterknife.OnClick;
-
-import com.horizonpay.smartpossdk.data.CardReaderConst;
-import com.horizonpay.smartpossdk.data.CardTypeConst;
-import com.horizonpay.smartpossdk.data.MifareConst;
-import com.horizonpay.utils.AlgorithmUtils;
-import com.horizonpay.utils.ConvertUtils;
 
 
 public class MifareCardActivity extends BaseActivity {
@@ -71,6 +70,7 @@ public class MifareCardActivity extends BaseActivity {
         showResult(textView, getString(R.string.msg_rfcard));
         switch (view.getId()) {
             case R.id.m1:
+//                m1CardProcess();
                 searchCard(new String[]{CardReaderConst.ReaderTYPE.ICC_READERTYPE_M1CARD});
 //                searchCard(new String[]{CardReaderConst.ReaderTYPE.ICC_READERTYPE_M1CARD,
 //                        CardReaderConst.ReaderTYPE.ICC_READERTYPE_M0CCARD,
@@ -163,7 +163,7 @@ public class MifareCardActivity extends BaseActivity {
             builder.append("Mifare Utralight EV1 Card Test\n");
 
             byte[] ver = new byte[16];
-            m0Ev1Card.getVersion(ConvertUtils.hexString2Bytes("01000000"), ver);
+            m0Ev1Card.getVersion(ConvertUtils.hexString2Bytes("03000000"), ver);
             builder.append("Version:" + ConvertUtils.bytes2HexString(ver) + "\n");
 
             byte[] sign = new byte[40];
@@ -185,6 +185,9 @@ public class MifareCardActivity extends BaseActivity {
                 Log.i("M0ev1-read", outPut);
             }
             showResult(textView, builder.toString());
+            //fast_read
+            //05000000
+            //auth 0A000000
         } catch (RemoteException e) {
             e.printStackTrace();
         }
@@ -315,11 +318,14 @@ public class MifareCardActivity extends BaseActivity {
                 showResult(textView, "M1 card authority:" + ret);
                 return;
             }
+            Log.d(TAG, "m1CardProcess: " + ConvertUtils.bytes2HexString(uid));
 
             int len = 16;
             byte[] buf = new byte[len];
             byte[] value = new byte[]{(byte) 0x0A};
             byte[] write = new byte[]{(byte) 0x12, (byte) 0x34, (byte) 0x56, (byte) 0x78, (byte) 0x90, (byte) 0xAB, (byte) 0xCD, (byte) 0xEF, (byte) 0x12, (byte) 0x34, (byte) 0x56, (byte) 0x78, (byte) 0x90, (byte) 0xAB, (byte) 0xCD, (byte) 0xEF};
+
+            byte[] write1 = new byte[]{(byte) 0x12, (byte) 0x34, (byte) 0x56, (byte) 0x78, (byte) 0x90, (byte) 0xAB, (byte) 0xCD, (byte) 0xEF, (byte) 0x12, (byte) 0x34, (byte) 0x56, (byte) 0x78, (byte) 0x90, (byte) 0xAB, (byte) 0xCD, (byte) 0xEF};
 
             Arrays.fill(write, (byte) 0x00);
 
@@ -333,29 +339,36 @@ public class MifareCardActivity extends BaseActivity {
             write[15] = 0;
 
             builder.append("M1Card Test\n");
+            m1card.readBlock(4, buf);
+            builder.append("readBlock4:" + HexUtil.bytesToHexString(buf) + "\n");
 
-            m1card.writeBlock(1, write);
+            int result = m1card.writeBlock(4, write1);
+            builder.append("writeBlock4:" + HexUtil.bytesToHexString(write1) + "\n" + " result: " + result+ "\n");
+
+            m1card.readBlock(4, buf);
+            builder.append("readBlock4:" + HexUtil.bytesToHexString(buf) + "\n");
+
             m1card.readBlock(0, buf);
             builder.append("readBlock0:" + HexUtil.bytesToHexString(buf) + "\n");
 
             m1card.readBlock(1, buf);
             builder.append("readBlock1:" + HexUtil.bytesToHexString(buf) + "\n");
 
-            m1card.operateBlock(MifareConst.OperType.INCREMENT, 1, value, 0);
-            m1card.readBlock(1, buf);
+            m1card.operateBlock(MifareConst.OperType.INCREMENT, 4, value, 0);
+            m1card.readBlock(4, buf);
             builder.append("=====operateBlock INCREMENT=====\n");
-            builder.append("readBlock1:" + HexUtil.bytesToHexString(buf) + "\n");
+            builder.append("readBlock4:" + HexUtil.bytesToHexString(buf) + "\n");
 
 
-            m1card.operateBlock(MifareConst.OperType.DECREMENT, 1, value, 0);
-            m1card.readBlock(1, buf);
+            m1card.operateBlock(MifareConst.OperType.DECREMENT, 4, value, 0);
+            m1card.readBlock(4, buf);
             builder.append("=====operateBlock DECREMENT=====\n");
-            builder.append("readBlock1:" + HexUtil.bytesToHexString(buf) + "\n");
+            builder.append("readBlock4:" + HexUtil.bytesToHexString(buf) + "\n");
 
-            m1card.operateBlock(MifareConst.OperType.BACKUP, 0, null, 1);
-            m1card.readBlock(1, buf);
+            m1card.operateBlock(MifareConst.OperType.BACKUP, 4, null, 1);
+            m1card.readBlock(4, buf);
             builder.append("=====operateBlock BACKUP=====\n");
-            builder.append("readBlock1:" + HexUtil.bytesToHexString(buf) + "\n");
+            builder.append("readBlock4:" + HexUtil.bytesToHexString(buf) + "\n");
 
             showResult(textView, builder.toString());
 
