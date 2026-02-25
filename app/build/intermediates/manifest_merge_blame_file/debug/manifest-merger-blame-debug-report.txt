@@ -1,0 +1,357 @@
+1<?xml version="1.0" encoding="utf-8"?>
+2<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+3    package="com.horizonpay.sample"
+4    android:versionCode="11904"
+5    android:versionName="2.10.2026022519" >
+6
+7    <uses-sdk
+8        android:minSdkVersion="21"
+8-->/Users/emmanuelakozi/Downloads/SampleCode/app/src/main/AndroidManifest.xml
+9        android:targetSdkVersion="29" />
+9-->/Users/emmanuelakozi/Downloads/SampleCode/app/src/main/AndroidManifest.xml
+10
+11    <uses-permission android:name="android.permission.INTERNET" />
+11-->/Users/emmanuelakozi/Downloads/SampleCode/app/src/main/AndroidManifest.xml:6:5-66
+11-->/Users/emmanuelakozi/Downloads/SampleCode/app/src/main/AndroidManifest.xml:6:22-64
+12    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+12-->/Users/emmanuelakozi/Downloads/SampleCode/app/src/main/AndroidManifest.xml:7:5-76
+12-->/Users/emmanuelakozi/Downloads/SampleCode/app/src/main/AndroidManifest.xml:7:22-73
+13    <uses-permission android:name="android.permission.CHANGE_WIFI_STATE" />
+13-->/Users/emmanuelakozi/Downloads/SampleCode/app/src/main/AndroidManifest.xml:8:5-76
+13-->/Users/emmanuelakozi/Downloads/SampleCode/app/src/main/AndroidManifest.xml:8:22-73
+14    <uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE" />
+14-->/Users/emmanuelakozi/Downloads/SampleCode/app/src/main/AndroidManifest.xml:9:5-82
+14-->/Users/emmanuelakozi/Downloads/SampleCode/app/src/main/AndroidManifest.xml:9:22-79
+15    <uses-permission android:name="android.permission.ACCESS_BACKGROUND_LOCATION" />
+15-->/Users/emmanuelakozi/Downloads/SampleCode/app/src/main/AndroidManifest.xml:10:5-84
+15-->/Users/emmanuelakozi/Downloads/SampleCode/app/src/main/AndroidManifest.xml:10:22-82
+16    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+16-->/Users/emmanuelakozi/Downloads/SampleCode/app/src/main/AndroidManifest.xml:11:5-81
+16-->/Users/emmanuelakozi/Downloads/SampleCode/app/src/main/AndroidManifest.xml:11:22-78
+17    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+17-->/Users/emmanuelakozi/Downloads/SampleCode/app/src/main/AndroidManifest.xml:12:5-79
+17-->/Users/emmanuelakozi/Downloads/SampleCode/app/src/main/AndroidManifest.xml:12:22-76
+18    <uses-permission android:name="android.permission.INTERNET" />
+18-->/Users/emmanuelakozi/Downloads/SampleCode/app/src/main/AndroidManifest.xml:6:5-66
+18-->/Users/emmanuelakozi/Downloads/SampleCode/app/src/main/AndroidManifest.xml:6:22-64
+19    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+19-->/Users/emmanuelakozi/Downloads/SampleCode/app/src/main/AndroidManifest.xml:14:5-79
+19-->/Users/emmanuelakozi/Downloads/SampleCode/app/src/main/AndroidManifest.xml:14:22-76
+20    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
+20-->/Users/emmanuelakozi/Downloads/SampleCode/app/src/main/AndroidManifest.xml:15:5-80
+20-->/Users/emmanuelakozi/Downloads/SampleCode/app/src/main/AndroidManifest.xml:15:22-77
+21    <uses-permission android:name="android.permission.READ_PHONE_STATE" />
+21-->/Users/emmanuelakozi/Downloads/SampleCode/app/src/main/AndroidManifest.xml:16:5-75
+21-->/Users/emmanuelakozi/Downloads/SampleCode/app/src/main/AndroidManifest.xml:16:22-72
+22    <uses-permission android:name="android.permission.READ_PRIVILEGED_PHONE_STATE" />
+22-->/Users/emmanuelakozi/Downloads/SampleCode/app/src/main/AndroidManifest.xml:17:5-18:47
+22-->/Users/emmanuelakozi/Downloads/SampleCode/app/src/main/AndroidManifest.xml:17:22-83
+23    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
+23-->/Users/emmanuelakozi/Downloads/SampleCode/app/src/main/AndroidManifest.xml:19:5-81
+23-->/Users/emmanuelakozi/Downloads/SampleCode/app/src/main/AndroidManifest.xml:19:22-78
+24    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+24-->/Users/emmanuelakozi/Downloads/SampleCode/app/src/main/AndroidManifest.xml:20:5-78
+24-->/Users/emmanuelakozi/Downloads/SampleCode/app/src/main/AndroidManifest.xml:20:22-75
+25    <uses-permission android:name="android.permission.BLUETOOTH" />
+25-->/Users/emmanuelakozi/Downloads/SampleCode/app/src/main/AndroidManifest.xml:21:5-67
+25-->/Users/emmanuelakozi/Downloads/SampleCode/app/src/main/AndroidManifest.xml:21:22-65
+26    <uses-permission android:name="android.permission.BLUETOOTH_ADMIN" />
+26-->/Users/emmanuelakozi/Downloads/SampleCode/app/src/main/AndroidManifest.xml:22:5-73
+26-->/Users/emmanuelakozi/Downloads/SampleCode/app/src/main/AndroidManifest.xml:22:22-71
+27    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
+27-->/Users/emmanuelakozi/Downloads/SampleCode/app/src/main/AndroidManifest.xml:23:5-79
+27-->/Users/emmanuelakozi/Downloads/SampleCode/app/src/main/AndroidManifest.xml:23:22-77
+28    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+28-->/Users/emmanuelakozi/Downloads/SampleCode/app/src/main/AndroidManifest.xml:24:5-70
+28-->/Users/emmanuelakozi/Downloads/SampleCode/app/src/main/AndroidManifest.xml:24:22-68
+29    <uses-permission android:name="android.permission.WRITE_INTERNAL_STORAGE" />
+29-->/Users/emmanuelakozi/Downloads/SampleCode/app/src/main/AndroidManifest.xml:26:5-81
+29-->/Users/emmanuelakozi/Downloads/SampleCode/app/src/main/AndroidManifest.xml:26:22-78
+30    <uses-permission android:name="android.permission.CAMERA" />
+30-->/Users/emmanuelakozi/Downloads/SampleCode/app/src/main/AndroidManifest.xml:27:5-28:71
+30-->/Users/emmanuelakozi/Downloads/SampleCode/app/src/main/AndroidManifest.xml:27:22-62
+31
+32    <uses-feature
+32-->/Users/emmanuelakozi/Downloads/SampleCode/app/src/main/AndroidManifest.xml:29:5-31:35
+33        android:name="android.hardware.camera"
+33-->/Users/emmanuelakozi/Downloads/SampleCode/app/src/main/AndroidManifest.xml:30:9-47
+34        android:required="true" />
+34-->/Users/emmanuelakozi/Downloads/SampleCode/app/src/main/AndroidManifest.xml:31:9-32
+35    <uses-feature
+35-->[com.journeyapps:zxing-android-embedded:3.6.0] /Users/emmanuelakozi/.gradle/caches/transforms-2/files-2.1/0ad28121f88a87ae17e9504e96dd79d4/jetified-zxing-android-embedded-3.6.0/AndroidManifest.xml:28:5-30:36
+36        android:name="android.hardware.camera.front"
+36-->[com.journeyapps:zxing-android-embedded:3.6.0] /Users/emmanuelakozi/.gradle/caches/transforms-2/files-2.1/0ad28121f88a87ae17e9504e96dd79d4/jetified-zxing-android-embedded-3.6.0/AndroidManifest.xml:29:9-53
+37        android:required="false" /> <!-- TODO replace above two with next line after Android 4.2 -->
+37-->[com.journeyapps:zxing-android-embedded:3.6.0] /Users/emmanuelakozi/.gradle/caches/transforms-2/files-2.1/0ad28121f88a87ae17e9504e96dd79d4/jetified-zxing-android-embedded-3.6.0/AndroidManifest.xml:30:9-33
+38    <!-- <uses-feature android:name="android.hardware.camera.any"/> -->
+39    <uses-feature
+39-->[com.journeyapps:zxing-android-embedded:3.6.0] /Users/emmanuelakozi/.gradle/caches/transforms-2/files-2.1/0ad28121f88a87ae17e9504e96dd79d4/jetified-zxing-android-embedded-3.6.0/AndroidManifest.xml:33:5-35:36
+40        android:name="android.hardware.camera.autofocus"
+40-->[com.journeyapps:zxing-android-embedded:3.6.0] /Users/emmanuelakozi/.gradle/caches/transforms-2/files-2.1/0ad28121f88a87ae17e9504e96dd79d4/jetified-zxing-android-embedded-3.6.0/AndroidManifest.xml:34:9-57
+41        android:required="false" />
+41-->[com.journeyapps:zxing-android-embedded:3.6.0] /Users/emmanuelakozi/.gradle/caches/transforms-2/files-2.1/0ad28121f88a87ae17e9504e96dd79d4/jetified-zxing-android-embedded-3.6.0/AndroidManifest.xml:35:9-33
+42    <uses-feature
+42-->[com.journeyapps:zxing-android-embedded:3.6.0] /Users/emmanuelakozi/.gradle/caches/transforms-2/files-2.1/0ad28121f88a87ae17e9504e96dd79d4/jetified-zxing-android-embedded-3.6.0/AndroidManifest.xml:36:5-38:36
+43        android:name="android.hardware.camera.flash"
+43-->[com.journeyapps:zxing-android-embedded:3.6.0] /Users/emmanuelakozi/.gradle/caches/transforms-2/files-2.1/0ad28121f88a87ae17e9504e96dd79d4/jetified-zxing-android-embedded-3.6.0/AndroidManifest.xml:37:9-53
+44        android:required="false" />
+44-->[com.journeyapps:zxing-android-embedded:3.6.0] /Users/emmanuelakozi/.gradle/caches/transforms-2/files-2.1/0ad28121f88a87ae17e9504e96dd79d4/jetified-zxing-android-embedded-3.6.0/AndroidManifest.xml:38:9-33
+45    <uses-feature
+45-->[com.journeyapps:zxing-android-embedded:3.6.0] /Users/emmanuelakozi/.gradle/caches/transforms-2/files-2.1/0ad28121f88a87ae17e9504e96dd79d4/jetified-zxing-android-embedded-3.6.0/AndroidManifest.xml:39:5-41:36
+46        android:name="android.hardware.screen.landscape"
+46-->[com.journeyapps:zxing-android-embedded:3.6.0] /Users/emmanuelakozi/.gradle/caches/transforms-2/files-2.1/0ad28121f88a87ae17e9504e96dd79d4/jetified-zxing-android-embedded-3.6.0/AndroidManifest.xml:40:9-57
+47        android:required="false" />
+47-->[com.journeyapps:zxing-android-embedded:3.6.0] /Users/emmanuelakozi/.gradle/caches/transforms-2/files-2.1/0ad28121f88a87ae17e9504e96dd79d4/jetified-zxing-android-embedded-3.6.0/AndroidManifest.xml:41:9-33
+48    <uses-feature
+48-->[com.journeyapps:zxing-android-embedded:3.6.0] /Users/emmanuelakozi/.gradle/caches/transforms-2/files-2.1/0ad28121f88a87ae17e9504e96dd79d4/jetified-zxing-android-embedded-3.6.0/AndroidManifest.xml:42:5-44:36
+49        android:name="android.hardware.wifi"
+49-->[com.journeyapps:zxing-android-embedded:3.6.0] /Users/emmanuelakozi/.gradle/caches/transforms-2/files-2.1/0ad28121f88a87ae17e9504e96dd79d4/jetified-zxing-android-embedded-3.6.0/AndroidManifest.xml:43:9-45
+50        android:required="false" /> <!-- <uses-permission android:name="android.permission.USB_PERMISSION"/> -->
+50-->[com.journeyapps:zxing-android-embedded:3.6.0] /Users/emmanuelakozi/.gradle/caches/transforms-2/files-2.1/0ad28121f88a87ae17e9504e96dd79d4/jetified-zxing-android-embedded-3.6.0/AndroidManifest.xml:44:9-33
+51    <application
+51-->/Users/emmanuelakozi/Downloads/SampleCode/app/src/main/AndroidManifest.xml:35:5-153:19
+52        android:name="com.horizonpay.sample.MyApplication"
+52-->/Users/emmanuelakozi/Downloads/SampleCode/app/src/main/AndroidManifest.xml:36:9-59
+53        android:allowBackup="true"
+53-->/Users/emmanuelakozi/Downloads/SampleCode/app/src/main/AndroidManifest.xml:37:9-35
+54        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
+54-->[androidx.core:core:1.3.0] /Users/emmanuelakozi/.gradle/caches/transforms-2/files-2.1/74a2460b775b4cc8bc33789c3a431208/core-1.3.0/AndroidManifest.xml:24:18-86
+55        android:debuggable="true"
+56        android:hardwareAccelerated="false"
+56-->/Users/emmanuelakozi/Downloads/SampleCode/app/src/main/AndroidManifest.xml:38:9-44
+57        android:icon="@mipmap/logo"
+57-->/Users/emmanuelakozi/Downloads/SampleCode/app/src/main/AndroidManifest.xml:39:9-36
+58        android:label="@string/app_name"
+58-->/Users/emmanuelakozi/Downloads/SampleCode/app/src/main/AndroidManifest.xml:40:9-41
+59        android:supportsRtl="true"
+59-->/Users/emmanuelakozi/Downloads/SampleCode/app/src/main/AndroidManifest.xml:41:9-35
+60        android:testOnly="true"
+61        android:theme="@style/AppTheme"
+61-->/Users/emmanuelakozi/Downloads/SampleCode/app/src/main/AndroidManifest.xml:42:9-40
+62        android:usesCleartextTraffic="true" >
+62-->/Users/emmanuelakozi/Downloads/SampleCode/app/src/main/AndroidManifest.xml:45:9-44
+63        <activity
+63-->/Users/emmanuelakozi/Downloads/SampleCode/app/src/main/AndroidManifest.xml:46:9-53:20
+64            android:name="com.horizonpay.sample.activity.MainActivity"
+64-->/Users/emmanuelakozi/Downloads/SampleCode/app/src/main/AndroidManifest.xml:47:13-71
+65            android:screenOrientation="unspecified" >
+65-->/Users/emmanuelakozi/Downloads/SampleCode/app/src/main/AndroidManifest.xml:48:13-52
+66            <intent-filter>
+66-->/Users/emmanuelakozi/Downloads/SampleCode/app/src/main/AndroidManifest.xml:49:13-52:29
+67                <action android:name="android.intent.action.MAIN" />
+67-->/Users/emmanuelakozi/Downloads/SampleCode/app/src/main/AndroidManifest.xml:50:17-69
+67-->/Users/emmanuelakozi/Downloads/SampleCode/app/src/main/AndroidManifest.xml:50:25-66
+68
+69                <category android:name="android.intent.category.LAUNCHER" />
+69-->/Users/emmanuelakozi/Downloads/SampleCode/app/src/main/AndroidManifest.xml:51:17-77
+69-->/Users/emmanuelakozi/Downloads/SampleCode/app/src/main/AndroidManifest.xml:51:27-74
+70            </intent-filter>
+71        </activity>
+72        <activity
+72-->/Users/emmanuelakozi/Downloads/SampleCode/app/src/main/AndroidManifest.xml:55:9-57:55
+73            android:name="com.horizonpay.sample.activity.MagCardReaderActivity"
+73-->/Users/emmanuelakozi/Downloads/SampleCode/app/src/main/AndroidManifest.xml:56:13-80
+74            android:screenOrientation="unspecified" />
+74-->/Users/emmanuelakozi/Downloads/SampleCode/app/src/main/AndroidManifest.xml:57:13-52
+75        <activity
+75-->/Users/emmanuelakozi/Downloads/SampleCode/app/src/main/AndroidManifest.xml:59:9-61:55
+76            android:name="com.horizonpay.sample.activity.IccCardReaderActivity"
+76-->/Users/emmanuelakozi/Downloads/SampleCode/app/src/main/AndroidManifest.xml:60:13-80
+77            android:screenOrientation="unspecified" />
+77-->/Users/emmanuelakozi/Downloads/SampleCode/app/src/main/AndroidManifest.xml:61:13-52
+78        <activity
+78-->/Users/emmanuelakozi/Downloads/SampleCode/app/src/main/AndroidManifest.xml:62:9-64:55
+79            android:name="com.horizonpay.sample.activity.EmvActivity"
+79-->/Users/emmanuelakozi/Downloads/SampleCode/app/src/main/AndroidManifest.xml:63:13-70
+80            android:screenOrientation="unspecified" />
+80-->/Users/emmanuelakozi/Downloads/SampleCode/app/src/main/AndroidManifest.xml:64:13-52
+81        <activity
+81-->/Users/emmanuelakozi/Downloads/SampleCode/app/src/main/AndroidManifest.xml:65:9-67:55
+82            android:name="com.horizonpay.sample.activity.PinPad3DesActivity"
+82-->/Users/emmanuelakozi/Downloads/SampleCode/app/src/main/AndroidManifest.xml:66:13-77
+83            android:screenOrientation="unspecified" />
+83-->/Users/emmanuelakozi/Downloads/SampleCode/app/src/main/AndroidManifest.xml:67:13-52
+84        <activity
+84-->/Users/emmanuelakozi/Downloads/SampleCode/app/src/main/AndroidManifest.xml:68:9-70:55
+85            android:name="com.horizonpay.sample.activity.DukptActivity"
+85-->/Users/emmanuelakozi/Downloads/SampleCode/app/src/main/AndroidManifest.xml:69:13-72
+86            android:screenOrientation="unspecified" />
+86-->/Users/emmanuelakozi/Downloads/SampleCode/app/src/main/AndroidManifest.xml:70:13-52
+87        <activity
+87-->/Users/emmanuelakozi/Downloads/SampleCode/app/src/main/AndroidManifest.xml:71:9-73:55
+88            android:name="com.horizonpay.sample.activity.AidManagerActivity"
+88-->/Users/emmanuelakozi/Downloads/SampleCode/app/src/main/AndroidManifest.xml:72:13-77
+89            android:screenOrientation="unspecified" />
+89-->/Users/emmanuelakozi/Downloads/SampleCode/app/src/main/AndroidManifest.xml:73:13-52
+90        <activity
+90-->/Users/emmanuelakozi/Downloads/SampleCode/app/src/main/AndroidManifest.xml:74:9-76:55
+91            android:name="com.horizonpay.sample.activity.CapkManagerActivity"
+91-->/Users/emmanuelakozi/Downloads/SampleCode/app/src/main/AndroidManifest.xml:75:13-78
+92            android:screenOrientation="unspecified" />
+92-->/Users/emmanuelakozi/Downloads/SampleCode/app/src/main/AndroidManifest.xml:76:13-52
+93        <activity
+93-->/Users/emmanuelakozi/Downloads/SampleCode/app/src/main/AndroidManifest.xml:77:9-79:55
+94            android:name="com.horizonpay.sample.activity.CpuCardActivity"
+94-->/Users/emmanuelakozi/Downloads/SampleCode/app/src/main/AndroidManifest.xml:78:13-74
+95            android:screenOrientation="unspecified" />
+95-->/Users/emmanuelakozi/Downloads/SampleCode/app/src/main/AndroidManifest.xml:79:13-52
+96        <activity
+96-->/Users/emmanuelakozi/Downloads/SampleCode/app/src/main/AndroidManifest.xml:80:9-82:55
+97            android:name="com.horizonpay.sample.activity.MifareCardActivity"
+97-->/Users/emmanuelakozi/Downloads/SampleCode/app/src/main/AndroidManifest.xml:81:13-77
+98            android:screenOrientation="unspecified" />
+98-->/Users/emmanuelakozi/Downloads/SampleCode/app/src/main/AndroidManifest.xml:82:13-52
+99        <activity
+99-->/Users/emmanuelakozi/Downloads/SampleCode/app/src/main/AndroidManifest.xml:84:9-86:55
+100            android:name="com.horizonpay.sample.activity.LedActivity"
+100-->/Users/emmanuelakozi/Downloads/SampleCode/app/src/main/AndroidManifest.xml:85:13-70
+101            android:screenOrientation="unspecified" />
+101-->/Users/emmanuelakozi/Downloads/SampleCode/app/src/main/AndroidManifest.xml:86:13-52
+102        <activity
+102-->/Users/emmanuelakozi/Downloads/SampleCode/app/src/main/AndroidManifest.xml:87:9-89:55
+103            android:name="com.horizonpay.sample.activity.PrintActivity"
+103-->/Users/emmanuelakozi/Downloads/SampleCode/app/src/main/AndroidManifest.xml:88:13-72
+104            android:screenOrientation="unspecified" />
+104-->/Users/emmanuelakozi/Downloads/SampleCode/app/src/main/AndroidManifest.xml:89:13-52
+105        <activity
+105-->/Users/emmanuelakozi/Downloads/SampleCode/app/src/main/AndroidManifest.xml:90:9-93:20
+106            android:name="com.horizonpay.sample.activity.DeviceInfoActivity"
+106-->/Users/emmanuelakozi/Downloads/SampleCode/app/src/main/AndroidManifest.xml:91:13-77
+107            android:screenOrientation="unspecified" >
+107-->/Users/emmanuelakozi/Downloads/SampleCode/app/src/main/AndroidManifest.xml:92:13-52
+108        </activity>
+109        <activity
+109-->/Users/emmanuelakozi/Downloads/SampleCode/app/src/main/AndroidManifest.xml:95:9-97:55
+110            android:name="com.horizonpay.sample.activity.BeepActivity"
+110-->/Users/emmanuelakozi/Downloads/SampleCode/app/src/main/AndroidManifest.xml:96:13-71
+111            android:screenOrientation="unspecified" />
+111-->/Users/emmanuelakozi/Downloads/SampleCode/app/src/main/AndroidManifest.xml:97:13-52
+112        <activity
+112-->/Users/emmanuelakozi/Downloads/SampleCode/app/src/main/AndroidManifest.xml:98:9-100:55
+113            android:name="com.horizonpay.sample.activity.ScannerActivity"
+113-->/Users/emmanuelakozi/Downloads/SampleCode/app/src/main/AndroidManifest.xml:99:13-74
+114            android:screenOrientation="unspecified" />
+114-->/Users/emmanuelakozi/Downloads/SampleCode/app/src/main/AndroidManifest.xml:100:13-52
+115        <activity
+115-->/Users/emmanuelakozi/Downloads/SampleCode/app/src/main/AndroidManifest.xml:101:9-103:53
+116            android:name="com.horizonpay.sample.activity.SignActivity"
+116-->/Users/emmanuelakozi/Downloads/SampleCode/app/src/main/AndroidManifest.xml:102:13-71
+117            android:screenOrientation="landscape" />
+117-->/Users/emmanuelakozi/Downloads/SampleCode/app/src/main/AndroidManifest.xml:103:13-50
+118        <activity
+118-->/Users/emmanuelakozi/Downloads/SampleCode/app/src/main/AndroidManifest.xml:104:9-106:55
+119            android:name="com.horizonpay.sample.activity.PressurePrintActivity"
+119-->/Users/emmanuelakozi/Downloads/SampleCode/app/src/main/AndroidManifest.xml:105:13-80
+120            android:screenOrientation="unspecified" />
+120-->/Users/emmanuelakozi/Downloads/SampleCode/app/src/main/AndroidManifest.xml:106:13-52
+121        <activity
+121-->/Users/emmanuelakozi/Downloads/SampleCode/app/src/main/AndroidManifest.xml:107:9-110:20
+122            android:name="com.horizonpay.sample.activity.SerialPortActivity"
+122-->/Users/emmanuelakozi/Downloads/SampleCode/app/src/main/AndroidManifest.xml:108:13-77
+123            android:screenOrientation="unspecified" >
+123-->/Users/emmanuelakozi/Downloads/SampleCode/app/src/main/AndroidManifest.xml:109:13-52
+124        </activity>
+125        <activity
+125-->/Users/emmanuelakozi/Downloads/SampleCode/app/src/main/AndroidManifest.xml:112:9-114:55
+126            android:name="com.horizonpay.sample.activity.SysActivity"
+126-->/Users/emmanuelakozi/Downloads/SampleCode/app/src/main/AndroidManifest.xml:113:13-70
+127            android:screenOrientation="unspecified" />
+127-->/Users/emmanuelakozi/Downloads/SampleCode/app/src/main/AndroidManifest.xml:114:13-52
+128        <activity android:name="com.horizonpay.sample.activity.SubLcdActivity" />
+128-->/Users/emmanuelakozi/Downloads/SampleCode/app/src/main/AndroidManifest.xml:116:9-60
+128-->/Users/emmanuelakozi/Downloads/SampleCode/app/src/main/AndroidManifest.xml:116:19-58
+129
+130        <provider
+130-->/Users/emmanuelakozi/Downloads/SampleCode/app/src/main/AndroidManifest.xml:117:9-125:20
+131            android:name="androidx.core.content.FileProvider"
+131-->/Users/emmanuelakozi/Downloads/SampleCode/app/src/main/AndroidManifest.xml:118:13-62
+132            android:authorities="com.horizonpay.sample.fileProvider"
+132-->/Users/emmanuelakozi/Downloads/SampleCode/app/src/main/AndroidManifest.xml:119:13-69
+133            android:exported="false"
+133-->/Users/emmanuelakozi/Downloads/SampleCode/app/src/main/AndroidManifest.xml:120:13-37
+134            android:grantUriPermissions="true" >
+134-->/Users/emmanuelakozi/Downloads/SampleCode/app/src/main/AndroidManifest.xml:121:13-47
+135            <meta-data
+135-->/Users/emmanuelakozi/Downloads/SampleCode/app/src/main/AndroidManifest.xml:122:13-124:54
+136                android:name="android.support.FILE_PROVIDER_PATHS"
+136-->/Users/emmanuelakozi/Downloads/SampleCode/app/src/main/AndroidManifest.xml:123:17-67
+137                android:resource="@xml/file_paths" />
+137-->/Users/emmanuelakozi/Downloads/SampleCode/app/src/main/AndroidManifest.xml:124:17-51
+138        </provider>
+139
+140        <activity android:name="com.horizonpay.sample.activity.keyActivity" />
+140-->/Users/emmanuelakozi/Downloads/SampleCode/app/src/main/AndroidManifest.xml:129:9-57
+140-->/Users/emmanuelakozi/Downloads/SampleCode/app/src/main/AndroidManifest.xml:129:19-55
+141        <activity
+141-->/Users/emmanuelakozi/Downloads/SampleCode/app/src/main/AndroidManifest.xml:131:9-134:80
+142            android:name="com.horizonpay.sample.camera.ui.CameraActivity"
+142-->/Users/emmanuelakozi/Downloads/SampleCode/app/src/main/AndroidManifest.xml:132:13-53
+143            android:configChanges="keyboardHidden|orientation|screenSize"
+143-->/Users/emmanuelakozi/Downloads/SampleCode/app/src/main/AndroidManifest.xml:133:13-74
+144            android:theme="@android:style/Theme.Light.NoTitleBar.Fullscreen" />
+144-->/Users/emmanuelakozi/Downloads/SampleCode/app/src/main/AndroidManifest.xml:134:13-77
+145        <activity android:name="com.horizonpay.sample.activity.CameraTestActivity" />
+145-->/Users/emmanuelakozi/Downloads/SampleCode/app/src/main/AndroidManifest.xml:136:9-64
+145-->/Users/emmanuelakozi/Downloads/SampleCode/app/src/main/AndroidManifest.xml:136:19-62
+146        <activity
+146-->/Users/emmanuelakozi/Downloads/SampleCode/app/src/main/AndroidManifest.xml:138:9-140:55
+147            android:name="com.horizonpay.sample.activity.MifareNTAGActivity"
+147-->/Users/emmanuelakozi/Downloads/SampleCode/app/src/main/AndroidManifest.xml:139:13-56
+148            android:screenOrientation="unspecified" />
+148-->/Users/emmanuelakozi/Downloads/SampleCode/app/src/main/AndroidManifest.xml:140:13-52
+149        <activity
+149-->/Users/emmanuelakozi/Downloads/SampleCode/app/src/main/AndroidManifest.xml:141:9-143:55
+150            android:name="com.horizonpay.sample.activity.MifareUltraCActivity"
+150-->/Users/emmanuelakozi/Downloads/SampleCode/app/src/main/AndroidManifest.xml:142:13-58
+151            android:screenOrientation="unspecified" />
+151-->/Users/emmanuelakozi/Downloads/SampleCode/app/src/main/AndroidManifest.xml:143:13-52
+152        <activity
+152-->/Users/emmanuelakozi/Downloads/SampleCode/app/src/main/AndroidManifest.xml:145:9-147:55
+153            android:name="com.horizonpay.sample.activity.MifareUltraEv1Activity"
+153-->/Users/emmanuelakozi/Downloads/SampleCode/app/src/main/AndroidManifest.xml:146:13-60
+154            android:screenOrientation="unspecified" />
+154-->/Users/emmanuelakozi/Downloads/SampleCode/app/src/main/AndroidManifest.xml:147:13-52
+155        <activity
+155-->/Users/emmanuelakozi/Downloads/SampleCode/app/src/main/AndroidManifest.xml:149:9-151:55
+156            android:name="com.horizonpay.sample.activity.CpuRfActivity"
+156-->/Users/emmanuelakozi/Downloads/SampleCode/app/src/main/AndroidManifest.xml:150:13-51
+157            android:screenOrientation="unspecified" />
+157-->/Users/emmanuelakozi/Downloads/SampleCode/app/src/main/AndroidManifest.xml:151:13-52
+158        <activity
+158-->[com.journeyapps:zxing-android-embedded:3.6.0] /Users/emmanuelakozi/.gradle/caches/transforms-2/files-2.1/0ad28121f88a87ae17e9504e96dd79d4/jetified-zxing-android-embedded-3.6.0/AndroidManifest.xml:47:9-53:63
+159            android:name="com.journeyapps.barcodescanner.CaptureActivity"
+159-->[com.journeyapps:zxing-android-embedded:3.6.0] /Users/emmanuelakozi/.gradle/caches/transforms-2/files-2.1/0ad28121f88a87ae17e9504e96dd79d4/jetified-zxing-android-embedded-3.6.0/AndroidManifest.xml:48:13-74
+160            android:clearTaskOnLaunch="true"
+160-->[com.journeyapps:zxing-android-embedded:3.6.0] /Users/emmanuelakozi/.gradle/caches/transforms-2/files-2.1/0ad28121f88a87ae17e9504e96dd79d4/jetified-zxing-android-embedded-3.6.0/AndroidManifest.xml:49:13-45
+161            android:screenOrientation="sensorLandscape"
+161-->[com.journeyapps:zxing-android-embedded:3.6.0] /Users/emmanuelakozi/.gradle/caches/transforms-2/files-2.1/0ad28121f88a87ae17e9504e96dd79d4/jetified-zxing-android-embedded-3.6.0/AndroidManifest.xml:50:13-56
+162            android:stateNotNeeded="true"
+162-->[com.journeyapps:zxing-android-embedded:3.6.0] /Users/emmanuelakozi/.gradle/caches/transforms-2/files-2.1/0ad28121f88a87ae17e9504e96dd79d4/jetified-zxing-android-embedded-3.6.0/AndroidManifest.xml:51:13-42
+163            android:theme="@style/zxing_CaptureTheme"
+163-->[com.journeyapps:zxing-android-embedded:3.6.0] /Users/emmanuelakozi/.gradle/caches/transforms-2/files-2.1/0ad28121f88a87ae17e9504e96dd79d4/jetified-zxing-android-embedded-3.6.0/AndroidManifest.xml:52:13-54
+164            android:windowSoftInputMode="stateAlwaysHidden" />
+164-->[com.journeyapps:zxing-android-embedded:3.6.0] /Users/emmanuelakozi/.gradle/caches/transforms-2/files-2.1/0ad28121f88a87ae17e9504e96dd79d4/jetified-zxing-android-embedded-3.6.0/AndroidManifest.xml:53:13-60
+165        <activity
+165-->[pub.devrel:easypermissions:3.0.0] /Users/emmanuelakozi/.gradle/caches/transforms-2/files-2.1/c6764cc8eef951b3d600e05e73018aa8/easypermissions-3.0.0/AndroidManifest.xml:12:9-16:66
+166            android:name="pub.devrel.easypermissions.AppSettingsDialogHolderActivity"
+166-->[pub.devrel:easypermissions:3.0.0] /Users/emmanuelakozi/.gradle/caches/transforms-2/files-2.1/c6764cc8eef951b3d600e05e73018aa8/easypermissions-3.0.0/AndroidManifest.xml:13:13-86
+167            android:exported="false"
+167-->[pub.devrel:easypermissions:3.0.0] /Users/emmanuelakozi/.gradle/caches/transforms-2/files-2.1/c6764cc8eef951b3d600e05e73018aa8/easypermissions-3.0.0/AndroidManifest.xml:14:13-37
+168            android:label=""
+168-->[pub.devrel:easypermissions:3.0.0] /Users/emmanuelakozi/.gradle/caches/transforms-2/files-2.1/c6764cc8eef951b3d600e05e73018aa8/easypermissions-3.0.0/AndroidManifest.xml:15:13-29
+169            android:theme="@style/EasyPermissions.Transparent" />
+169-->[pub.devrel:easypermissions:3.0.0] /Users/emmanuelakozi/.gradle/caches/transforms-2/files-2.1/c6764cc8eef951b3d600e05e73018aa8/easypermissions-3.0.0/AndroidManifest.xml:16:13-63
+170
+171        <provider
+171-->[com.github.JessYanCoding:AndroidAutoSize:v1.2.1] /Users/emmanuelakozi/.gradle/caches/transforms-2/files-2.1/438808d5cfc34225dbb721bb2e4177d8/jetified-AndroidAutoSize-v1.2.1/AndroidManifest.xml:12:9-16:43
+172            android:name="me.jessyan.autosize.InitProvider"
+172-->[com.github.JessYanCoding:AndroidAutoSize:v1.2.1] /Users/emmanuelakozi/.gradle/caches/transforms-2/files-2.1/438808d5cfc34225dbb721bb2e4177d8/jetified-AndroidAutoSize-v1.2.1/AndroidManifest.xml:13:13-60
+173            android:authorities="com.horizonpay.sample.autosize-init-provider"
+173-->[com.github.JessYanCoding:AndroidAutoSize:v1.2.1] /Users/emmanuelakozi/.gradle/caches/transforms-2/files-2.1/438808d5cfc34225dbb721bb2e4177d8/jetified-AndroidAutoSize-v1.2.1/AndroidManifest.xml:14:13-74
+174            android:exported="false"
+174-->[com.github.JessYanCoding:AndroidAutoSize:v1.2.1] /Users/emmanuelakozi/.gradle/caches/transforms-2/files-2.1/438808d5cfc34225dbb721bb2e4177d8/jetified-AndroidAutoSize-v1.2.1/AndroidManifest.xml:15:13-37
+175            android:multiprocess="true" />
+175-->[com.github.JessYanCoding:AndroidAutoSize:v1.2.1] /Users/emmanuelakozi/.gradle/caches/transforms-2/files-2.1/438808d5cfc34225dbb721bb2e4177d8/jetified-AndroidAutoSize-v1.2.1/AndroidManifest.xml:16:13-40
+176    </application>
+177
+178</manifest>

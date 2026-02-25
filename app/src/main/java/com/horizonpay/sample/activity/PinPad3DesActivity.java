@@ -17,8 +17,11 @@ import com.horizonpay.smartpossdk.data.PinpadConst;
 import com.horizonpay.sample.R;
 import com.horizonpay.sample.utils.HexUtil;
 
+import com.horizonpay.utils.AlgorithmUtils;
 import com.horizonpay.utils.ConvertUtils;
 import com.horizonpay.utils.FormatUtils;
+
+import java.util.Arrays;
 
 import butterknife.BindView;
 import butterknife.ButterKnife;
@@ -44,6 +47,23 @@ public class PinPad3DesActivity extends BaseActivity {
     private boolean isSupport;
     @BindView(R.id.textView)
     TextView textView;
+
+    private String KEK = "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF";
+    private String clearMasterKey = "31313131313131313131313131313131"; // plaintext masterKey
+
+    private String enMasterKey = "E168332B6C49D3C7E168332B6C49D3C7"; //encryption by the kek key
+    private String clearPinKey = "35353535353535353535353535353535";   //plaintext pin key
+
+    private String enPinkey = "D0FB24EA73F599C1D0FB24EA73F599C1";      // encryption pin key ,Encrypted by Masterkey
+
+    private String clearMacKey = "33333333333333333333333333333333";   // plaintext mac key
+
+    private String enMackey = "4BF6E91B1E3A9D814BF6E91B1E3A9D81";      //encryption mac key,Encrypted by Masterkey
+
+    private String clearDataKey = "37373737373737373737373737373737";  //plain data key
+    private String enDataKey = "16B2CCB944DA2CE916B2CCB944DA2CE9";      //encryption data key,Encrypted by Masterkey
+
+
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -99,7 +119,7 @@ public class PinPad3DesActivity extends BaseActivity {
     private void loadClearMasterKey() {
         try {
             //MK: 4B9F30D51BCB6A594B9F30D51BCB6A59 31313131313131313131313131313131
-            byte[] masterKey = HexUtil.hexStringToByte("31313131313131313131313131313131");
+            byte[] masterKey = HexUtil.hexStringToByte(clearMasterKey);
             boolean result = innerpinpad.injectClearTMK(MASTER_KEY_INDEX, masterKey, new byte[4]);
             if (result) {
                 showResult(textView, "loadClearMasterKey [31313131313131313131313131313131] success");
@@ -117,7 +137,7 @@ public class PinPad3DesActivity extends BaseActivity {
             // KEK: FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
             // MK:  31313131313131313131313131313131
             // FIXME: 2023/8/1 add the load tek ----bruce
-            byte[] TKey = HexUtil.hexStringToByte("FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF");
+            byte[] TKey = HexUtil.hexStringToByte(KEK);
             boolean ret = innerpinpad.injectTek(KEK_KEY_INDEX,TKey,null);
             if (ret) {
                 showResult(textView, "injectSecureTEK [FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF] success");
@@ -125,7 +145,7 @@ public class PinPad3DesActivity extends BaseActivity {
                 showResult(textView, "injectSecureTEK [FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF] failed");
             }
 
-            byte[] masterKey = HexUtil.hexStringToByte("E168332B6C49D3C7E168332B6C49D3C7");
+            byte[] masterKey = HexUtil.hexStringToByte(enMasterKey);
             byte[] kcv = HexUtil.hexStringToByte("40826A58");
 
             boolean result = innerpinpad.injectSecureTMK(KEK_KEY_INDEX, MASTER_KEY_INDEX, masterKey, kcv);
@@ -189,10 +209,11 @@ public class PinPad3DesActivity extends BaseActivity {
         //Pin key: 35353535353535353535353535353535
         try {
             //Encrypted PIN key
-            byte[] pinKey = HexUtil.hexStringToByte("D0FB24EA73F599C1D0FB24EA73F599C1");
+            byte[] pinKey = HexUtil.hexStringToByte(enPinkey);
             byte[] kcv = HexUtil.hexStringToByte("D2DB51F1");   // load PIN key "35353535353535353535353535353535"
-            kcv = HexUtil.hexStringToByte("D2DB51F1");  // load PIN key "D0FB24EA73F599C1D0FB24EA73F599C1"
-            boolean result = innerpinpad.injectWorkKey(WORK_KEY_INDEX, PinpadConst.PinPadKeyType.TPINK, pinKey, kcv);
+            kcv = AlgorithmUtils.encrypt3DES(ConvertUtils.hexString2Bytes("0000000000000000"), ConvertUtils.hexString2Bytes(clearPinKey)); //D2DB51F1
+            Log.d(TAG, "loadWorkKey: " + ConvertUtils.bytes2HexString(Arrays.copyOfRange(kcv,0,4)));
+            boolean result = innerpinpad.injectWorkKey(WORK_KEY_INDEX, PinpadConst.PinPadKeyType.TPINK, pinKey,  Arrays.copyOfRange(kcv,0,4));
             if (result) {
                 showResult(textView, "load pin key success");
             } else {
@@ -204,9 +225,10 @@ public class PinPad3DesActivity extends BaseActivity {
         //Mac key: 33333333333333333333333333333333
         try {
             //Encrypted Mac key
-            byte[] mackey = HexUtil.hexStringToByte("4BF6E91B1E3A9D814BF6E91B1E3A9D81");
-            byte[] kcv = HexUtil.hexStringToByte("ADC67D84");
-            boolean result = innerpinpad.injectWorkKey(WORK_KEY_INDEX, PinpadConst.PinPadKeyType.TMACK, mackey, kcv);
+            byte[] mackey = HexUtil.hexStringToByte(enMackey);
+            byte[] kcv = AlgorithmUtils.encrypt3DES(ConvertUtils.hexString2Bytes("0000000000000000"), ConvertUtils.hexString2Bytes(clearMacKey)); //ADC67D84
+
+            boolean result = innerpinpad.injectWorkKey(WORK_KEY_INDEX, PinpadConst.PinPadKeyType.TMACK, mackey, Arrays.copyOfRange(kcv,0,4));
             if (result) {
                 showResult(textView, "load mac key success");
             } else {
@@ -218,10 +240,10 @@ public class PinPad3DesActivity extends BaseActivity {
         //Data key: 37373737373737373737373737373737
         try {
             //plain data key
-            byte[] datakey = HexUtil.hexStringToByte("16B2CCB944DA2CE916B2CCB944DA2CE9");
-            byte[] kcv = HexUtil.hexStringToByte("3AA3EA2D");
-//            byte[] kcv = new byte[4];
-            boolean result = innerpinpad.injectWorkKey(WORK_KEY_INDEX, PinpadConst.PinPadKeyType.TDATAK, datakey, kcv);
+            byte[] datakey = HexUtil.hexStringToByte(enDataKey);
+
+            byte[] kcv = AlgorithmUtils.encrypt3DES(ConvertUtils.hexString2Bytes("0000000000000000"), ConvertUtils.hexString2Bytes(clearDataKey)); //3AA3EA2D
+            boolean result = innerpinpad.injectWorkKey(WORK_KEY_INDEX, PinpadConst.PinPadKeyType.TDATAK, datakey, Arrays.copyOfRange(kcv,0,4));
             if (result) {
                 showResult(textView, "load td key success");
             } else {
@@ -240,10 +262,10 @@ public class PinPad3DesActivity extends BaseActivity {
         //Pin key: 35353535353535353535353535353535
         try {
             //Encrypted PIN key
-            byte[] pinKey = HexUtil.hexStringToByte("35353535353535353535353535353535");
+            byte[] pinKey = HexUtil.hexStringToByte(clearPinKey);
             byte[] kcv = HexUtil.hexStringToByte("D2DB51F1");   // load PIN key "35353535353535353535353535353535"
-            kcv = HexUtil.hexStringToByte("D2DB51F1");  // load PIN key "D0FB24EA73F599C1D0FB24EA73F599C1"
-            boolean result = innerpinpad.injectPlainWorkKey(WORK_KEY_INDEX, PinpadConst.PinPadKeyType.TPINK, pinKey, kcv);
+            kcv = AlgorithmUtils.encrypt3DES(ConvertUtils.hexString2Bytes("0000000000000000"), ConvertUtils.hexString2Bytes(clearPinKey)); //D2DB51F1
+            boolean result = innerpinpad.injectPlainWorkKey(WORK_KEY_INDEX, PinpadConst.PinPadKeyType.TPINK, pinKey, Arrays.copyOfRange(kcv,0,4));
             if (result) {
                 showResult(textView, "load pin key success");
             } else {
@@ -255,9 +277,9 @@ public class PinPad3DesActivity extends BaseActivity {
         //Mac key: 33333333333333333333333333333333
         try {
             //Encrypted Mac key
-            byte[] mackey = HexUtil.hexStringToByte("35353535353535353535353535353535");
-            byte[] kcv = HexUtil.hexStringToByte("ADC67D84");
-            boolean result = innerpinpad.injectPlainWorkKey(WORK_KEY_INDEX, PinpadConst.PinPadKeyType.TMACK, mackey, kcv);
+            byte[] mackey = HexUtil.hexStringToByte(clearMacKey);
+            byte[] kcv = AlgorithmUtils.encrypt3DES(ConvertUtils.hexString2Bytes("0000000000000000"), ConvertUtils.hexString2Bytes(clearMacKey)); //ADC67D84
+            boolean result = innerpinpad.injectPlainWorkKey(WORK_KEY_INDEX, PinpadConst.PinPadKeyType.TMACK, mackey, Arrays.copyOfRange(kcv,0,4));
             if (result) {
                 showResult(textView, "load mac key success");
             } else {
@@ -269,10 +291,10 @@ public class PinPad3DesActivity extends BaseActivity {
         //Data key: 37373737373737373737373737373737
         try {
             //plain data key
-            byte[] datakey = HexUtil.hexStringToByte("35353535353535353535353535353535");
-            byte[] kcv = HexUtil.hexStringToByte("3AA3EA2D");
+            byte[] datakey = HexUtil.hexStringToByte(clearDataKey);
+            byte[] kcv = AlgorithmUtils.encrypt3DES(ConvertUtils.hexString2Bytes("0000000000000000"), ConvertUtils.hexString2Bytes(clearDataKey)); //3AA3EA2D
 //            byte[] kcv = new byte[4];
-            boolean result = innerpinpad.injectPlainWorkKey(WORK_KEY_INDEX, PinpadConst.PinPadKeyType.TDATAK, datakey, kcv);
+            boolean result = innerpinpad.injectPlainWorkKey(WORK_KEY_INDEX, PinpadConst.PinPadKeyType.TDATAK, datakey, Arrays.copyOfRange(kcv,0,4));
             if (result) {
                 showResult(textView, "load td key success");
             } else {
@@ -426,6 +448,34 @@ public class PinPad3DesActivity extends BaseActivity {
 
         }
         return bundle;
+    }
+
+
+    /**
+     * if the masterKey and pinkey is all plaintext
+     * please check this example
+     */
+
+    private void test(){
+
+        String masterKey = "070D44CC8AF1D47B51FF11D57BBEC7F6";
+        String clearPinKey = "A1CAAADCC4A7DD276E8F8866600A70C8";
+
+        try {
+           boolean ret = innerpinpad.injectClearTMK(MASTER_KEY_INDEX,ConvertUtils.hexString2Bytes(masterKey),new byte[4]);
+
+            //encryption clearPinkey first
+            if (ret){
+                byte[] enPinKey = AlgorithmUtils.encrypt3DES(ConvertUtils.hexString2Bytes(clearPinKey) ,ConvertUtils.hexString2Bytes(masterKey));
+                byte[] pinKeyKcv = AlgorithmUtils.encrypt3DES(ConvertUtils.hexString2Bytes("0000000000000000"),ConvertUtils.hexString2Bytes(clearPinKey));
+                ret = innerpinpad.injectWorkKey(WORK_KEY_INDEX,PinpadConst.PinPadKeyType.TPINK,enPinKey,Arrays.copyOfRange(pinKeyKcv,0,4));
+                Log.d(TAG, "test: inject pinkey : " + ret);
+            }
+
+        } catch (RemoteException e) {
+            throw new RuntimeException(e);
+        }
+
     }
 
 

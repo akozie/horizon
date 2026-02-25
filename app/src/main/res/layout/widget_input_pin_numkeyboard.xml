@@ -1,0 +1,263 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#BBBBBB">
+
+    <TextView
+        android:id="@+id/tvTitle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="32dp"
+        android:fontFamily="sans-serif"
+        android:gravity="center"
+        android:textColor="#000000"
+        android:textSize="24.0sp"
+         />
+
+    <EditText
+
+        android:layout_below="@+id/tvTitle"
+        android:id="@+id/etPin"
+        android:layout_width="match_parent"
+        android:layout_height="80dp"
+        android:gravity="center_horizontal"
+        android:background="@android:color/transparent"
+        android:focusable="false"
+        android:fontFamily="sans-serif-medium"
+        android:includeFontPadding="false"
+        android:inputType="numberPassword"
+        android:lines="1"
+        android:maxLength="10"
+        android:textColor="#000000"
+        android:textColorHint="#ffe2ebee"
+        android:textSize="72.0sp"
+        android:textStyle="bold"
+        />
+
+    <androidx.gridlayout.widget.GridLayout
+        android:layout_marginTop="10dp"
+        android:layout_below="@+id/etPin"
+        android:id="@+id/keyboard_view"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_gravity="bottom"
+        android:padding="1dp"
+        app:columnCount="4"
+        android:layoutDirection="ltr"
+        app:rowCount="4">
+
+        <!--row1-->
+        <Button
+            android:id="@+id/keyboard_1"
+            style="?android:attr/borderlessButtonStyle"
+            android:layout_width="0dp"
+            android:layout_margin="1dp"
+            android:layout_marginRight="5dp"
+            android:layout_marginLeft="5dp"
+            android:background="@drawable/btn_normal_white"
+            android:text="@string/num_1"
+            android:textColor="@android:color/black"
+            android:textSize="25sp"
+            android:typeface="monospace"
+            app:layout_columnWeight="1"
+            app:layout_rowWeight="1" />
+
+        <Button
+            android:id="@+id/keyboard_2"
+            style="?android:attr/borderlessButtonStyle"
+            android:layout_width="0dp"
+            android:layout_margin="1dp"
+            android:layout_marginRight="5dp"
+            android:background="@drawable/btn_normal_white"
+            android:text="@string/num_2"
+            android:textColor="@android:color/black"
+            android:textSize="25sp"
+            android:typeface="monospace"
+            app:layout_columnWeight="1"
+            app:layout_rowWeight="1" />
+
+        <Button
+            android:id="@+id/keyboard_3"
+            style="?android:attr/borderlessButtonStyle"
+            android:layout_width="0dp"
+            android:layout_margin="1dp"
+            android:layout_marginRight="5dp"
+            android:background="@drawable/btn_normal_white"
+            android:text="@string/num_3"
+            android:textColor="@android:color/black"
+            android:textSize="25sp"
+            android:typeface="monospace"
+            app:layout_columnWeight="1"
+            app:layout_rowWeight="1" />
+
+        <Button
+            android:id="@+id/keyboard_cancel"
+            style="?android:attr/borderlessButtonStyle"
+            android:layout_width="0dp"
+            android:layout_margin="1dp"
+            android:background="@drawable/btn_normal_red"
+            android:textColor="@android:color/white"
+            android:text="Cancel"
+            android:textSize="20sp"
+            android:typeface="monospace"
+            app:layout_columnWeight="1"
+            app:layout_rowWeight="1" />
+        <!--row2-->
+        <Button
+            android:id="@+id/keyboard_4"
+            style="?android:attr/borderlessButtonStyle"
+            android:layout_width="0dp"
+            android:layout_margin="1dp"
+            android:layout_marginRight="5dp"
+            android:layout_marginLeft="5dp"
+            android:background="@drawable/btn_normal_white"
+            android:text="@string/num_4"
+            android:textColor="@android:color/black"
+            android:textSize="25sp"
+            android:typeface="monospace"
+            app:layout_columnWeight="1"
+            app:layout_rowWeight="1" />
+
+        <Button
+            android:id="@+id/keyboard_5"
+            style="?android:attr/borderlessButtonStyle"
+            android:layout_width="0dp"
+            android:layout_margin="1dp"
+            android:layout_marginRight="5dp"
+            android:background="@drawable/btn_normal_white"
+            android:text="@string/num_5"
+            android:textColor="@android:color/black"
+            android:textSize="25sp"
+            android:typeface="monospace"
+            app:layout_columnWeight="1"
+            app:layout_rowWeight="1" />
+
+        <Button
+            android:id="@+id/keyboard_6"
+            style="?android:attr/borderlessButtonStyle"
+            android:layout_width="0dp"
+            android:layout_margin="1dp"
+            android:layout_marginRight="5dp"
+            android:background="@drawable/btn_normal_white"
+            android:text="@string/num_6"
+            android:textColor="@android:color/black"
+            android:textSize="25sp"
+            android:typeface="monospace"
+            app:layout_columnWeight="1"
+            app:layout_rowWeight="1" />
+
+        <Button
+            android:id="@+id/keyboard_clear"
+            style="?android:attr/borderlessButtonStyle"
+            android:layout_width="0dp"
+            android:layout_margin="1dp"
+            android:background="@drawable/btn_normal_yellow"
+            android:text="Clear"
+            android:enabled="false"
+            android:textColor="@android:color/white"
+            android:textSize="20sp"
+            android:typeface="monospace"
+            app:layout_columnWeight="1"
+            app:layout_rowWeight="1" />
+        <!--row3-->
+        <Button
+            android:id="@+id/keyboard_7"
+            style="?android:attr/borderlessButtonStyle"
+            android:layout_width="0dp"
+            android:layout_margin="1dp"
+            android:layout_marginRight="5dp"
+            android:layout_marginLeft="5dp"
+            android:background="@drawable/btn_normal_white"
+            android:text="@string/num_7"
+            android:textColor="@android:color/black"
+            android:textSize="25sp"
+            android:typeface="monospace"
+            app:layout_columnWeight="1"
+            app:layout_rowWeight="1" />
+
+        <Button
+            android:id="@+id/keyboard_8"
+            style="?android:attr/borderlessButtonStyle"
+            android:layout_width="0dp"
+            android:layout_margin="1dp"
+            android:layout_marginRight="5dp"
+            android:background="@drawable/btn_normal_white"
+            android:text="@string/num_8"
+            android:textColor="@android:color/black"
+            android:textSize="25sp"
+            android:typeface="monospace"
+            app:layout_columnWeight="1"
+            app:layout_rowWeight="1" />
+
+        <Button
+            android:id="@+id/keyboard_9"
+            style="?android:attr/borderlessButtonStyle"
+            android:layout_width="0dp"
+            android:layout_margin="1dp"
+            android:layout_marginRight="5dp"
+            android:background="@drawable/btn_normal_white"
+            android:text="@string/num_9"
+            android:textColor="@android:color/black"
+            android:textSize="25sp"
+            android:typeface="monospace"
+            app:layout_columnWeight="1"
+            app:layout_rowWeight="1" />
+
+        <Button
+            android:id="@+id/keyboard_confirm"
+            style="?android:attr/borderlessButtonStyle"
+            android:layout_width="0dp"
+            android:layout_margin="1dp"
+            android:background="@drawable/input_pin_confirm_selecter_new"
+            android:text="ENTER"
+            android:textColor="@android:color/white"
+            android:textSize="20sp"
+            android:typeface="monospace"
+            app:layout_columnWeight="1"
+            app:layout_rowSpan="2"
+            app:layout_rowWeight="1" />
+        <!--row4-->
+        <Button
+            android:id="@+id/keyboard_backspace"
+            style="?android:attr/borderlessButtonStyle"
+            android:layout_width="0dp"
+            android:layout_margin="1dp"
+            android:layout_marginRight="5dp"
+            android:layout_marginLeft="5dp"
+            android:background="@drawable/btn_normal_white"
+            android:textColor="@android:color/black"
+            android:textSize="20sp"
+            android:typeface="monospace"
+            app:layout_columnWeight="1"
+            app:layout_rowWeight="1" />
+
+        <Button
+            android:id="@+id/keyboard_0"
+            style="?android:attr/borderlessButtonStyle"
+            android:layout_width="0dp"
+            android:layout_margin="1dp"
+            android:layout_marginRight="5dp"
+            android:background="@drawable/btn_normal_white"
+            android:text="@string/num_0"
+            android:textColor="@android:color/black"
+            android:textSize="25sp"
+            android:typeface="monospace"
+            app:layout_columnWeight="1"
+            app:layout_rowWeight="1" />
+
+        <Button
+            android:id="@+id/keyboard_00"
+            style="?android:attr/borderlessButtonStyle"
+            android:layout_width="0dp"
+            android:layout_margin="1dp"
+            android:layout_marginRight="5dp"
+            android:background="@drawable/btn_normal_white"
+            android:textColor="@android:color/black"
+            android:textSize="25sp"
+            android:typeface="monospace"
+            app:layout_columnWeight="1"
+            app:layout_rowWeight="1" />
+    </androidx.gridlayout.widget.GridLayout>
+</RelativeLayout>

@@ -230,11 +230,22 @@ public class PayProcessor {
 
         }
 
-
+        /**
+         * if (HexUtils.bcd2str(aid).contains("A000000004")){
+         *     Log.i(TAG, "Mastercard AID Handle");
+         *     boolean ret = mEmvKernelDevice.importFinalAidConfigsSelect(true, "DFFF0282016E9F40056000F000019F09020002DF811701E0DF81180160DF81190108DF811A039F6A04DF810C01029F6D020001DF811C020000DF811D01009F150200019F7E00DF811F0108FFF9015FFFF9040FDF811B01A0DF811E0110DF812C0100FFF9050FDF811B01A0DF811E0110DF812C0100FFF9060FDF811B01A0DF811E0110DF812C0100FFF9070FDF811B01A0DF811E0120DF812C0100FFF9080FDF811B01A0DF811E0110DF812C0100FFF9025FFFF9040FDF811B01A0DF811E0110DF812C0100FFF9050FDF811B01A0DF811E0110DF812C0100FFF9060FDF811B01A0DF811E0110DF812C0100FFF9070FDF811B01A0DF811E01F0DF812C01F0FFF9080FDF811B01A0DF811E0110DF812C0100FFF9035FFFF9040FDF811B01A0DF811E0110DF812C0100FFF9050FDF811B01A0DF811E0110DF812C0100FFF9060FDF811B01A0DF811E0110DF812C0100FFF9070FDF811B01A0DF811E0110DF812C0100FFF9080FDF811B01A0DF811E0110DF812C0100".getBytes());
+         * }
+         * @param emvFinalSelectData
+         * @throws RemoteException
+         */
         @Override
         public void onFinalSelectAid(EmvFinalSelectData emvFinalSelectData) throws RemoteException {
             AppLog.d(LOG_TAG, "onFinalSelectAid: " + emvFinalSelectData.getAid());
-            mEmvL2.requestFinalSelectAidResp(emvFinalSelectData.getAid());
+//            if (emvFinalSelectData.getAid().contains("A000000004")){
+//                mEmvL2.requestFinalSelectAidResp(" DFFF0282016E9F40056000F000019F09020002DF811701E0DF81180160DF81190108DF811A039F6A04DF810C01029F6D020001DF811C020000DF811D01009F150200019F7E00DF811F0108FFF9015FFFF9040FDF811B01A0DF811E0110DF812C0100FFF9050FDF811B01A0DF811E0110DF812C0100FFF9060FDF811B01A0DF811E0110DF812C0100FFF9070FDF811B01A0DF811E0120DF812C0100FFF9080FDF811B01A0DF811E0110DF812C0100FFF9025FFFF9040FDF811B01A0DF811E0110DF812C0100FFF9050FDF811B01A0DF811E0110DF812C0100FFF9060FDF811B01A0DF811E0110DF812C0100FFF9070FDF811B01A0DF811E01F0DF812C01F0FFF9080FDF811B01A0DF811E0110DF812C0100FFF9035FFFF9040FDF811B01A0DF811E0110DF812C0100FFF9050FDF811B01A0DF811E0110DF812C0100FFF9060FDF811B01A0DF811E0110DF812C0100FFF9070FDF811B01A0DF811E0110DF812C0100FFF9080FDF811B01A0DF811E0110DF812C0100");
+//            }else {
+                mEmvL2.requestFinalSelectAidResp(emvFinalSelectData.getAid());
+//            }
             //test
 
         }
@@ -329,39 +340,10 @@ public class PayProcessor {
 
     public String getEmvRecordTLV() {
         final String[] standard_Tags = {
-                "9f26",
-                "9f27",
-                "9f10",
-                "9f37",
-                "9f36",
-                "95",
-                "9a",
-                "9c",
-                "9f02",
-                "5f2a",
-                "9f1a",
-                "82",
-                "9f33",
-                "9f34",
-                "9f03",
-                "84",
-                "9F08",
-                "9f09",
-                "9f35",
-                "9f1e",
-                "9F53",
-                "9f41",
-                "9f63",
-                "9F6E",
-                "9F4C",
-                "9F5D",
-                "9B",
-                "5F34",
-                "50",
-                "9F12",
-                "91",
-                "DF31",
-                "8F"
+                "4F", "57", "82", "84", "95", "9A", "9C", "5F24", "5F2A", "5F34",
+                "9F01", "9F02", "9F03", "9F06", "9F07", "9F0D", "9F0E", "9F09", "9F10", "9F12",
+                "9F15", "9F26", "9F27", "9F33", "9F34", "9F35", "9F36", "9F37", "9F41", "9F1A",
+                "9F1E", "9F6E","8F","DF31","91","50","9B","9F5D","9F4C","9f63","9F53","9F08",
         };
         try {
             return mEmvL2.getTlvByTags(standard_Tags);
@@ -788,7 +770,9 @@ public class PayProcessor {
         Bundle config = new Bundle();
         config.putInt(EmvConstant.EmvTransDataConstants.KERNEL_MODE, 0x01);
         config.putByte(EmvConstant.EmvTransDataConstants.TRANS_TYPE, (byte) 0x00);
-
+        //masterCard contactless config
+        config.putString(EmvConstant.EmvTerminalConstraints.MASTERCARD_CTLS_CONFIG,"DF81180160");
+        //config
         config.putStringArrayList(EmvConstant.EmvTerminalConstraints.CONFIG, createArrayList("DF81180170", "DF81190118", "DF811B0130"));
         //test
         config.putString(EmvConstant.EmvTerminalConstraints.AMEX_DRL_CONFIG, "df011adf2303200000df2403010000df2503010000df300138df320101df0100df011adf2303200000df2403010000df2503010000df300138df320101df0100df0100df0100df0100df0100df0100df0100df0100df0100df0100df0100df0100df011adf2303200000df2403010000df2503010000df300138df320101df0100");

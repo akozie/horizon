@@ -1,0 +1,723 @@
+androidx/transition/R.java
+ androidx.transition.R
+ androidx.transition.R$attr
+ androidx.transition.R$color
+ androidx.transition.R$dimen
+ androidx.transition.R$drawable
+ androidx.transition.R$id
+ androidx.transition.R$integer
+ androidx.transition.R$layout
+ androidx.transition.R$string
+ androidx.transition.R$style
+ androidx.transition.R$styleable
+com/horizonpay/sample/utils/AidsUtil.java
+ com.horizonpay.sample.utils.AidsUtil
+androidx/print/R.java
+ androidx.print.R
+androidx/lifecycle/livedata/core/R.java
+ androidx.lifecycle.livedata.core.R
+com/google/zxing/client/android/R.java
+ com.google.zxing.client.android.R
+ com.google.zxing.client.android.R$attr
+ com.google.zxing.client.android.R$color
+ com.google.zxing.client.android.R$id
+ com.google.zxing.client.android.R$layout
+ com.google.zxing.client.android.R$raw
+ com.google.zxing.client.android.R$string
+ com.google.zxing.client.android.R$style
+ com.google.zxing.client.android.R$styleable
+com/horizonpay/sample/activity/MifareCardActivity.java
+ com.horizonpay.sample.activity.MifareCardActivity
+ com.horizonpay.sample.activity.MifareCardActivity$1
+androidx/appcompat/resources/R.java
+ androidx.appcompat.resources.R
+ androidx.appcompat.resources.R$attr
+ androidx.appcompat.resources.R$color
+ androidx.appcompat.resources.R$dimen
+ androidx.appcompat.resources.R$drawable
+ androidx.appcompat.resources.R$id
+ androidx.appcompat.resources.R$integer
+ androidx.appcompat.resources.R$layout
+ androidx.appcompat.resources.R$string
+ androidx.appcompat.resources.R$style
+ androidx.appcompat.resources.R$styleable
+com/horizonpay/sample/camera/utils/PermissionUtils.java
+ com.horizonpay.sample.camera.utils.PermissionUtils
+androidx/arch/core/R.java
+ androidx.arch.core.R
+com/horizonpay/sample/activity/CapkManagerActivity.java
+ com.horizonpay.sample.activity.CapkManagerActivity
+ com.horizonpay.sample.activity.CapkManagerActivity$1
+androidx/fragment/R.java
+ androidx.fragment.R
+ androidx.fragment.R$anim
+ androidx.fragment.R$attr
+ androidx.fragment.R$color
+ androidx.fragment.R$dimen
+ androidx.fragment.R$drawable
+ androidx.fragment.R$id
+ androidx.fragment.R$integer
+ androidx.fragment.R$layout
+ androidx.fragment.R$string
+ androidx.fragment.R$style
+ androidx.fragment.R$styleable
+com/horizonpay/sample/activity/PressurePrintActivity.java
+ com.horizonpay.sample.activity.PressurePrintActivity
+ com.horizonpay.sample.activity.PressurePrintActivity$1
+androidx/savedstate/R.java
+ androidx.savedstate.R
+com/horizonpay/sample/utils/StringUitls.java
+ com.horizonpay.sample.utils.StringUitls
+com/horizonpay/sample/dialog/AmountTextWatcher.java
+ com.horizonpay.sample.dialog.AmountTextWatcher
+com/horizonpay/sample/BuildConfig.java
+ com.horizonpay.sample.BuildConfig
+androidx/asynclayoutinflater/R.java
+ androidx.asynclayoutinflater.R
+ androidx.asynclayoutinflater.R$attr
+ androidx.asynclayoutinflater.R$color
+ androidx.asynclayoutinflater.R$dimen
+ androidx.asynclayoutinflater.R$drawable
+ androidx.asynclayoutinflater.R$id
+ androidx.asynclayoutinflater.R$integer
+ androidx.asynclayoutinflater.R$layout
+ androidx.asynclayoutinflater.R$string
+ androidx.asynclayoutinflater.R$style
+ androidx.asynclayoutinflater.R$styleable
+com/horizonpay/sample/utils/PowerBroadcastReceiver.java
+ com.horizonpay.sample.utils.PowerBroadcastReceiver
+com/horizonpay/sample/activity/CpuCardActivity.java
+ com.horizonpay.sample.activity.CpuCardActivity
+ com.horizonpay.sample.activity.CpuCardActivity$1
+androidx/interpolator/R.java
+ androidx.interpolator.R
+androidx/core/R.java
+ androidx.core.R
+ androidx.core.R$attr
+ androidx.core.R$color
+ androidx.core.R$dimen
+ androidx.core.R$drawable
+ androidx.core.R$id
+ androidx.core.R$integer
+ androidx.core.R$layout
+ androidx.core.R$string
+ androidx.core.R$style
+ androidx.core.R$styleable
+com/horizonpay/sample/camera/utils/CameraUtils.java
+ com.horizonpay.sample.camera.utils.CameraUtils
+com/horizonpay/sample/listener/OnInputPinListener.java
+ com.horizonpay.sample.listener.OnInputPinListener
+com/horizonpay/sample/camera/ui/CameraPreview.java
+ com.horizonpay.sample.camera.ui.CameraPreview
+ com.horizonpay.sample.camera.ui.CameraPreview$1
+com/horizonpay/sample/camera/ui/CropImageView.java
+ com.horizonpay.sample.camera.ui.CropImageView
+com/horizonpay/sample/R2.java
+ com.horizonpay.sample.R2
+ com.horizonpay.sample.R2$anim
+ com.horizonpay.sample.R2$attr
+ com.horizonpay.sample.R2$bool
+ com.horizonpay.sample.R2$color
+ com.horizonpay.sample.R2$dimen
+ com.horizonpay.sample.R2$drawable
+ com.horizonpay.sample.R2$id
+ com.horizonpay.sample.R2$integer
+ com.horizonpay.sample.R2$layout
+ com.horizonpay.sample.R2$menu
+ com.horizonpay.sample.R2$plurals
+ com.horizonpay.sample.R2$string
+ com.horizonpay.sample.R2$style
+ com.horizonpay.sample.R2$styleable
+com/horizonpay/sample/activity/BaseActivity.java
+ com.horizonpay.sample.activity.BaseActivity
+ com.horizonpay.sample.activity.BaseActivity$1
+com/horizonpay/sample/activity/LedActivity.java
+ com.horizonpay.sample.activity.LedActivity
+ com.horizonpay.sample.activity.LedActivity$1
+ com.horizonpay.sample.activity.LedActivity$2
+ com.horizonpay.sample.activity.LedActivity$3
+ com.horizonpay.sample.activity.LedActivity$4
+androidx/media/R.java
+ androidx.media.R
+ androidx.media.R$attr
+ androidx.media.R$color
+ androidx.media.R$dimen
+ androidx.media.R$drawable
+ androidx.media.R$id
+ androidx.media.R$integer
+ androidx.media.R$layout
+ androidx.media.R$string
+ androidx.media.R$style
+ androidx.media.R$styleable
+com/horizonpay/sample/DeviceHelper.java
+ com.horizonpay.sample.DeviceHelper
+ com.horizonpay.sample.DeviceHelper$1
+com/horizonpay/sample/activity/BeepActivity.java
+ com.horizonpay.sample.activity.BeepActivity
+com/horizonpay/sample/MyApplication.java
+ com.horizonpay.sample.MyApplication
+ com.horizonpay.sample.MyApplication$1
+ com.horizonpay.sample.MyApplication$2
+com/horizonpay/sample/bean/BackEndRequest.java
+ com.horizonpay.sample.bean.BackEndRequest
+ com.horizonpay.sample.bean.BackEndRequest$CfgBean
+ com.horizonpay.sample.bean.BackEndRequest$TransRequest
+ com.horizonpay.sample.bean.BackEndRequest$TransRequest$BankTransInfoRequest
+androidx/swiperefreshlayout/R.java
+ androidx.swiperefreshlayout.R
+ androidx.swiperefreshlayout.R$attr
+ androidx.swiperefreshlayout.R$color
+ androidx.swiperefreshlayout.R$dimen
+ androidx.swiperefreshlayout.R$drawable
+ androidx.swiperefreshlayout.R$id
+ androidx.swiperefreshlayout.R$integer
+ androidx.swiperefreshlayout.R$layout
+ androidx.swiperefreshlayout.R$string
+ androidx.swiperefreshlayout.R$style
+ androidx.swiperefreshlayout.R$styleable
+androidx/appcompat/R.java
+ androidx.appcompat.R
+ androidx.appcompat.R$anim
+ androidx.appcompat.R$attr
+ androidx.appcompat.R$bool
+ androidx.appcompat.R$color
+ androidx.appcompat.R$dimen
+ androidx.appcompat.R$drawable
+ androidx.appcompat.R$id
+ androidx.appcompat.R$integer
+ androidx.appcompat.R$interpolator
+ androidx.appcompat.R$layout
+ androidx.appcompat.R$string
+ androidx.appcompat.R$style
+ androidx.appcompat.R$styleable
+com/horizonpay/sample/activity/EmvActivity.java
+ com.horizonpay.sample.activity.EmvActivity
+ com.horizonpay.sample.activity.EmvActivity$1
+ com.horizonpay.sample.activity.EmvActivity$2
+ com.horizonpay.sample.activity.EmvActivity$3
+ com.horizonpay.sample.activity.EmvActivity$4
+androidx/legacy/coreui/R.java
+ androidx.legacy.coreui.R
+ androidx.legacy.coreui.R$attr
+ androidx.legacy.coreui.R$color
+ androidx.legacy.coreui.R$dimen
+ androidx.legacy.coreui.R$drawable
+ androidx.legacy.coreui.R$id
+ androidx.legacy.coreui.R$integer
+ androidx.legacy.coreui.R$layout
+ androidx.legacy.coreui.R$string
+ androidx.legacy.coreui.R$style
+ androidx.legacy.coreui.R$styleable
+com/horizonpay/sample/utils/TerminalModel.java
+ com.horizonpay.sample.utils.TerminalModel
+com/horizonpay/sample/activity/MifareUltraEv1Activity.java
+ com.horizonpay.sample.activity.MifareUltraEv1Activity
+com/horizonpay/sample/camera/IDCardCamera.java
+ com.horizonpay.sample.camera.IDCardCamera
+androidx/customview/R.java
+ androidx.customview.R
+ androidx.customview.R$attr
+ androidx.customview.R$color
+ androidx.customview.R$dimen
+ androidx.customview.R$drawable
+ androidx.customview.R$id
+ androidx.customview.R$integer
+ androidx.customview.R$layout
+ androidx.customview.R$string
+ androidx.customview.R$style
+ androidx.customview.R$styleable
+com/horizonpay/sample/activity/PinPad3DesActivity.java
+ com.horizonpay.sample.activity.PinPad3DesActivity
+ com.horizonpay.sample.activity.PinPad3DesActivity$1
+ com.horizonpay.sample.activity.PinPad3DesActivity$2
+com/horizonpay/sample/camera/utils/ScreenUtils.java
+ com.horizonpay.sample.camera.utils.ScreenUtils
+com/horizonpay/sample/activity/PsamCardActivity.java
+ com.horizonpay.sample.activity.PsamCardActivity
+ com.horizonpay.sample.activity.PsamCardActivity$1
+com/horizonpay/sample/dialog/AppSelectDialog.java
+ com.horizonpay.sample.dialog.AppSelectDialog
+ com.horizonpay.sample.dialog.AppSelectDialog$1
+ com.horizonpay.sample.dialog.AppSelectDialog$1$1
+ com.horizonpay.sample.dialog.AppSelectDialog$1$2
+ com.horizonpay.sample.dialog.AppSelectDialog$2
+androidx/legacy/coreutils/R.java
+ androidx.legacy.coreutils.R
+ androidx.legacy.coreutils.R$attr
+ androidx.legacy.coreutils.R$color
+ androidx.legacy.coreutils.R$dimen
+ androidx.legacy.coreutils.R$drawable
+ androidx.legacy.coreutils.R$id
+ androidx.legacy.coreutils.R$integer
+ androidx.legacy.coreutils.R$layout
+ androidx.legacy.coreutils.R$string
+ androidx.legacy.coreutils.R$style
+ androidx.legacy.coreutils.R$styleable
+com/horizonpay/sample/activity/keyActivity.java
+ com.horizonpay.sample.activity.keyActivity
+ com.horizonpay.sample.activity.keyActivity$1
+com/horizonpay/sample/activity/SerialPortActivity.java
+ com.horizonpay.sample.activity.SerialPortActivity
+ com.horizonpay.sample.activity.SerialPortActivity$1
+com/horizonpay/sample/pay/CardReadMode.java
+ com.horizonpay.sample.pay.CardReadMode
+com/horizonpay/sample/camera/CropListener.java
+ com.horizonpay.sample.camera.CropListener
+com/horizonpay/sample/activity/MifareUltraCActivity.java
+ com.horizonpay.sample.activity.MifareUltraCActivity
+me/jessyan/autosize/R.java
+ me.jessyan.autosize.R
+ me.jessyan.autosize.R$string
+butterknife/R.java
+ butterknife.R
+ butterknife.R$attr
+ butterknife.R$color
+ butterknife.R$dimen
+ butterknife.R$drawable
+ butterknife.R$id
+ butterknife.R$integer
+ butterknife.R$layout
+ butterknife.R$string
+ butterknife.R$style
+ butterknife.R$styleable
+com/horizonpay/sample/utils/EmvUtil.java
+ com.horizonpay.sample.utils.EmvUtil
+com/horizonpay/sample/utils/TlvDataList.java
+ com.horizonpay.sample.utils.TlvDataList
+cn/pedant/SweetAlert/R.java
+ cn.pedant.SweetAlert.R
+ cn.pedant.SweetAlert.R$anim
+ cn.pedant.SweetAlert.R$attr
+ cn.pedant.SweetAlert.R$bool
+ cn.pedant.SweetAlert.R$color
+ cn.pedant.SweetAlert.R$dimen
+ cn.pedant.SweetAlert.R$drawable
+ cn.pedant.SweetAlert.R$id
+ cn.pedant.SweetAlert.R$layout
+ cn.pedant.SweetAlert.R$string
+ cn.pedant.SweetAlert.R$style
+ cn.pedant.SweetAlert.R$styleable
+com/horizonpay/sample/camera/SensorControler.java
+ com.horizonpay.sample.camera.SensorControler
+ com.horizonpay.sample.camera.SensorControler$CameraFocusListener
+androidx/localbroadcastmanager/R.java
+ androidx.localbroadcastmanager.R
+com/horizonpay/sample/utils/UUIDUtils.java
+ com.horizonpay.sample.utils.UUIDUtils
+com/horizonpay/sample/utils/SweetDialogUtil.java
+ com.horizonpay.sample.utils.SweetDialogUtil
+ com.horizonpay.sample.utils.SweetDialogUtil$1
+ com.horizonpay.sample.utils.SweetDialogUtil$2
+ com.horizonpay.sample.utils.SweetDialogUtil$3
+ com.horizonpay.sample.utils.SweetDialogUtil$4
+ com.horizonpay.sample.utils.SweetDialogUtil$5
+ com.horizonpay.sample.utils.SweetDialogUtil$6
+ com.horizonpay.sample.utils.SweetDialogUtil$7
+com/horizonpay/sample/pay/PaymentInterface.java
+ com.horizonpay.sample.pay.PaymentInterface
+com/horizonpay/sample/utils/ScannerZebraParam.java
+ com.horizonpay.sample.utils.ScannerZebraParam
+ com.horizonpay.sample.utils.ScannerZebraParam$1
+com/horizonpay/sample/activity/player/BeepSound.java
+ com.horizonpay.sample.activity.player.BeepSound
+ com.horizonpay.sample.activity.player.BeepSound$1
+ com.horizonpay.sample.activity.player.BeepSound$2
+ com.horizonpay.sample.activity.player.BeepSound$3
+androidx/lifecycle/viewmodel/savedstate/R.java
+ androidx.lifecycle.viewmodel.savedstate.R
+com/horizonpay/sample/R.java
+ com.horizonpay.sample.R
+ com.horizonpay.sample.R$anim
+ com.horizonpay.sample.R$animator
+ com.horizonpay.sample.R$attr
+ com.horizonpay.sample.R$bool
+ com.horizonpay.sample.R$color
+ com.horizonpay.sample.R$dimen
+ com.horizonpay.sample.R$drawable
+ com.horizonpay.sample.R$id
+ com.horizonpay.sample.R$integer
+ com.horizonpay.sample.R$interpolator
+ com.horizonpay.sample.R$layout
+ com.horizonpay.sample.R$menu
+ com.horizonpay.sample.R$mipmap
+ com.horizonpay.sample.R$plurals
+ com.horizonpay.sample.R$raw
+ com.horizonpay.sample.R$string
+ com.horizonpay.sample.R$style
+ com.horizonpay.sample.R$styleable
+ com.horizonpay.sample.R$xml
+com/horizonpay/sample/view/PaintView.java
+ com.horizonpay.sample.view.PaintView
+ com.horizonpay.sample.view.PaintView$WBPath
+androidx/vectordrawable/animated/R.java
+ androidx.vectordrawable.animated.R
+ androidx.vectordrawable.animated.R$attr
+ androidx.vectordrawable.animated.R$color
+ androidx.vectordrawable.animated.R$dimen
+ androidx.vectordrawable.animated.R$drawable
+ androidx.vectordrawable.animated.R$id
+ androidx.vectordrawable.animated.R$integer
+ androidx.vectordrawable.animated.R$layout
+ androidx.vectordrawable.animated.R$string
+ androidx.vectordrawable.animated.R$style
+ androidx.vectordrawable.animated.R$styleable
+androidx/viewpager2/R.java
+ androidx.viewpager2.R
+ androidx.viewpager2.R$attr
+ androidx.viewpager2.R$color
+ androidx.viewpager2.R$dimen
+ androidx.viewpager2.R$drawable
+ androidx.viewpager2.R$id
+ androidx.viewpager2.R$integer
+ androidx.viewpager2.R$layout
+ androidx.viewpager2.R$string
+ androidx.viewpager2.R$style
+ androidx.viewpager2.R$styleable
+com/horizonpay/sample/camera/ui/CameraActivity.java
+ com.horizonpay.sample.camera.ui.CameraActivity
+ com.horizonpay.sample.camera.ui.CameraActivity$1
+ com.horizonpay.sample.camera.ui.CameraActivity$1$1
+ com.horizonpay.sample.camera.ui.CameraActivity$2
+ com.horizonpay.sample.camera.ui.CameraActivity$2$1
+ com.horizonpay.sample.camera.ui.CameraActivity$3
+ com.horizonpay.sample.camera.ui.CameraActivity$4
+com/horizonpay/sample/activity/CpuRfActivity.java
+ com.horizonpay.sample.activity.CpuRfActivity
+androidx/vectordrawable/R.java
+ androidx.vectordrawable.R
+ androidx.vectordrawable.R$attr
+ androidx.vectordrawable.R$color
+ androidx.vectordrawable.R$dimen
+ androidx.vectordrawable.R$drawable
+ androidx.vectordrawable.R$id
+ androidx.vectordrawable.R$integer
+ androidx.vectordrawable.R$layout
+ androidx.vectordrawable.R$string
+ androidx.vectordrawable.R$style
+ androidx.vectordrawable.R$styleable
+androidx/gridlayout/R.java
+ androidx.gridlayout.R
+ androidx.gridlayout.R$attr
+ androidx.gridlayout.R$color
+ androidx.gridlayout.R$dimen
+ androidx.gridlayout.R$drawable
+ androidx.gridlayout.R$id
+ androidx.gridlayout.R$integer
+ androidx.gridlayout.R$layout
+ androidx.gridlayout.R$string
+ androidx.gridlayout.R$style
+ androidx.gridlayout.R$styleable
+com/horizonpay/sample/utils/HexUtil.java
+ com.horizonpay.sample.utils.HexUtil
+com/horizonpay/sample/activity/SubLcdActivity.java
+ com.horizonpay.sample.activity.SubLcdActivity
+ com.horizonpay.sample.activity.SubLcdActivity$1
+ com.horizonpay.sample.activity.SubLcdActivity$10
+ com.horizonpay.sample.activity.SubLcdActivity$11
+ com.horizonpay.sample.activity.SubLcdActivity$11$1
+ com.horizonpay.sample.activity.SubLcdActivity$12
+ com.horizonpay.sample.activity.SubLcdActivity$12$1
+ com.horizonpay.sample.activity.SubLcdActivity$13
+ com.horizonpay.sample.activity.SubLcdActivity$13$1
+ com.horizonpay.sample.activity.SubLcdActivity$14
+ com.horizonpay.sample.activity.SubLcdActivity$15
+ com.horizonpay.sample.activity.SubLcdActivity$2
+ com.horizonpay.sample.activity.SubLcdActivity$3
+ com.horizonpay.sample.activity.SubLcdActivity$4
+ com.horizonpay.sample.activity.SubLcdActivity$5
+ com.horizonpay.sample.activity.SubLcdActivity$6
+ com.horizonpay.sample.activity.SubLcdActivity$7
+ com.horizonpay.sample.activity.SubLcdActivity$7$1
+ com.horizonpay.sample.activity.SubLcdActivity$8
+ com.horizonpay.sample.activity.SubLcdActivity$9
+com/horizonpay/sample/utils/PermissionUtils.java
+ com.horizonpay.sample.utils.PermissionUtils
+ com.horizonpay.sample.utils.PermissionUtils$1
+ com.horizonpay.sample.utils.PermissionUtils$PermissionType
+com/horizonpay/sample/activity/MifareNTAGActivity.java
+ com.horizonpay.sample.activity.MifareNTAGActivity
+com/horizonpay/sample/activity/SysActivity.java
+ com.horizonpay.sample.activity.SysActivity
+ com.horizonpay.sample.activity.SysActivity$1
+ com.horizonpay.sample.activity.SysActivity$1$1
+ com.horizonpay.sample.activity.SysActivity$2
+ com.horizonpay.sample.activity.SysActivity$2$1
+ com.horizonpay.sample.activity.SysActivity$3
+ com.horizonpay.sample.activity.SysActivity$3$1
+ com.horizonpay.sample.activity.SysActivity$4
+ com.horizonpay.sample.activity.SysActivity$symAlgorithm
+com/horizonpay/sample/utils/Hex.java
+ com.horizonpay.sample.utils.Hex
+com/horizonpay/sample/activity/PrintActivity.java
+ com.horizonpay.sample.activity.PrintActivity
+ com.horizonpay.sample.activity.PrintActivity$1
+com/horizonpay/sample/camera/AutoFocusManager.java
+ com.horizonpay.sample.camera.AutoFocusManager
+ com.horizonpay.sample.camera.AutoFocusManager$1
+ com.horizonpay.sample.camera.AutoFocusManager$AutoFocusTask
+com/horizonpay/sample/utils/SoftwareDukpt.java
+ com.horizonpay.sample.utils.SoftwareDukpt
+androidx/activity/R.java
+ androidx.activity.R
+ androidx.activity.R$attr
+ androidx.activity.R$color
+ androidx.activity.R$dimen
+ androidx.activity.R$drawable
+ androidx.activity.R$id
+ androidx.activity.R$integer
+ androidx.activity.R$layout
+ androidx.activity.R$string
+ androidx.activity.R$style
+ androidx.activity.R$styleable
+androidx/recyclerview/R.java
+ androidx.recyclerview.R
+ androidx.recyclerview.R$attr
+ androidx.recyclerview.R$color
+ androidx.recyclerview.R$dimen
+ androidx.recyclerview.R$drawable
+ androidx.recyclerview.R$id
+ androidx.recyclerview.R$integer
+ androidx.recyclerview.R$layout
+ androidx.recyclerview.R$string
+ androidx.recyclerview.R$style
+ androidx.recyclerview.R$styleable
+com/horizonpay/sample/activity/AidManagerActivity.java
+ com.horizonpay.sample.activity.AidManagerActivity
+ com.horizonpay.sample.activity.AidManagerActivity$1
+com/horizonpay/sample/activity/MainActivity.java
+ com.horizonpay.sample.activity.MainActivity
+ com.horizonpay.sample.activity.MainActivity$1
+ com.horizonpay.sample.activity.MainActivity$2
+ com.horizonpay.sample.activity.MainActivity$NotificationsUtils
+com/horizonpay/sample/camera/utils/FileUtils.java
+ com.horizonpay.sample.camera.utils.FileUtils
+androidx/drawerlayout/R.java
+ androidx.drawerlayout.R
+ androidx.drawerlayout.R$attr
+ androidx.drawerlayout.R$color
+ androidx.drawerlayout.R$dimen
+ androidx.drawerlayout.R$drawable
+ androidx.drawerlayout.R$id
+ androidx.drawerlayout.R$integer
+ androidx.drawerlayout.R$layout
+ androidx.drawerlayout.R$string
+ androidx.drawerlayout.R$style
+ androidx.drawerlayout.R$styleable
+com/horizonpay/sample/activity/DeviceInfoActivity.java
+ com.horizonpay.sample.activity.DeviceInfoActivity
+androidx/versionedparcelable/R.java
+ androidx.versionedparcelable.R
+com/horizonpay/sample/pay/PayProcessor.java
+ com.horizonpay.sample.pay.PayProcessor
+ com.horizonpay.sample.pay.PayProcessor$1
+ com.horizonpay.sample.pay.PayProcessor$2
+ com.horizonpay.sample.pay.PayProcessor$2$1
+ com.horizonpay.sample.pay.PayProcessor$3
+ com.horizonpay.sample.pay.PayProcessor$4
+ com.horizonpay.sample.pay.PayProcessor$5
+ com.horizonpay.sample.pay.PayProcessor$6
+ com.horizonpay.sample.pay.PayProcessor$7
+ com.horizonpay.sample.pay.PayProcessor$PayProcessorListener
+com/horizonpay/sample/camera/ui/CropOverlayView.java
+ com.horizonpay.sample.camera.ui.CropOverlayView
+ com.horizonpay.sample.camera.ui.CropOverlayView$1
+com/horizonpay/sample/dialog/InputDialog.java
+ com.horizonpay.sample.dialog.InputDialog
+ com.horizonpay.sample.dialog.InputDialog$OnClickBottomListener
+com/horizonpay/sample/camera/utils/CommonUtils.java
+ com.horizonpay.sample.camera.utils.CommonUtils
+com/horizonpay/sample/utils/AppLog.java
+ com.horizonpay.sample.utils.AppLog
+ com.horizonpay.sample.utils.AppLog$EDebugLevel
+androidx/lifecycle/viewmodel/R.java
+ androidx.lifecycle.viewmodel.R
+androidx/legacy/v4/R.java
+ androidx.legacy.v4.R
+ androidx.legacy.v4.R$attr
+ androidx.legacy.v4.R$color
+ androidx.legacy.v4.R$dimen
+ androidx.legacy.v4.R$drawable
+ androidx.legacy.v4.R$id
+ androidx.legacy.v4.R$integer
+ androidx.legacy.v4.R$layout
+ androidx.legacy.v4.R$string
+ androidx.legacy.v4.R$style
+ androidx.legacy.v4.R$styleable
+com/horizonpay/sample/pay/TransactionResultCode.java
+ com.horizonpay.sample.pay.TransactionResultCode
+androidx/cursoradapter/R.java
+ androidx.cursoradapter.R
+com/horizonpay/sample/bean/BackEndResponse.java
+ com.horizonpay.sample.bean.BackEndResponse
+ com.horizonpay.sample.bean.BackEndResponse$BankTransInfoResponse
+ com.horizonpay.sample.bean.BackEndResponse$TransCupResponse
+androidx/cardview/R.java
+ androidx.cardview.R
+ androidx.cardview.R$attr
+ androidx.cardview.R$color
+ androidx.cardview.R$dimen
+ androidx.cardview.R$style
+ androidx.cardview.R$styleable
+androidx/coordinatorlayout/R.java
+ androidx.coordinatorlayout.R
+ androidx.coordinatorlayout.R$attr
+ androidx.coordinatorlayout.R$color
+ androidx.coordinatorlayout.R$dimen
+ androidx.coordinatorlayout.R$drawable
+ androidx.coordinatorlayout.R$id
+ androidx.coordinatorlayout.R$integer
+ androidx.coordinatorlayout.R$layout
+ androidx.coordinatorlayout.R$string
+ androidx.coordinatorlayout.R$style
+ androidx.coordinatorlayout.R$styleable
+com/horizonpay/sample/activity/DukptActivity.java
+ com.horizonpay.sample.activity.DukptActivity
+ com.horizonpay.sample.activity.DukptActivity$1
+ com.horizonpay.sample.activity.DukptActivity$2
+androidx/lifecycle/livedata/R.java
+ androidx.lifecycle.livedata.R
+com/horizonpay/sample/activity/MagCardReaderActivity.java
+ com.horizonpay.sample.activity.MagCardReaderActivity
+ com.horizonpay.sample.activity.MagCardReaderActivity$1
+ com.horizonpay.sample.activity.MagCardReaderActivity$2
+com/horizonpay/sample/camera/utils/ImageUtils.java
+ com.horizonpay.sample.camera.utils.ImageUtils
+androidx/lifecycle/R.java
+ androidx.lifecycle.R
+androidx/documentfile/R.java
+ androidx.documentfile.R
+com/horizonpay/sample/activity/SignActivity.java
+ com.horizonpay.sample.activity.SignActivity
+ com.horizonpay.sample.activity.SignActivity$1
+butterknife/runtime/R.java
+ butterknife.runtime.R
+ butterknife.runtime.R$attr
+ butterknife.runtime.R$color
+ butterknife.runtime.R$dimen
+ butterknife.runtime.R$drawable
+ butterknife.runtime.R$id
+ butterknife.runtime.R$integer
+ butterknife.runtime.R$layout
+ butterknife.runtime.R$string
+ butterknife.runtime.R$style
+ butterknife.runtime.R$styleable
+androidx/loader/R.java
+ androidx.loader.R
+ androidx.loader.R$attr
+ androidx.loader.R$color
+ androidx.loader.R$dimen
+ androidx.loader.R$drawable
+ androidx.loader.R$id
+ androidx.loader.R$integer
+ androidx.loader.R$layout
+ androidx.loader.R$string
+ androidx.loader.R$style
+ androidx.loader.R$styleable
+com/google/android/material/R.java
+ com.google.android.material.R
+ com.google.android.material.R$anim
+ com.google.android.material.R$animator
+ com.google.android.material.R$attr
+ com.google.android.material.R$bool
+ com.google.android.material.R$color
+ com.google.android.material.R$dimen
+ com.google.android.material.R$drawable
+ com.google.android.material.R$id
+ com.google.android.material.R$integer
+ com.google.android.material.R$interpolator
+ com.google.android.material.R$layout
+ com.google.android.material.R$plurals
+ com.google.android.material.R$string
+ com.google.android.material.R$style
+ com.google.android.material.R$styleable
+ com.google.android.material.R$xml
+androidx/annotation/experimental/R.java
+ androidx.annotation.experimental.R
+com/pnikosis/materialishprogress/R.java
+ com.pnikosis.materialishprogress.R
+ com.pnikosis.materialishprogress.R$anim
+ com.pnikosis.materialishprogress.R$attr
+ com.pnikosis.materialishprogress.R$bool
+ com.pnikosis.materialishprogress.R$color
+ com.pnikosis.materialishprogress.R$dimen
+ com.pnikosis.materialishprogress.R$drawable
+ com.pnikosis.materialishprogress.R$id
+ com.pnikosis.materialishprogress.R$layout
+ com.pnikosis.materialishprogress.R$string
+ com.pnikosis.materialishprogress.R$style
+ com.pnikosis.materialishprogress.R$styleable
+com/horizonpay/sample/pay/OnlineRespEntitiy.java
+ com.horizonpay.sample.pay.OnlineRespEntitiy
+com/horizonpay/sample/activity/IccCardReaderActivity.java
+ com.horizonpay.sample.activity.IccCardReaderActivity
+ com.horizonpay.sample.activity.IccCardReaderActivity$1
+ com.horizonpay.sample.activity.IccCardReaderActivity$2
+ com.horizonpay.sample.activity.IccCardReaderActivity$3
+androidx/slidingpanelayout/R.java
+ androidx.slidingpanelayout.R
+ androidx.slidingpanelayout.R$attr
+ androidx.slidingpanelayout.R$color
+ androidx.slidingpanelayout.R$dimen
+ androidx.slidingpanelayout.R$drawable
+ androidx.slidingpanelayout.R$id
+ androidx.slidingpanelayout.R$integer
+ androidx.slidingpanelayout.R$layout
+ androidx.slidingpanelayout.R$string
+ androidx.slidingpanelayout.R$style
+ androidx.slidingpanelayout.R$styleable
+com/horizonpay/sample/pay/CreditCard.java
+ com.horizonpay.sample.pay.CreditCard
+ com.horizonpay.sample.pay.CreditCard$EmvData
+ com.horizonpay.sample.pay.CreditCard$MagData
+com/horizonpay/sample/utils/CombBitmap.java
+ com.horizonpay.sample.utils.CombBitmap
+com/horizonpay/sample/activity/player/MediaPlayerTest.java
+ com.horizonpay.sample.activity.player.MediaPlayerTest
+androidx/viewpager/R.java
+ androidx.viewpager.R
+ androidx.viewpager.R$attr
+ androidx.viewpager.R$color
+ androidx.viewpager.R$dimen
+ androidx.viewpager.R$drawable
+ androidx.viewpager.R$id
+ androidx.viewpager.R$integer
+ androidx.viewpager.R$layout
+ androidx.viewpager.R$string
+ androidx.viewpager.R$style
+ androidx.viewpager.R$styleable
+com/horizonpay/sample/activity/ScannerActivity.java
+ com.horizonpay.sample.activity.ScannerActivity
+ com.horizonpay.sample.activity.ScannerActivity$1
+ com.horizonpay.sample.activity.ScannerActivity$2
+ com.horizonpay.sample.activity.ScannerActivity$2$1
+com/horizonpay/sample/activity/CameraTestActivity.java
+ com.horizonpay.sample.activity.CameraTestActivity
+com/horizonpay/sample/camera/CropPosition.java
+ com.horizonpay.sample.camera.CropPosition
+com/horizonpay/sample/bean/PaymentCardDetectMode.java
+ com.horizonpay.sample.bean.PaymentCardDetectMode
+com/horizonpay/sample/utils/TlvData.java
+ com.horizonpay.sample.utils.TlvData
+pub/devrel/easypermissions/R.java
+ pub.devrel.easypermissions.R
+ pub.devrel.easypermissions.R$anim
+ pub.devrel.easypermissions.R$attr
+ pub.devrel.easypermissions.R$bool
+ pub.devrel.easypermissions.R$color
+ pub.devrel.easypermissions.R$dimen
+ pub.devrel.easypermissions.R$drawable
+ pub.devrel.easypermissions.R$id
+ pub.devrel.easypermissions.R$integer
+ pub.devrel.easypermissions.R$interpolator
+ pub.devrel.easypermissions.R$layout
+ pub.devrel.easypermissions.R$string
+ pub.devrel.easypermissions.R$style
+ pub.devrel.easypermissions.R$styleable
+com/horizonpay/sample/utils/GenerateBitmap.java
+ com.horizonpay.sample.utils.GenerateBitmap
+ com.horizonpay.sample.utils.GenerateBitmap$1
+ com.horizonpay.sample.utils.GenerateBitmap$AlignEnum
+com/horizonpay/sample/utils/CardUtil.java
+ com.horizonpay.sample.utils.CardUtil
+com/horizonpay/sample/model/Catalog.java
+ com.horizonpay.sample.model.Catalog

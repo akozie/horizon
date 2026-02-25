@@ -184,6 +184,7 @@ public class MainActivity extends AppCompatActivity {
         catalogs.add(new Catalog(getString(R.string.mifareultrac), MifareUltraCActivity.class));
         catalogs.add(new Catalog(getString(R.string.mifareultraev1), MifareUltraEv1Activity.class));
         catalogs.add(new Catalog(getString(R.string.mifareultrantag), MifareNTAGActivity.class));
+        catalogs.add(new Catalog(getString(R.string.api_test), SysActivity.class));
         if (model.equals(TerminalModel.D1)) {
             catalogs.add(new Catalog(getString(R.string.subLcd_test), SubLcdActivity.class));
         }

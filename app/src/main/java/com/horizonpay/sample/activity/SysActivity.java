@@ -61,7 +61,7 @@ public class SysActivity extends BaseActivity {
              R.id.recovery, R.id.isfore, R.id.isnotfore, R.id.install,
             R.id.uninstall, R.id.launcher2, R.id.sim, R.id.appstore, R.id.settings,
              R.id.b_location, R.id.usb_device, R.id.usb_host,
-            R.id.enableKioskMode, R.id.disableKiosk
+            R.id.enableKioskMode, R.id.disableKiosk,R.id.enableStartApp
     })
     public void onClick(View view) {
         switch (view.getId()) {
@@ -138,6 +138,9 @@ public class SysActivity extends BaseActivity {
                 break;
             case R.id.disableKiosk:
                 disableKioskMode();
+                break;
+            case R.id.enableStartApp:
+                setAutoStartApp();
                 break;
 
         }
@@ -528,6 +531,18 @@ public class SysActivity extends BaseActivity {
             throw new RuntimeException(e);
         }
     }
+
+    /**
+     * set the app auto start when reboot terminal
+     */
+    private void setAutoStartApp(){
+        try {
+            system.setAutoStartApp(true,"com.horizonpay.paymentsample");
+        } catch (RemoteException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
 
 
 

@@ -116,7 +116,7 @@ public class EmvUtil {
         config.setMerchId("123456789012345");
         config.setTermId("12345678");
         config.setMerchName("horizonpay");
-        config.setCapability("E0F8C8");
+        config.setCapability("E0E8C8"); //E0F8C8
         config.setExtCapability("E000F0A001");
         config.setTermType(0x22);
         config.setCountryCode("0566");

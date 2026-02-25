@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>title</title>
+    <script>
+        function callAndroid(){
+            bridge.print("js去调用了android中的print方法");
+        }
+
+        function callJs(){
+            alert("android call the js");
+        }
+    </script>
+</head>
+<body>
+<button type="button" id="button1" onclick="callAndroid()">点击按钮调用</button>
+</body>
+</html>

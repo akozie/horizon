@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.horizonpay.sample"
+    android:targetSandboxVersion="2"
+    android:versionCode="11904"
+    android:versionName="2.10.2026022519" >
+
+    <uses-sdk
+        android:minSdkVersion="21"
+        android:targetSdkVersion="29" />
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <uses-permission android:name="android.permission.CHANGE_WIFI_STATE" />
+    <uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.ACCESS_BACKGROUND_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.READ_PHONE_STATE" />
+    <uses-permission android:name="android.permission.READ_PRIVILEGED_PHONE_STATE" />
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+    <uses-permission android:name="android.permission.BLUETOOTH" />
+    <uses-permission android:name="android.permission.BLUETOOTH_ADMIN" />
+    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-permission android:name="android.permission.WRITE_INTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.CAMERA" />
+
+    <uses-feature
+        android:name="android.hardware.camera"
+        android:required="true" />
+    <uses-feature
+        android:name="android.hardware.camera.front"
+        android:required="false" /> <!-- TODO replace above two with next line after Android 4.2 -->
+    <!-- <uses-feature android:name="android.hardware.camera.any"/> -->
+    <uses-feature
+        android:name="android.hardware.camera.autofocus"
+        android:required="false" />
+    <uses-feature
+        android:name="android.hardware.camera.flash"
+        android:required="false" />
+    <uses-feature
+        android:name="android.hardware.screen.landscape"
+        android:required="false" />
+    <uses-feature
+        android:name="android.hardware.wifi"
+        android:required="false" /> <!-- <uses-permission android:name="android.permission.USB_PERMISSION"/> -->
+    <application
+        android:name="com.horizonpay.sample.MyApplication"
+        android:allowBackup="true"
+        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
+        android:debuggable="true"
+        android:hardwareAccelerated="false"
+        android:icon="@mipmap/logo"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:testOnly="true"
+        android:theme="@style/AppTheme"
+        android:usesCleartextTraffic="true" >
+        <activity
+            android:name="com.horizonpay.sample.activity.MainActivity"
+            android:screenOrientation="unspecified" >
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <activity
+            android:name="com.horizonpay.sample.activity.MagCardReaderActivity"
+            android:screenOrientation="unspecified" />
+        <activity
+            android:name="com.horizonpay.sample.activity.IccCardReaderActivity"
+            android:screenOrientation="unspecified" />
+        <activity
+            android:name="com.horizonpay.sample.activity.EmvActivity"
+            android:screenOrientation="unspecified" />
+        <activity
+            android:name="com.horizonpay.sample.activity.PinPad3DesActivity"
+            android:screenOrientation="unspecified" />
+        <activity
+            android:name="com.horizonpay.sample.activity.DukptActivity"
+            android:screenOrientation="unspecified" />
+        <activity
+            android:name="com.horizonpay.sample.activity.AidManagerActivity"
+            android:screenOrientation="unspecified" />
+        <activity
+            android:name="com.horizonpay.sample.activity.CapkManagerActivity"
+            android:screenOrientation="unspecified" />
+        <activity
+            android:name="com.horizonpay.sample.activity.CpuCardActivity"
+            android:screenOrientation="unspecified" />
+        <activity
+            android:name="com.horizonpay.sample.activity.MifareCardActivity"
+            android:screenOrientation="unspecified" />
+        <activity
+            android:name="com.horizonpay.sample.activity.LedActivity"
+            android:screenOrientation="unspecified" />
+        <activity
+            android:name="com.horizonpay.sample.activity.PrintActivity"
+            android:screenOrientation="unspecified" />
+        <activity
+            android:name="com.horizonpay.sample.activity.DeviceInfoActivity"
+            android:screenOrientation="unspecified" >
+        </activity>
+        <activity
+            android:name="com.horizonpay.sample.activity.BeepActivity"
+            android:screenOrientation="unspecified" />
+        <activity
+            android:name="com.horizonpay.sample.activity.ScannerActivity"
+            android:screenOrientation="unspecified" />
+        <activity
+            android:name="com.horizonpay.sample.activity.SignActivity"
+            android:screenOrientation="landscape" />
+        <activity
+            android:name="com.horizonpay.sample.activity.PressurePrintActivity"
+            android:screenOrientation="unspecified" />
+        <activity
+            android:name="com.horizonpay.sample.activity.SerialPortActivity"
+            android:screenOrientation="unspecified" >
+        </activity>
+        <activity
+            android:name="com.horizonpay.sample.activity.SysActivity"
+            android:screenOrientation="unspecified" />
+        <activity android:name="com.horizonpay.sample.activity.SubLcdActivity" />
+
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="com.horizonpay.sample.fileProvider"
+            android:exported="false"
+            android:grantUriPermissions="true" >
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
+
+        <activity android:name="com.horizonpay.sample.activity.keyActivity" />
+        <activity
+            android:name="com.horizonpay.sample.camera.ui.CameraActivity"
+            android:configChanges="keyboardHidden|orientation|screenSize"
+            android:theme="@android:style/Theme.Light.NoTitleBar.Fullscreen" />
+        <activity android:name="com.horizonpay.sample.activity.CameraTestActivity" />
+        <activity
+            android:name="com.horizonpay.sample.activity.MifareNTAGActivity"
+            android:screenOrientation="unspecified" />
+        <activity
+            android:name="com.horizonpay.sample.activity.MifareUltraCActivity"
+            android:screenOrientation="unspecified" />
+        <activity
+            android:name="com.horizonpay.sample.activity.MifareUltraEv1Activity"
+            android:screenOrientation="unspecified" />
+        <activity
+            android:name="com.horizonpay.sample.activity.CpuRfActivity"
+            android:screenOrientation="unspecified" />
+        <activity
+            android:name="com.journeyapps.barcodescanner.CaptureActivity"
+            android:clearTaskOnLaunch="true"
+            android:screenOrientation="sensorLandscape"
+            android:stateNotNeeded="true"
+            android:theme="@style/zxing_CaptureTheme"
+            android:windowSoftInputMode="stateAlwaysHidden" />
+        <activity
+            android:name="pub.devrel.easypermissions.AppSettingsDialogHolderActivity"
+            android:exported="false"
+            android:label=""
+            android:theme="@style/EasyPermissions.Transparent" />
+
+        <provider
+            android:name="me.jessyan.autosize.InitProvider"
+            android:authorities="com.horizonpay.sample.autosize-init-provider"
+            android:exported="false"
+            android:multiprocess="true" />
+    </application>
+
+</manifest>

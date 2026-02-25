@@ -1,0 +1,1 @@
+[{"outputType":{"type":"INSTANT_APP_MANIFEST"},"apkData":{"type":"MAIN","splits":[],"versionCode":11904,"versionName":"2.10.2026022519","enabled":true,"outputFile":"Horizonpay_Demo_v2.10.2026022519.apk","fullName":"debug","baseName":"debug"},"path":"AndroidManifest.xml","properties":{"packageId":"com.horizonpay.sample","split":"","minSdkVersion":"21"}}]

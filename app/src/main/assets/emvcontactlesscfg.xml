@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<contactlesscfg>
+    <paywave>
+        <!--Visa Paywave-->
+        <!--//Terminal Transaction Qualifiers(TTQ) -->
+        <!--Byte 1, bit 1 :support MSD need confirm, currently do not support MSD b680c080-->
+        <attribute tag = "9F66"  value = "36004000"/>
+        <!--//Terminal Capabilities-->
+        <attribute tag = "DF32"  value = "01"/>
+        <attribute tag = "DF1B"  value = "00"/>
+        <attribute tag = "DF30"  value = "F8"/>
+    </paywave>
+
+    <!--Paypass-->
+    <paypass>
+
+        <attribute tag = "DF8118"  value = "60"/>
+        <!--no cvm capabilities-->
+        <attribute tag = "DF8119"  value = "60"/>
+        <!--Kernel Configuration, b8-only EMV mode, b7-only mag-stripe mode, b6-On device cardholder verification supported(for mobile)-->
+        <attribute tag = "DF811B"  value = "30"/>
+
+        <attribute tag = "DF811A"  value = "9F6A04"/>
+        <!--(MSD mode)Mag-stripe CVM Capability -CVM Required,  0x20-online PIN, 0x10-signature-->
+        <attribute tag = "DF811E"  value = "10"/>
+        <!--//(MSD mode)Mag-stripe CVM Capability -No CVM Required,  0x00-no CVM, 0x20-online PIN, 0x10-signature-->
+        <attribute tag = "DF812C"  value = "00"/>
+        <!--Security Capability, BIT8:SDA, BIT7:DDA, BIT4:CDA-->
+<!--        <attribute tag = "DF811F"  value = "08"/>-->
+    </paypass>
+
+    <!--unionpay -->
+    <unionpay>
+        <attribute tag = "DF30"  value = "F8"/>
+        <attribute tag = "DF32"  value = "01"/>
+        <attribute tag = "9F66"  value = "36800000"/>
+    </unionpay>
+
+    <!-- jcb-->
+    <jcb>
+        <attribute tag = "DF30"  value = "F8"/>
+        <attribute tag = "DF31"  value = "01"/>
+        <attribute tag = "DF32"  value = "01"/>
+        <attribute tag = "DF1B"  value = "3F"/>
+        <attribute tag = "9F53"  value = "720000"/>
+
+    </jcb>
+    <!--    mir config-->
+    <mir>
+        <attribute tag = "DF30"  value = "F8"/>
+        <attribute tag = "DF32"  value = "01"/>
+        <attribute tag = "9F66"  value = "36800000"/>
+    </mir>
+
+    <!--  discover  -->
+    <discover>
+        <attribute tag = "DF30"  value = "F8"/>
+        <attribute tag = "DF32"  value = "01"/>
+        <attribute tag = "9F66"  value = "b6004000"/>
+    </discover>
+    <!--amex    -->
+    <amex>
+        <attribute tag = "DF30"  value = "F8"/>
+        <attribute tag = "DF32"  value = "01"/>
+        <attribute tag = "DF1B"  value = "00"/>
+        <attribute tag = "9F66"  value = "c4e00000"/>
+    </amex>
+
+
+</contactlesscfg>
+
+    <!--TTQ (9F66)-->
+    <!--Byte 1-->
+    <!--bit 8: 1 = MSD supported-->
+    <!--bit 7: RFU (O)-->
+    <!--bit 6: 1 = qVSDC supported-->
+    <!--bit 5: 1 = EMV contact chip supported-->
+    <!--bit 4: 1 = Offline-only reader-->
+    <!--bit 3: 1 = Online PIN supported-->
+    <!--bit 2: 1 = Signature supported-->
+    <!--bit 1: 1 = Offline Data Authentication (ODA) for Online Authorizations supported.-->
+    <!--Note: Readers compliant to this specification set TTQ byte 1 bit 1 to 0b.-->
+    <!--Byte 2-->
+    <!--bit 8: 1 = Online cryptogram required-->
+    <!--bit 7: 1 = CVM required-->
+    <!--bit 6: 1 = (Contact Chip) Offline PIN supported-->
+    <!--bits 5-1: RFU (00000)-->
+    <!--Byte 3-->
+    <!--bit 8: 1 = Issuer Update Processing supported-->
+    <!--bit 7: 1 = Mobile functionality supported (Consumer Device CVM)-->
+    <!--bits 6-1: RFU (000000)-->
+    <!--Byte 4-->
+    <!--RFU ('00')-->
+
+
+    <!--/* Tag DF30-->
+    <!--byte1 bit8 :status check-->
+    <!--byte1 bit7: Amount, Authorized of Zero Check-->
+    <!--byte1 bit6: Reader Contactless Transaction Limit (RCTL) Check-->
+    <!--byte1 bit5: Reader Contactless Floor Limit Check-->
+    <!--byte1 bit4: Reader CVM Required Limit Check-->
+    <!--byte1 bit3: CVN17 support-->
+    <!--byte1 bit2: DRL support-->
+    <!--byte1 bit1: Amount, Authorized of Zero Check option (0 - option1   1- option2)-->
+
+    <!--byte2 bit3: dual interface-->
+    <!--byte2 bit2: mag track2 upload-->
+    <!--byte2 bit1: mag track1 upload-->
+    <!--*/-->
